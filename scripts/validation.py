@@ -14,7 +14,10 @@ from pathlib import Path
 import pandas as pd
 
 from _common import DEFAULT_DATA_ROOT, REPO, tracks_csv
-from traffic.config import load_clip
+import numpy as np
+
+from traffic.config import load_clip, load_params
+from traffic.preprocess import clean_detections
 from traffic.validation import compare, export_frames
 
 
@@ -39,8 +42,13 @@ def main():
             pd.concat(parts).to_csv(sheet, index=False)
             print("Fill in:", sheet)
     else:
-        manual = pd.read_csv(sheet).dropna(subset=["pedestrians", "vehicles"])
-        per, summ = compare(manual, tracks, {c: cfgs[c].zones.ignore for c in a.clips})
+        manual = pd.read_csv(sheet, encoding="utf-8-sig").dropna(subset=["pedestrians", "vehicles"])
+        prm = load_params()
+        ign = {c: cfgs[c].zones.ignore for c in a.clips}
+        cleaned = {c: clean_detections(tracks[c], cfgs[c].zones, prm, tracks[c]["frame"].nunique())[0] for c in a.clips}
+        per_raw, summ_raw = compare(manual, tracks, ign, "raw detector")
+        per_cl, summ_cl = compare(manual, cleaned, ign, "after static-object filter")
+        per, summ = pd.concat([per_raw, per_cl]), pd.concat([summ_raw, summ_cl])
         a.results.mkdir(parents=True, exist_ok=True)
         per.to_csv(a.results / "validation_per_frame.csv", index=False)
         summ.to_csv(a.results / "validation_summary.csv", index=False)

@@ -66,6 +66,26 @@ a blank sheet `validation/manual_counts.csv`. For each frame, count by hand:
 Ignore the blacked-out corner in 2025. Go one grid square at a time to avoid double counting. Then
 `python scripts/validation.py compare` reports model ÷ manual counts and per-frame error for each clip.
 
+## Fixed-object filter (found through validation)
+
+Manual counts on 20 frames per clip showed the detector reporting **2.2× too many pedestrians in 2025** (about 8 extra
+per frame) but not in 2019. Inspecting the boxes showed fixed street furniture at the 2025 corners (trash cans, signal
+poles and heads, a parked scooter, plants, a vendor stand) labelled as pedestrians: the scene drift the Constellation
+paper itself reports. Real pedestrians do not stay in one 8 px cell for minutes, so pedestrian detections in cells
+occupied for ≥20% of all frames (≈84 s) are removed (`static_filter` in `configs/params.yaml`). 20% is the strictest value
+that removes nothing in 2019. See `results/figures/fig00b_static_objects_removed.png`.
+
+| clip | class | model ÷ manual, raw | after filter |
+|---|---|---|---|
+| 2019 | pedestrian | 1.03 | 1.03 |
+| 2019 | vehicle | 1.08 | 1.08 |
+| 2025 | pedestrian | 2.16 | 1.15 |
+| 2025 | pedestrian + cyclist | 2.01 | 1.07 |
+| 2025 | vehicle | 1.11 | 1.11 |
+
+The remaining 2025 surplus is mostly cyclists labelled as pedestrians. The threshold was chosen with the validation
+frames in view, so these validation numbers are slightly optimistic.
+
 ## Method notes and limitations
 
 - The two recordings differ in **season, weather and light** (sunny summer with hard shadows vs. overcast autumn),

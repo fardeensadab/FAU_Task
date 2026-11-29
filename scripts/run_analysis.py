@@ -12,6 +12,7 @@ import argparse
 import json
 from pathlib import Path
 
+import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -31,7 +32,7 @@ def analyse_clip(clip, data_root, prm, res_dir, bg_cache, scale=None):
     out = res_dir / clip
     out.mkdir(parents=True, exist_ok=True)
 
-    m = {"clip": clip, "label": c.label, "info": info}
+    m = {"clip": clip, "label": c.label, "info": {k: v for k, v in info.items() if not k.startswith("_")}}
     m["counts"] = A.counts(summ, info)
     cpm = A.counts_per_minute(summ)
     m["density"], ts = A.density(df, c.zones, info, prm)
@@ -63,6 +64,20 @@ def analyse_clip(clip, data_root, prm, res_dir, bg_cache, scale=None):
 def figures(R, prm, fig_dir):
     L = [r["label"] for r in R]
     hk = dict(cell_px=prm["heatmap"]["cell_px"], sigma_px=prm["heatmap"]["sigma_px"])
+
+    # 0b. fixed objects removed by the static filter
+    fig, ax = plt.subplots(1, len(R), figsize=(7 * len(R), 7))
+    for a_, r in zip(np.atleast_1d(ax), R):
+        a_.imshow(r["bg"])
+        mk = r["info"].get("_hotspot_mask")
+        if mk is not None and mk.any():
+            big = cv2.resize(mk.astype(np.uint8), (832, 832), interpolation=cv2.INTER_NEAREST)
+            a_.imshow(np.ma.masked_equal(big, 0), cmap="autumn", alpha=0.7)
+        sf = r["info"]["static_filter"]
+        a_.set_title(f"{r['label']}: fixed objects detected as pedestrians\n"
+                     f"{sf['ped_rows_removed_pct']}% of pedestrian detections removed", fontsize=10)
+        a_.axis("off")
+    viz.save(fig, fig_dir / "fig00b_static_objects_removed.png")
 
     # 1. counts
     fig, ax = plt.subplots(1, 3, figsize=(15, 4))
@@ -155,6 +170,7 @@ def summary_table(R):
         rows[r["label"]] = {
             "duration (min)": m["counts"]["duration_min"],
             "scale (px/m)": round(r["info"]["px_per_m"], 2),
+            "fixed objects removed (% of ped detections)": r["info"]["static_filter"]["ped_rows_removed_pct"],
             "pedestrians (unique IDs)": m["counts"]["n_pedestrian"],
             "pedestrians / min": m["counts"]["pedestrian_per_min"],
             "fast movers (likely cyclists)": m["counts"]["n_fast_mover"],

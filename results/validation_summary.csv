@@ -1,0 +1,13 @@
+version,clip,class,frames,manual_total,model_total,model_over_manual,MAE_per_frame,mean_bias_per_frame
+raw detector,clip2019,pedestrian,20,237,244,1.03,1.15,0.35
+raw detector,clip2019,pedestrian+cyclist,20,248,244,0.984,1.0,-0.2
+raw detector,clip2019,vehicle,20,115,124,1.078,0.45,0.45
+raw detector,clip2025,pedestrian,20,142,307,2.162,8.25,8.25
+raw detector,clip2025,pedestrian+cyclist,20,153,307,2.007,7.7,7.7
+raw detector,clip2025,vehicle,20,128,142,1.109,0.8,0.7
+after static-object filter,clip2019,pedestrian,20,237,244,1.03,1.15,0.35
+after static-object filter,clip2019,pedestrian+cyclist,20,248,244,0.984,1.0,-0.2
+after static-object filter,clip2019,vehicle,20,115,124,1.078,0.45,0.45
+after static-object filter,clip2025,pedestrian,20,142,163,1.148,1.05,1.05
+after static-object filter,clip2025,pedestrian+cyclist,20,153,163,1.065,0.7,0.5
+after static-object filter,clip2025,vehicle,20,128,142,1.109,0.8,0.7

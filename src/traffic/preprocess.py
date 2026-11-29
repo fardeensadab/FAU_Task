@@ -25,6 +25,43 @@ def drop_ignored(df: pd.DataFrame, zones: Zones) -> pd.DataFrame:
     return df.loc[~inside].copy()
 
 
+def static_hotspots(df: pd.DataFrame, n_proc_frames: int, cell_px: int = 8, min_frac: float = 0.2,
+                    dilate: int = 1, cls: str = "pedestrian") -> np.ndarray:
+    """Boolean grid (832/cell x 832/cell) of cells where `cls` detections are present in >= min_frac of all
+    processed frames. Real pedestrians don't stay in one 8 px cell for minutes; trash cans, poles, signal
+    heads, parked scooters and vendor stands do (the detector confuses them with pedestrians in 2025)."""
+    import cv2
+    n = FRAME_W // cell_px
+    p = df[df["cls"] == cls]
+    ix = (p["cx"] // cell_px).astype(int).clip(0, n - 1).to_numpy()
+    iy = (p["cy"] // cell_px).astype(int).clip(0, n - 1).to_numpy()
+    pres = pd.DataFrame({"f": p["frame"].to_numpy(), "c": iy * n + ix}).drop_duplicates().groupby("c").size()
+    m = np.zeros(n * n, np.uint8)
+    m[pres.index[(pres / max(1, n_proc_frames) >= min_frac).to_numpy()]] = 1
+    m = m.reshape(n, n)
+    if dilate:
+        m = cv2.dilate(m, np.ones((2 * dilate + 1, 2 * dilate + 1), np.uint8))
+    return m.astype(bool)
+
+
+def drop_static_hotspots(df: pd.DataFrame, mask: np.ndarray, cell_px: int = 8, cls: str = "pedestrian") -> pd.DataFrame:
+    n = mask.shape[0]
+    iy = (df["cy"] // cell_px).astype(int).clip(0, n - 1).to_numpy()
+    ix = (df["cx"] // cell_px).astype(int).clip(0, n - 1).to_numpy()
+    hit = mask[iy, ix] & (df["cls"] == cls).to_numpy()
+    return df.loc[~hit].copy()
+
+
+def clean_detections(df: pd.DataFrame, zones: Zones, params: dict, n_proc_frames: int):
+    """Ignore-mask + static-object filter, applied to raw tracker rows. Returns (df, hotspot_mask or None)."""
+    df = drop_ignored(df, zones)
+    sf = params.get("static_filter", {})
+    if not sf.get("enabled", True):
+        return df, None
+    mask = static_hotspots(df, n_proc_frames, sf.get("cell_px", 8), sf.get("min_frac", 0.2), sf.get("dilate", 1))
+    return drop_static_hotspots(df, mask, sf.get("cell_px", 8)), mask
+
+
 def majority_class(df: pd.DataFrame) -> pd.DataFrame:
     """ByteTrack can flip a track's class between frames; use the majority label per track."""
     maj = df.groupby("track_id")["cls"].agg(lambda s: s.value_counts().index[0])
@@ -44,7 +81,7 @@ def vehicle_lengths_px(df: pd.DataFrame, min_rows: int = 10, border_px: int = 8)
 
 def shared_scale(raw_dfs: list[pd.DataFrame], zones_list: list, car_length_m: float) -> dict:
     """One px/m for all clips (same camera + same top-down transform), pooled over all vehicle tracks."""
-    lens = pd.concat([vehicle_lengths_px(majority_class(drop_ignored(d, z))) for d, z in zip(raw_dfs, zones_list)])
+    lens = pd.concat([vehicle_lengths_px(majority_class(drop_ignored(d, z))) for d, z in zip(raw_dfs, zones_list)])  # vehicles only: static filter not needed
     if lens.empty:
         raise ValueError("No usable vehicle tracks to estimate scale; set scale_px_per_m in the clip configs.")
     med = float(lens.median())
@@ -127,7 +164,10 @@ def summarize_tracks(df: pd.DataFrame, px_per_m: float, filters: dict) -> pd.Dat
 def prepare(df: pd.DataFrame, meta: dict, zones: Zones, params: dict, scale_px_per_m: float | None = None):
     """Full cleaning pipeline. Returns (rows, track_summary, info)."""
     fps_eff = meta["fps"] / meta["vid_stride"]
-    df = drop_ignored(df, zones)
+    n_proc = int(np.ceil(meta["n_frames"] / meta["vid_stride"]))
+    n_raw_ped = int((df["cls"] == "pedestrian").sum())
+    df, hotspots = clean_detections(df, zones, params, n_proc)
+    n_removed = n_raw_ped - int((df["cls"] == "pedestrian").sum())
     df = majority_class(df)
     if scale_px_per_m:
         scale = {"px_per_m": float(scale_px_per_m), "source": "provided (clip config or shared estimate)"}
@@ -137,8 +177,11 @@ def prepare(df: pd.DataFrame, meta: dict, zones: Zones, params: dict, scale_px_p
     df = smooth_and_speed(df, fps_eff, px_per_m, params["filters"]["smooth_window_s"])
     summ = summarize_tracks(df, px_per_m, params["filters"])
     df = df[df["track_id"].isin(summ["track_id"])].merge(summ[["track_id", "category"]], on="track_id")
-    n_proc = int(np.ceil(meta["n_frames"] / meta["vid_stride"]))
     info = {"fps": meta["fps"], "fps_eff": fps_eff, "vid_stride": meta["vid_stride"], "n_frames": meta["n_frames"],
             "n_processed_frames": n_proc, "duration_s": meta["n_frames"] / meta["fps"], "scale": scale,
-            "px_per_m": px_per_m}
+            "px_per_m": px_per_m,
+            "static_filter": {"cells_flagged": int(hotspots.sum()) if hotspots is not None else 0,
+                              "ped_rows_removed": n_removed,
+                              "ped_rows_removed_pct": round(100 * n_removed / max(1, n_raw_ped), 1)},
+            "_hotspot_mask": hotspots}
     return df, summ, info

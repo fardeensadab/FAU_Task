@@ -1,0 +1,7 @@
+{
+  "px_per_m": 20.65217391304348,
+  "median_vehicle_len_px": 95.0,
+  "n_vehicle_tracks": 258,
+  "car_length_m": 4.6,
+  "source": "shared: median car length over all clips"
+}

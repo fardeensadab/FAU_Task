@@ -7,6 +7,12 @@ tracking:
   vid_stride: 2         # process every 2nd frame (~15 FPS)
   tracker: configs/bytetrack_constellation.yaml
 
+static_filter:                     # remove fixed objects mistaken for pedestrians (bins, poles, signal heads)
+  enabled: true
+  min_frac: 0.20                   # a spot with a "pedestrian" in >=20% of all frames is a fixed object
+  cell_px: 8
+  dilate: 1
+
 filters:
   min_track_s: 1.0                 # drop tracks shorter than this (likely false detections)
   stationary_vehicle_disp_m: 3.0   # vehicle that never moves more than this = parked/stopped

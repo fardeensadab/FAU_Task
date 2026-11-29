@@ -40,25 +40,30 @@ def export_frames(video, tracks_csv_frames: np.ndarray, out_dir, clip_name, n=20
     return pd.DataFrame(rows)
 
 
-def compare(manual: pd.DataFrame, tracks_by_clip: dict, ignore_by_clip: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """manual: clip, frame, pedestrians, vehicles[, cyclists]. tracks_by_clip: clip -> raw tracks df."""
+def compare(manual: pd.DataFrame, tracks_by_clip: dict, ignore_by_clip: dict, version: str = "raw"
+            ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """manual: clip, frame, pedestrians, vehicles[, cyclists]. tracks_by_clip: clip -> tracks df (raw or cleaned)."""
     rows = []
-    for r in manual.itertuples():
-        t = tracks_by_clip[r.clip]
-        g = t[t["frame"] == r.frame]
-        ig = ignore_by_clip.get(r.clip)
+    for r in manual.to_dict("records"):
+        t = tracks_by_clip[r["clip"]]
+        g = t[t["frame"] == r["frame"]]
+        ig = ignore_by_clip.get(r["clip"])
         if ig is not None and len(g):
             g = g[~shapely.contains_xy(ig, g["cx"].to_numpy(), g["cy"].to_numpy())]
-        rows.append({"clip": r.clip, "frame": r.frame,
-                     "manual_ped": r.pedestrians, "model_ped": int((g["cls"] == "pedestrian").sum()),
-                     "manual_veh": r.vehicles, "model_veh": int((g["cls"] == "vehicle").sum()),
-                     "manual_cyc": getattr(r, "cyclists", np.nan)})
+        cyc = r.get("cyclists", np.nan)
+        cyc = 0 if pd.isna(cyc) else cyc
+        rows.append({"version": version, "clip": r["clip"], "frame": r["frame"],
+                     "manual_ped": r["pedestrians"], "manual_cyc": cyc, "model_ped": int((g["cls"] == "pedestrian").sum()),
+                     "manual_veh": r["vehicles"], "model_veh": int((g["cls"] == "vehicle").sum())})
     d = pd.DataFrame(rows)
+    d["manual_ped_plus_cyc"] = d["manual_ped"] + d["manual_cyc"]
     summ = []
     for clip, g in d.groupby("clip"):
-        for k in ["ped", "veh"]:
-            m, p = g[f"manual_{k}"].astype(float), g[f"model_{k}"].astype(float)
-            summ.append({"clip": clip, "class": "pedestrian" if k == "ped" else "vehicle",
+        for name, mcol, pcol in [("pedestrian", "manual_ped", "model_ped"),
+                                 ("pedestrian+cyclist", "manual_ped_plus_cyc", "model_ped"),
+                                 ("vehicle", "manual_veh", "model_veh")]:
+            m, p = g[mcol].astype(float), g[pcol].astype(float)
+            summ.append({"version": version, "clip": clip, "class": name,
                          "frames": len(g), "manual_total": int(m.sum()), "model_total": int(p.sum()),
                          "model_over_manual": round(p.sum() / m.sum(), 3) if m.sum() else np.nan,
                          "MAE_per_frame": round(float((p - m).abs().mean()), 2),
