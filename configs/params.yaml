@@ -1,0 +1,42 @@
+# Shared analysis parameters (same for both clips so the comparison is fair).
+tracking:
+  weights: weights/constellation_yolov8x.pt   # relative to --data-root
+  imgsz: 832
+  conf: 0.10            # low so ByteTrack can use weak detections in its 2nd stage
+  iou: 0.6
+  vid_stride: 2         # process every 2nd frame (~15 FPS)
+  tracker: configs/bytetrack_constellation.yaml
+
+filters:
+  min_track_s: 1.0                 # drop tracks shorter than this (likely false detections)
+  stationary_vehicle_disp_m: 3.0   # vehicle that never moves more than this = parked/stopped
+  fast_pedestrian_p85_mps: 3.0     # "pedestrian" faster than this = likely cyclist/scooter
+  smooth_window_s: 1.0
+
+calibration:
+  car_length_m: 4.6                # assumed median vehicle length for px->m scale
+  shared: true                     # one scale for all clips (same camera geometry); recommended
+
+zones:
+  sidewalk_band_m: 7.0             # sidewalk = band of this width around the road
+  crosswalk_tolerance_m: 0.75      # leeway around crosswalk edges before counting as "outside"
+  curb_tolerance_m: 1.0            # people standing at the curb edge are not "on the road"
+  waiting_zone_m: 4.0              # curb area within this distance of a crosswalk end
+
+behaviour:
+  outside_min_s: 1.0               # time on road outside crosswalks to count as crossing outside
+  crossing_min_s: 1.0              # time on road/crosswalk to count as a crossing
+  wait_speed_mps: 0.4              # slower than this = standing still
+  wait_min_s: 2.0                  # shortest stop counted as waiting
+  wait_to_cross_s: 5.0             # wait must be followed by entering a crosswalk within this time
+
+heatmap:
+  cell_px: 4
+  sigma_px: 6
+  crosswalk_cell_m: 0.5
+
+anonymize:
+  box_expand: 0.35                 # enlarge each pedestrian box by 35%
+  sigma_factor: 0.6                # gaussian sigma = factor * box size (strong blur)
+  min_sigma: 8
+  max_gap_s: 1.0                   # interpolate boxes across track gaps up to this length

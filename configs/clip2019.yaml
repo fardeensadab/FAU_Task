@@ -1,0 +1,35 @@
+# Zone configuration for the 2019 clip (0:00-7:00 of 2019_sample.mp4).
+# All coordinates are pixels in the 832x832 top-down frame, as [x, y].
+name: clip2019
+label: "2019"
+video: raw/clip2019_7min.mp4          # relative to --data-root
+source_video: 2019_sample.mp4         # file name on Hugging Face
+trim_start_s: 0
+trim_duration_s: 420
+
+# Pixels per metre. null = estimate automatically from median car length.
+scale_px_per_m: null
+
+# Road surface (carriageway incl. crosswalks and parking lanes).
+road:
+  - [245, 0]
+  - [600, 0]
+  - [600, 292]
+  - [832, 292]
+  - [832, 618]
+  - [600, 618]
+  - [600, 832]
+  - [245, 832]
+  - [245, 604]
+  - [0, 604]
+  - [0, 280]
+  - [245, 280]
+
+crosswalks:
+  north: [[250, 185], [600, 185], [600, 278], [250, 278]]
+  south: [[250, 622], [600, 622], [600, 742], [250, 742]]
+  west:  [[110, 285], [228, 285], [228, 598], [110, 598]]
+  east:  [[615, 298], [740, 298], [740, 612], [615, 612]]
+
+# Regions to ignore entirely (occlusions, lens artefacts). Empty for 2019.
+ignore: []

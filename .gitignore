@@ -1,0 +1,21 @@
+# large data stays out of git (videos, weights, tracks, rendered videos, per-ID exports)
+data/
+*.mp4
+*.avi
+*.pt
+*.onnx
+*.engine
+runs/
+
+# python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

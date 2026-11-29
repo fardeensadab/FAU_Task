@@ -1,0 +1,11 @@
+ultralytics==8.4.220
+lap>=0.5.12
+shapely>=2.0
+opencv-python
+numpy
+pandas
+matplotlib
+pyyaml
+tabulate
+gdown
+huggingface_hub
