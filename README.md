@@ -18,14 +18,50 @@ Both clips are **7 minutes of daylight** (0:00–7:00 of each sample video), 832
 | + | Live speed | videos with each object's ID and current speed (m/s pedestrians, km/h vehicles) and 3 s trails |
 | + | Per-ID text files | per-frame and per-ID tables + MOTChallenge file for further analysis |
 
+## Item 7 — near-misses and accident anticipation
+
+Separate notebook: `notebooks/colab_accident_anticipation.ipynb` (writes to `MyDrive/FAU_Task_data/accident/`).
+Runs on the whole 2019 video (13.8 min, all daylight) and the daylight part of 2025 (0:00–7:00).
+
+There are no crashes in the footage, so the standard traffic-safety stand-in is used: **near-misses (traffic conflicts)**.
+
+1. **Near-misses (the answer key)**, from the full smoothed tracks, for pedestrian/cyclist–vehicle and vehicle–vehicle pairs:
+   - *TTC* (time-to-collision): if both kept speed and direction, how soon would they touch? Conflict ≤ 1.5 s, serious ≤ 1.0 s.
+   - *PET* (post-encroachment time): gap between one leaving a spot and the other reaching it. Conflict ≤ 1.5 s, serious ≤ 1.0 s.
+   - Road users are oriented footprints (car 1.85 m wide, bus/truck 2.5 m, pedestrian 0.5 m, length from the boxes),
+     because axis-aligned boxes of turning vehicles are too big. Boxes cut by the frame edge are ignored. A vehicle must
+     be moving (≥ 1.5 m/s); a pedestrian must be on the road or a crosswalk. Vehicle–vehicle PET only for crossing paths.
+   - The event time is the moment of closest approach.
+2. **Most conflict-prone 5 minutes**: sliding 5-minute window, pedestrian/cyclist–vehicle near-misses count double.
+3. **Anticipation**, using only the last 1 s of motion (causal): predict 3 s ahead with a constant-velocity line fit or a
+   Kalman filter and warn when a collision course (predicted TTC ≤ 2 s) or a close crossing (predicted PET ≤ 1 s) appears;
+   a learned model (gradient boosting on pair features: distance, speeds, closing speed, angle, predicted TTC/PET…)
+   predicts "near-miss within 3 s". Evaluated against the answer key: **recall** (near-misses warned ≥ 0.5 s ahead),
+   **precision** (warnings followed by a near-miss), **lead time**, **false alarms per minute**, precision–recall curves.
+   The learned model is tested on the selected 5 minutes (trained on the rest) and with 5-fold time-blocked
+   cross-validation on all footage.
+4. **Videos**: `prediction_<clip>_<start>-<end>s.mp4` shows, for every warning, the predicted paths (dots), where both
+   would be at the predicted contact/crossing (shaded footprints), the predicted contact point (✕) and a TTC/PET
+   countdown, plus a magenta ring when a real near-miss happens. `near_miss_review.mp4` shows each near-miss for manual
+   checking with `review_sheet.csv`.
+
+Outputs in `accident/`: `events.csv`, `events_summary.csv`, `summary.md`, `segment.json`, `anticipation_results.csv`,
+`pr_curves.csv`, `figures/acc01–acc05`, `videos/`.
+
+Limitations: near-misses, not crashes; positions are box centres on a ground-plane view (tall vehicles lean); a few
+minutes of footage gives tens of events, so the learned model is a proof of concept; the review sheet measures how many
+detected near-misses are real.
+
 ## Repository layout
 
 ```
-configs/      clip2019.yaml, clip2025.yaml (zone polygons), params.yaml (all thresholds), bytetrack_constellation.yaml
-src/traffic/  tracking, preprocessing/calibration, analysis, export, rendering, validation, plotting
+configs/      clip2019.yaml, clip2025.yaml, full2019.yaml (zone polygons), params.yaml (all thresholds),
+              accident.yaml (item 7 thresholds), bytetrack_constellation.yaml
+src/traffic/  tracking, preprocessing/calibration, analysis, export, rendering, validation, plotting,
+              conflicts.py + conflict_render.py (item 7)
 scripts/      run_all.py (runs everything) + the single steps: download_data.py, preview_zones.py,
-              run_tracking.py, run_analysis.py, validation.py, render_videos.py
-notebooks/    colab_pipeline.ipynb  (runs everything on Google Colab)
+              run_tracking.py, run_analysis.py, validation.py, render_videos.py; run_accident.py (item 7)
+notebooks/    colab_pipeline.ipynb (items 1–6), colab_accident_anticipation.ipynb (item 7)
 validation/   manual_counts.csv  (the hand counts used for validation)
 results/      small outputs copied from a run: metrics, summary table, figures (large files live in Google Drive)
 ```

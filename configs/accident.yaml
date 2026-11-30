@@ -1,0 +1,54 @@
+# Near-miss detection and accident anticipation (item 7).
+clips: [full2019, clip2025]      # daylight footage searched for the most conflict-prone 5 minutes
+
+objects:
+  vru: [pedestrian, fast_mover]  # vulnerable road users (fast_mover = likely cyclist/scooter)
+  vehicle_min_speed_mps: 1.5     # a vehicle must be moving at least this fast to be in a conflict
+  vru_road_buffer_m: 0.5         # pedestrian must be on road/crosswalk (+ this margin) for a ped-vehicle conflict
+  edge_margin_px: 15             # ignore boxes within this distance of the frame edge (cut-off vehicles have wrong size/speed)
+  sizes:                         # footprints: boxes include shadows / lean of tall vehicles, so use standard widths
+    car_width_m: 1.85
+    large_vehicle_width_m: 2.5   # vehicles >= 7 m long (buses, trucks)
+    vehicle_length_factor: 0.92  # box length x this
+    pedestrian_diameter_m: 0.5
+    cyclist_length_m: 1.8
+    cyclist_width_m: 0.6
+
+ground_truth:                    # the "answer key": near-misses measured from the full (smoothed) tracks
+  ttc_conflict_s: 1.5            # time-to-collision below this = conflict
+  ttc_serious_s: 1.0             # below this = serious
+  pet_conflict_s: 1.5            # post-encroachment time below this = conflict
+  pet_serious_s: 1.0
+  vv_min_rel_speed_mps: 1.0      # vehicle-vehicle: closing speed at least this
+  vv_crossing_angle_deg: 30      # vehicle-vehicle PET only for crossing/turning paths (not car-following)
+  merge_gap_s: 3.0               # TTC/PET detections of the same pair within this time = one event
+  pet_cell_m: 1.0
+  pet_max_s: 3.0
+
+anticipation:
+  step_s: 0.2                    # evaluate every 0.2 s (5 Hz)
+  history_s: 1.0                 # predictors only see the last 1 s of each track (no future data)
+  min_history_pts: 4
+  horizon_s: 3.0                 # predict 3 s ahead
+  max_pair_dist_m: 30.0
+  min_lead_s: 0.5                # a warning must come at least 0.5 s before the near-miss to count
+  warn_ttc_s: 2.0                # physics models warn when predicted TTC <= this ...
+  warn_pet_s: 1.0                # ... or when the predicted paths cross with PET <= this (fixed by the score scale)
+  ml_threshold: 0.5              # learned model warns when probability >= this
+  kalman:
+    accel_std_ped: 0.6           # process noise (m/s^2)
+    accel_std_veh: 2.0
+    meas_std_ped: 0.15           # measurement noise (m)
+    meas_std_veh: 0.3
+
+segment:
+  length_s: 300                  # 5-minute segment
+  step_s: 10
+  ped_vehicle_weight: 2          # pedestrian-vehicle near-misses count double when picking the segment
+
+video:
+  model: auto                    # predictions drawn with: auto (better physics model on the test segment) | cv | kalman
+  show_ttc_s: 3.0                # draw predicted paths when predicted TTC <= this
+  blur_pedestrians: true
+  review_top_n: 20
+  review_pad_s: 3.0

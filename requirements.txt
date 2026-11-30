@@ -9,3 +9,4 @@ pyyaml
 tabulate
 gdown
 huggingface_hub
+scikit-learn
