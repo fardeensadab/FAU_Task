@@ -15,6 +15,7 @@ Both clips are **7 minutes of daylight** (0:00–7:00 of each sample video), 832
 | 5 | Wait time | stops (<0.4 m/s, ≥2 s) in curb zones next to crosswalks that are followed by crossing; heatmap of where people stand |
 | 6 | Privacy | strong Gaussian blur over every pedestrian box (tracked + interpolated on every frame) |
 | + | Bounding boxes | videos with boxes, IDs and short trails |
+| + | Live speed | videos with each object's ID and current speed (m/s pedestrians, km/h vehicles) and 3 s trails |
 | + | Per-ID text files | per-frame and per-ID tables + MOTChallenge file for further analysis |
 
 ## Repository layout
@@ -22,16 +23,19 @@ Both clips are **7 minutes of daylight** (0:00–7:00 of each sample video), 832
 ```
 configs/      clip2019.yaml, clip2025.yaml (zone polygons), params.yaml (all thresholds), bytetrack_constellation.yaml
 src/traffic/  tracking, preprocessing/calibration, analysis, export, rendering, validation, plotting
-scripts/      download_data.py, preview_zones.py, run_tracking.py, run_analysis.py, render_videos.py, validation.py
+scripts/      run_all.py (runs everything) + the single steps: download_data.py, preview_zones.py,
+              run_tracking.py, run_analysis.py, validation.py, render_videos.py
 notebooks/    colab_pipeline.ipynb  (runs everything on Google Colab)
-results/      small outputs: metrics, summary table, figures (large files live in Google Drive)
+validation/   manual_counts.csv  (the hand counts used for validation)
+results/      small outputs copied from a run: metrics, summary table, figures (large files live in Google Drive)
 ```
 
 ## Running on Google Colab
 
 1. Open `notebooks/colab_pipeline.ipynb` in Colab (File → Open notebook → GitHub → this repo).
 2. Runtime → Change runtime type → **L4 GPU**, High-RAM.
-3. Run the cells top to bottom. Data goes to `MyDrive/FAU_Task_data/`:
+3. Run the cells top to bottom. One cell runs the whole pipeline (`scripts/run_all.py`, about 30–45 min on an L4,
+   mostly video rendering). Everything goes to one folder, `MyDrive/FAU_Task_data/`:
 
 ```
 FAU_Task_data/
@@ -39,10 +43,14 @@ FAU_Task_data/
   weights/      constellation_yolov8x.pt, constellation_yolov8n.pt
   tracks/       <clip>_tracks.csv (+ .json run info)     raw tracker output
   exports/      <clip>/tracks_by_frame.csv, tracks_summary.csv, mot_<clip>.txt, README_columns.txt
-  videos_out/   <clip>_boxes.mp4, <clip>_blur.mp4, <clip>_both.mp4
+  videos_out/   <clip>_boxes.mp4, _blur, _both, _speed, _speed_blur
   validation/   frames for manual counting + manual_counts.csv
-  results/      metrics, figures, summary.csv / summary.md
+  results/      metrics, figures, summary.csv / summary.md, validation results
+  results_for_repo.zip   the results/ folder zipped, to copy into this repository
 ```
+
+A new run overwrites the outputs in these folders. `python scripts/run_all.py --data-root <folder>` does the same
+outside the notebook; `--skip-tracking` re-uses existing tracks, `--skip-videos` skips rendering.
 
 Running locally works the same way (`pip install -r requirements.txt`, then the scripts with `--data-root data`), but
 tracking with YOLOv8x is slow without a GPU.
@@ -50,21 +58,38 @@ tracking with YOLOv8x is slow without a GPU.
 ## Outputs
 
 - `results/summary.md` — the 2019 vs 2025 comparison table
-- `results/figures/` — fig00 zones, fig01 counts, fig02 density, fig03 speeds, fig04 trajectories, fig05–06 heatmaps,
-  fig07 crossing outside crosswalks, fig08 crosswalk usage, fig09 waiting, fig10 vehicle movements
+- `results/figures/`
+  - fig00 zones, fig00b fixed objects removed
+  - fig01 counts, fig02 density, fig03 speed distributions
+  - fig04 all trajectories, fig04a pedestrian paths coloured by direction, fig04b vehicle paths coloured by speed,
+    fig04c main flows (median path per origin→destination, line width = number of people/vehicles)
+  - fig05–06 pedestrian / vehicle heatmaps, fig07 crossing outside crosswalks, fig08 crosswalk usage,
+    fig09 waiting, fig10 vehicle movements (origin–destination)
+- `videos_out/` (Drive) — `<clip>_boxes` (boxes + IDs + trails), `_blur` (privacy), `_both` (blur + boxes),
+  `_speed` (ID + live speed + 3 s trails), `_speed_blur` (same, pedestrians blurred)
 - `results/<clip>/` — metrics.json, counts_per_minute.csv, density_timeseries.csv, od_vehicles.csv, wait_episodes.csv, tracks_summary.csv
 - `exports/<clip>/` (Drive) — per-ID files; columns described in `README_columns.txt`
 
 ## Validation (manual counts)
 
-`python scripts/validation.py export` saves 20 evenly spaced frames per clip (plain + with a numbered 100 px grid) and
-a blank sheet `validation/manual_counts.csv`. For each frame, count by hand:
+`python scripts/validation.py export` saves 20 evenly spaced frames per clip (plain + with a numbered 100 px grid).
+The filled-in counts are kept in this repository (`validation/manual_counts.csv`) and copied into the data folder
+automatically, so a new run reproduces the validation. To count again, use the same columns. For each frame:
 - **pedestrians**: every person on foot anywhere in the frame (sidewalk, crosswalk, road)
 - **vehicles**: every car, taxi, bus, truck, van, including parked ones
 - **cyclists**: people on bikes/scooters (kept separate)
 
 Ignore the blacked-out corner in 2025. Go one grid square at a time to avoid double counting. Then
 `python scripts/validation.py compare` reports model ÷ manual counts and per-frame error for each clip.
+
+## Joining broken tracks
+
+The tracker loses people for a moment under trees, poles and signal heads, or in crowds, and then gives them a new ID.
+A track that ends is joined to one of the same class that starts within 2 s close to where the first was heading
+(1.2 m for pedestrians, 3 m for vehicles, +0.75 m per second of gap; each start/end used once, closest first).
+This joined 75 pedestrian and 11 vehicle tracks in 2019 and 54 / 33 in 2025, so unique pedestrian counts drop by
+12–19% and typical pedestrian track length rises from 11–14 s to 15–18 s. A visual check of 16 random joins found
+15 clearly correct and 1 ambiguous (crowded corner). Per-frame counts and validation are unaffected.
 
 ## Fixed-object filter (found through validation)
 
@@ -96,7 +121,9 @@ frames in view, so these validation numbers are slightly optimistic.
   separated as `fast_mover`.
 - No traffic-signal data: wait time is behavioural (time standing still at the curb before crossing).
 - Track fragmentation (occlusion by trees, poles, crowds) can split one person into several IDs, which inflates counts and
-  shortens waits. The ≥1 s filter and the manual validation quantify this.
+  shortens waits. Most broken tracks are joined; a few wrong joins in crowds are possible.
+- Wait times rest on ~22 waits per clip; the 2019-vs-2025 difference in median wait changes sign depending on
+  whether broken tracks are joined, so it should be treated as no clear difference.
 - Faces are not visible at this altitude; the blur is applied to the whole pedestrian box.
 
 ## Data, weights and citation

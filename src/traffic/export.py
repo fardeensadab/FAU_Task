@@ -20,7 +20,8 @@ from .config import Zones
 COLUMNS_DOC = """tracks_by_frame.csv  (one row per object per processed frame)
   frame            frame index in the trimmed clip (0-based, original frame rate)
   time_s           seconds from the start of the clip
-  track_id         object ID (unique within this clip)
+  track_id         object ID (unique within this clip; broken tracks already joined)
+  track_id_raw     the tracker's original ID before joining (several raw IDs can share one track_id)
   cls              detector class: pedestrian | vehicle (majority vote over the track)
   category         pedestrian | fast_mover (ped-class faster than threshold, likely cyclist) |
                    vehicle_moving | vehicle_stationary (parked/stopped all clip)
@@ -65,7 +66,9 @@ def export_all(clip_name: str, df: pd.DataFrame, summ: pd.DataFrame, zones: Zone
     d["x_m"], d["y_m"] = d["sx"] / ppm, d["sy"] / ppm
     d["zone"] = zone_labels(d, zones, params["zones"]["sidewalk_band_m"] * ppm)
     d = d.rename(columns={"vx": "vx_mps", "vy": "vy_mps"})
-    cols = ["frame", "time_s", "track_id", "cls", "category", "conf", "x1", "y1", "x2", "y2", "cx", "cy",
+    if "track_id_raw" not in d:
+        d["track_id_raw"] = d["track_id"]
+    cols = ["frame", "time_s", "track_id", "track_id_raw", "cls", "category", "conf", "x1", "y1", "x2", "y2", "cx", "cy",
             "sx", "sy", "x_m", "y_m", "vx_mps", "vy_mps", "speed_mps", "zone"]
     d[cols].round(3).to_csv(out / "tracks_by_frame.csv", index=False)
 

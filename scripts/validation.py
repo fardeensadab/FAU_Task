@@ -31,6 +31,7 @@ def main():
     a = ap.parse_args()
     vdir = a.data_root / "validation"
     sheet = vdir / "manual_counts.csv"
+    repo_sheet = REPO / "validation" / "manual_counts.csv"   # the filled-in manual counts, kept in the repo
     cfgs = {c: load_clip(REPO / "configs" / f"{c}.yaml") for c in a.clips}
     tracks = {c: pd.read_csv(tracks_csv(a.data_root, c)) for c in a.clips}
     if a.step == "export":
@@ -38,11 +39,20 @@ def main():
                                cfgs[c].zones.ignore) for c in a.clips]
         if sheet.exists():
             print("NOT overwriting existing", sheet)
+        elif repo_sheet.exists():
+            import shutil
+            shutil.copy(repo_sheet, sheet)
+            print("Copied filled-in manual counts from the repo to", sheet)
         else:
             pd.concat(parts).to_csv(sheet, index=False)
             print("Fill in:", sheet)
     else:
-        manual = pd.read_csv(sheet, encoding="utf-8-sig").dropna(subset=["pedestrians", "vehicles"])
+        src = sheet if sheet.exists() and pd.read_csv(sheet, encoding="utf-8-sig")["pedestrians"].notna().any() else repo_sheet
+        if not src.exists():
+            print("No filled-in manual_counts.csv found; skipping validation compare.")
+            return
+        print("Manual counts from", src)
+        manual = pd.read_csv(src, encoding="utf-8-sig").dropna(subset=["pedestrians", "vehicles"])
         prm = load_params()
         ign = {c: cfgs[c].zones.ignore for c in a.clips}
         cleaned = {c: clean_detections(tracks[c], cfgs[c].zones, prm, tracks[c]["frame"].nunique())[0] for c in a.clips}

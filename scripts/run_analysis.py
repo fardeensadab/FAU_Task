@@ -26,6 +26,7 @@ from traffic.preprocess import load_tracks, prepare
 
 
 def analyse_clip(clip, data_root, prm, res_dir, bg_cache, scale=None):
+    exports_dir = Path(data_root) / "exports"
     c = load_clip(REPO / "configs" / f"{clip}.yaml")
     raw, meta = load_tracks(tracks_csv(data_root, clip))
     df, summ, info = prepare(raw, meta, c.zones, prm, scale)
@@ -49,7 +50,7 @@ def analyse_clip(clip, data_root, prm, res_dir, bg_cache, scale=None):
     ts.iloc[:, :].round(2).to_csv(out / "density_timeseries.csv")
     (out / "metrics.json").write_text(json.dumps(m, indent=2, default=float))
 
-    exp = export_all(clip, df, summ, c.zones, info, prm, cross_per, episodes, Path(data_root) / "exports" / clip)
+    exp = export_all(clip, df, summ, c.zones, info, prm, cross_per, episodes, exports_dir / clip)
     (out / "tracks_summary.csv").write_bytes((exp / "tracks_summary.csv").read_bytes())
 
     video = Path(data_root) / c.video
@@ -116,6 +117,22 @@ def figures(R, prm, fig_dir):
         viz.trajectories(a_, r["bg"], r["cfg"].zones, r["df"], f"{r['label']} trajectories")
     viz.save(fig, fig_dir / "fig04_trajectories.png")
 
+    # 4a-c. clearer trajectory maps
+    fig, ax = plt.subplots(1, len(R), figsize=(7 * len(R), 7))
+    for a_, r in zip(np.atleast_1d(ax), R):
+        viz.traj_by_heading(a_, r["bg"], r["cfg"].zones, r["df"], f"{r['label']} pedestrian paths by direction", r["info"]["px_per_m"])
+    viz.save(fig, fig_dir / "fig04a_trajectories_pedestrians_direction.png")
+    fig, ax = plt.subplots(1, len(R), figsize=(7.6 * len(R), 7))
+    for a_, r in zip(np.atleast_1d(ax), R):
+        viz.traj_by_speed(a_, r["bg"], r["cfg"].zones, r["df"], f"{r['label']} vehicle paths by speed", r["info"]["px_per_m"])
+    viz.save(fig, fig_dir / "fig04b_trajectories_vehicles_speed.png")
+    fig, ax = plt.subplots(2, len(R), figsize=(7 * len(R), 14))
+    for j, r in enumerate(R):
+        viz.flow_lines(ax[0, j], r["bg"], r["cfg"].zones, r["df"], f"{r['label']} main pedestrian flows (corner → corner)", "pedestrian", r["info"]["px_per_m"])
+        viz.flow_lines(ax[1, j], r["bg"], r["cfg"].zones, r["df"], f"{r['label']} main vehicle flows (arm → arm)", "vehicle", r["info"]["px_per_m"])
+    fig.tight_layout()
+    viz.save(fig, fig_dir / "fig04c_main_flows.png")
+
     # 5-6. occupancy heatmaps
     clips = [(r["label"], r["bg"], r["cfg"].zones, r["df"]) for r in R]
     viz.pair_heatmaps(clips, lambda d: (d.query("category=='pedestrian'")["sx"], d.query("category=='pedestrian'")["sy"]),
@@ -170,6 +187,7 @@ def summary_table(R):
         rows[r["label"]] = {
             "duration (min)": m["counts"]["duration_min"],
             "scale (px/m)": round(r["info"]["px_per_m"], 2),
+            "broken tracks joined (ped / veh)": f"{r['info']['stitching'].get('merges_by_class', {}).get('pedestrian', 0)} / {r['info']['stitching'].get('merges_by_class', {}).get('vehicle', 0)}",
             "fixed objects removed (% of ped detections)": r["info"]["static_filter"]["ped_rows_removed_pct"],
             "pedestrians (unique IDs)": m["counts"]["n_pedestrian"],
             "pedestrians / min": m["counts"]["pedestrian_per_min"],
@@ -201,6 +219,7 @@ def main():
     ap.add_argument("--results", type=Path, default=REPO / "results")
     a = ap.parse_args()
     prm = load_params()
+    print("Writing results to", a.results)
     bg = {}
     scales, shared = resolve_scales(a.clips, a.data_root, prm)
     a.results.mkdir(parents=True, exist_ok=True)

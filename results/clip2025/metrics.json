@@ -13,6 +13,15 @@
       "source": "provided (clip config or shared estimate)"
     },
     "px_per_m": 20.65217391304348,
+    "stitching": {
+      "merges": 87,
+      "merges_by_class": {
+        "pedestrian": 54,
+        "vehicle": 33
+      },
+      "tracks_before": 442,
+      "tracks_after": 355
+    },
     "static_filter": {
       "cells_flagged": 90,
       "ped_rows_removed": 44794,
@@ -21,14 +30,14 @@
   },
   "counts": {
     "duration_min": 7.0,
-    "n_pedestrian": 187,
-    "pedestrian_per_min": 26.71,
-    "n_fast_mover": 17,
-    "fast_mover_per_min": 2.43,
-    "n_vehicle_moving": 99,
-    "vehicle_moving_per_min": 14.14,
-    "n_vehicle_stationary": 29,
-    "vehicle_stationary_per_min": 4.14
+    "n_pedestrian": 152,
+    "pedestrian_per_min": 21.71,
+    "n_fast_mover": 16,
+    "fast_mover_per_min": 2.29,
+    "n_vehicle_moving": 101,
+    "vehicle_moving_per_min": 14.43,
+    "n_vehicle_stationary": 25,
+    "vehicle_stationary_per_min": 3.57
   },
   "density": {
     "areas_m2": {
@@ -38,90 +47,90 @@
       "road_total": 1058.5
     },
     "ped_sidewalk": {
-      "mean_count": 4.07,
+      "mean_count": 4.03,
       "p95_count": 8.0,
       "max_count": 11,
-      "density_per_100m2": 0.935
+      "density_per_100m2": 0.924
     },
     "ped_crosswalk": {
-      "mean_count": 2.79,
+      "mean_count": 2.76,
       "p95_count": 7.0,
       "max_count": 8,
-      "density_per_100m2": 0.815
+      "density_per_100m2": 0.806
     },
     "veh_road": {
-      "mean_count": 6.09,
+      "mean_count": 6.12,
       "p95_count": 10.0,
       "max_count": 13,
-      "density_per_100m2": 0.575
+      "density_per_100m2": 0.578
     },
     "veh_moving_road": {
-      "mean_count": 3.97,
+      "mean_count": 4.0,
       "p95_count": 8.0,
       "max_count": 10,
-      "density_per_100m2": 0.375
+      "density_per_100m2": 0.378
     },
-    "ped_total_mean": 7.44
+    "ped_total_mean": 7.36
   },
   "speeds": {
     "ped_walking_speed_mps": {
-      "n": 151,
-      "median": 1.24,
-      "mean": 1.22,
-      "p25": 1.1,
-      "p75": 1.4
+      "n": 120,
+      "median": 1.26,
+      "mean": 1.25,
+      "p25": 1.11,
+      "p75": 1.42
     },
     "veh_median_speed_mps": {
-      "n": 99,
-      "median": 5.0,
-      "mean": 5.19,
-      "p25": 2.63,
-      "p75": 7.7
+      "n": 101,
+      "median": 4.67,
+      "mean": 5.15,
+      "p25": 2.64,
+      "p75": 7.64
     },
     "veh_p90_speed_mps": {
-      "n": 99,
-      "median": 5.51,
-      "mean": 5.76,
-      "p25": 3.6,
-      "p75": 8.21
+      "n": 101,
+      "median": 5.42,
+      "mean": 5.69,
+      "p25": 3.58,
+      "p75": 8.18
     },
-    "veh_median_speed_kmh": 18.0
+    "veh_median_speed_kmh": 16.8
   },
   "crossing": {
-    "n_ped_tracks": 187,
-    "n_crossing_tracks": 103,
+    "n_ped_tracks": 152,
+    "n_crossing_tracks": 91,
     "n_outside_crosswalk": 15,
-    "pct_outside_crosswalk": 14.6
+    "pct_outside_crosswalk": 16.5
   },
   "crosswalk_usage": {
     "north": {
-      "n_tracks": 20,
+      "n_tracks": 18,
       "lateral_share": [
         0.132,
-        0.165,
-        0.123,
-        0.154,
-        0.174,
-        0.079,
-        0.109,
-        0.028,
-        0.024,
+        0.159,
+        0.086,
+        0.166,
+        0.188,
+        0.085,
+        0.116,
+        0.03,
+        0.026,
         0.012
       ],
-      "pct_cells_unused": 17.3,
-      "pct_cells_rare": 17.3,
+      "pct_cells_unused": 19.3,
+      "pct_cells_rare": 19.3,
       "horizontal": true
     },
     "south": {
-      "n_tracks": 25,
+      "n_tracks": 22,
       "lateral_share": [
         0.071,
-        0.11,
-        0.102,
-        0.044,
-        0.185,
-        0.211,
-        0.231,
+        0.108,
+        0.103,
+        0.045,
+        0.186,
+        0.212,
+        0.232,
         0.019,
         0.013,
         0.013
@@ -149,16 +158,16 @@
       "horizontal": false
     },
     "east": {
-      "n_tracks": 43,
+      "n_tracks": 40,
       "lateral_share": [
         0.006,
         0.012,
         0.014,
         0.086,
-        0.129,
-        0.172,
+        0.128,
+        0.173,
         0.206,
-        0.191,
+        0.192,
         0.149,
         0.035
       ],
@@ -170,16 +179,16 @@
   "waiting": {
     "waits_then_crossed": {
       "n": 22,
-      "median_s": 14.7,
-      "mean_s": 15.1,
+      "median_s": 16.3,
+      "mean_s": 15.4,
       "p75_s": 26.0,
       "max_s": 37.4
     },
     "all_curb_waits": {
-      "n": 59,
-      "median_s": 7.4,
-      "mean_s": 10.8,
-      "p75_s": 16.2,
+      "n": 56,
+      "median_s": 7.5,
+      "mean_s": 11.0,
+      "p75_s": 16.3,
       "max_s": 37.6
     },
     "waiting_zone_area_m2": 217.1

@@ -21,7 +21,8 @@ def interpolate_boxes(df: pd.DataFrame, n_frames: int, max_gap_frames: int) -> p
     for tid, g in df.sort_values("frame").groupby("track_id"):
         g = g.drop_duplicates("frame").set_index("frame")
         f0, f1 = int(g.index.min()), int(g.index.max())
-        full = g[["x1", "y1", "x2", "y2"]].reindex(np.arange(f0, f1 + 1))
+        cols = ["x1", "y1", "x2", "y2"] + (["speed_mps"] if "speed_mps" in g else [])
+        full = g[cols].reindex(np.arange(f0, f1 + 1))
         known = full["x1"].notna()
         # gap length for each missing frame -> don't bridge long gaps
         grp = known.cumsum()
@@ -60,9 +61,28 @@ def _blur_box(img, x1, y1, x2, y2, expand, sigma_factor, min_sigma):
     img[Y1:Y2, X1:X2] = blurred[Y1 - PY1:Y2 - PY1, X1 - PX1:X2 - PX1]
 
 
+def _label(img, text, x, y, color, scale=0.4, solid=True):
+    """Readable small tag: white text on a solid box in the object's colour, kept inside the frame."""
+    (tw, th), base = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, 1)
+    x = int(min(max(0, x), img.shape[1] - tw - 4))
+    y = int(min(max(th + 4, y), img.shape[0] - 2))
+    if solid:
+        cv2.rectangle(img, (x, y - th - 3), (x + tw + 3, y + 2), color, -1)
+        cv2.putText(img, text, (x + 2, y - 1), cv2.FONT_HERSHEY_SIMPLEX, scale, (255, 255, 255), 1, cv2.LINE_AA)
+    else:
+        cv2.putText(img, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, scale, (0, 0, 0), 3, cv2.LINE_AA)
+        cv2.putText(img, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, scale, color, 1, cv2.LINE_AA)
+
+
+def _speed_text(cat, v):
+    if v is None or np.isnan(v):
+        return ""
+    return f"{v * 3.6:.0f} km/h" if cat.startswith("vehicle") else f"{v:.1f} m/s"
+
+
 def render_video(video: str | Path, df: pd.DataFrame, out_path: str | Path, *, blur=True, boxes=False,
-                 ids=True, trails=False, params: dict | None = None, ignore_poly=None, max_frames=None,
-                 label: str | None = None):
+                 ids=True, trails=False, speed=False, trail_s: float = 1.5, params: dict | None = None,
+                 ignore_poly=None, max_frames=None, label: str | None = None):
     """df: cleaned tracks (with category). Writes an H.264 mp4 (falls back to mp4v if ffmpeg missing)."""
     a = (params or {}).get("anonymize", {"box_expand": 0.35, "sigma_factor": 0.6, "min_sigma": 8, "max_gap_s": 1.0})
     cap = cv2.VideoCapture(str(video))
@@ -99,19 +119,32 @@ def render_video(video: str | Path, df: pd.DataFrame, out_path: str | Path, *, b
             if boxes:
                 for r in g.itertuples():
                     c = BOX_COLORS.get(r.category, (255, 255, 255))
-                    cv2.rectangle(img, (int(r.x1), int(r.y1)), (int(r.x2), int(r.y2)), c, 1 if "ped" in r.category or r.category == "fast_mover" else 2)
-                    if ids:
-                        cv2.putText(img, str(int(r.track_id)), (int(r.x1), int(r.y1) - 2), cv2.FONT_HERSHEY_SIMPLEX,
-                                    0.35, c, 1, cv2.LINE_AA)
                     if trails:
                         pts = trail_pts.setdefault(r.track_id, [])
                         pts.append((int((r.x1 + r.x2) / 2), int((r.y1 + r.y2) / 2)))
-                        del pts[:-45]
+                        del pts[:-int(trail_s * fps)]
                         if len(pts) > 1:
-                            cv2.polylines(img, [np.array(pts)], False, c, 1, cv2.LINE_AA)
+                            cv2.polylines(img, [np.array(pts)], False, c, 2 if speed else 1, cv2.LINE_AA)
+                    cv2.rectangle(img, (int(r.x1), int(r.y1)), (int(r.x2), int(r.y2)), c, 1 if "ped" in r.category or r.category == "fast_mover" else 2)
+                    if speed:
+                        txt = f"#{int(r.track_id)} {_speed_text(r.category, getattr(r, 'speed_mps', np.nan))}"
+                        _label(img, txt, r.x1, r.y1 - 2, c, 0.4)
+                    elif ids:
+                        cv2.putText(img, str(int(r.track_id)), (int(r.x1), int(r.y1) - 2), cv2.FONT_HERSHEY_SIMPLEX,
+                                    0.35, c, 1, cv2.LINE_AA)
         if ignore_poly is not None:
             for geom in polygons(ignore_poly):
                 cv2.polylines(img, [np.array(geom.exterior.coords, np.int32)], True, (0, 0, 0), 1)
+        if speed:
+            items = [("pedestrian  #ID m/s", "pedestrian"), ("vehicle  #ID km/h", "vehicle_moving"),
+                     ("parked vehicle", "vehicle_stationary"), ("fast mover / cyclist", "fast_mover")]
+            x0, y0 = W - 190, H - 12 - 18 * len(items)
+            ov = img.copy()
+            cv2.rectangle(ov, (x0 - 6, y0 - 6), (W - 4, H - 6), (0, 0, 0), -1)
+            img[:] = cv2.addWeighted(ov, 0.55, img, 0.45, 0)
+            for i, (name, key) in enumerate(items):
+                cv2.rectangle(img, (x0, y0 + 18 * i), (x0 + 12, y0 + 12 + 18 * i), BOX_COLORS[key], -1)
+                cv2.putText(img, name, (x0 + 18, y0 + 11 + 18 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (255, 255, 255), 1, cv2.LINE_AA)
         if label:
             cv2.putText(img, f"{label}  t={f / fps:6.1f}s", (8, H - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA)
             cv2.putText(img, f"{label}  t={f / fps:6.1f}s", (8, H - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)

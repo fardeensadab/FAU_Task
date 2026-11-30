@@ -104,6 +104,68 @@ def estimate_scale(df: pd.DataFrame, car_length_m: float, min_rows: int = 10, bo
             "n_vehicle_tracks": int(len(per_track)), "car_length_m": car_length_m}
 
 
+def stitch_tracks(df: pd.DataFrame, fps_eff: float, px_per_m: float, cfg: dict) -> tuple[pd.DataFrame, dict]:
+    """Join broken tracks: when track A ends and track B (same class) starts within max_gap_s, close to where A
+    was heading, B is relabelled as A. Fixes IDs lost under trees, poles, signal heads and in crowds.
+    Conservative: a match must lie within radius (+ growth per second of gap) of A's predicted position,
+    B must start after A ends (no overlap), and each end/start is used once (greedy by distance)."""
+    if not cfg.get("enabled", True) or df.empty:
+        return df, {"merges": 0}
+    stride_f = 1 / fps_eff
+    max_gap = cfg.get("max_gap_s", 2.0)
+    rows = []
+    g = df.sort_values("frame").groupby("track_id")
+    for tid, t in g:
+        n = len(t)
+        k = min(n, max(3, int(round(fps_eff))))  # last/first ~1 s
+        tail, head = t.iloc[-k:], t.iloc[:k]
+        if n >= 5:
+            dt = (tail["time_s"].iloc[-1] - tail["time_s"].iloc[0]) or stride_f
+            vx = (tail["cx"].iloc[-1] - tail["cx"].iloc[0]) / dt
+            vy = (tail["cy"].iloc[-1] - tail["cy"].iloc[0]) / dt
+        else:
+            vx = vy = 0.0
+        rows.append({"tid": tid, "cls": t["cls"].iloc[0], "t_end": t["time_s"].iloc[-1], "t_start": t["time_s"].iloc[0],
+                     "ex": tail["cx"].iloc[-3:].median(), "ey": tail["cy"].iloc[-3:].median(),
+                     "sx": head["cx"].iloc[:3].median(), "sy": head["cy"].iloc[:3].median(), "vx": vx, "vy": vy})
+    T = pd.DataFrame(rows)
+    cands = []
+    for cls, sub in T.groupby("cls"):
+        r0 = (cfg.get("radius_ped_m", 1.2) if cls == "pedestrian" else cfg.get("radius_veh_m", 3.0)) * px_per_m
+        grow = cfg.get("radius_growth_m_per_s", 0.75) * px_per_m
+        ends = sub[["tid", "t_end", "ex", "ey", "vx", "vy"]].to_numpy()
+        starts = sub[["tid", "t_start", "sx", "sy"]].to_numpy()
+        for tid_a, te, ex, ey, vx, vy in ends:
+            gap = starts[:, 1] - te
+            ok = (gap > 0) & (gap <= max_gap) & (starts[:, 0] != tid_a)
+            if not ok.any():
+                continue
+            s_ok, gap_ok = starts[ok], gap[ok]
+            px, py = ex + vx * gap_ok, ey + vy * gap_ok
+            d = np.hypot(s_ok[:, 2] - px, s_ok[:, 3] - py)
+            within = d <= r0 + grow * gap_ok
+            for (tid_b, *_), dist, gp in zip(s_ok[within], d[within], gap_ok[within]):
+                cands.append((dist / px_per_m + 0.5 * gp, tid_a, tid_b))
+    cands.sort()
+    used_end, used_start, parent = set(), set(), {}
+    for _, a, b in cands:
+        if a in used_end or b in used_start:
+            continue
+        used_end.add(a); used_start.add(b); parent[b] = a
+
+    def root(x):
+        while x in parent:
+            x = parent[x]
+        return x
+
+    out = df.copy()
+    out["track_id_raw"] = out["track_id"]
+    out["track_id"] = out["track_id"].map(lambda x: root(x))
+    by_cls = T.set_index("tid").loc[list(parent.keys()), "cls"].value_counts().to_dict() if parent else {}
+    return out, {"merges": len(parent), "merges_by_class": {k: int(v) for k, v in by_cls.items()},
+                 "tracks_before": int(df["track_id"].nunique()), "tracks_after": int(out["track_id"].nunique())}
+
+
 def _odd(n: int) -> int:
     n = max(1, int(round(n)))
     return n if n % 2 == 1 else n + 1
@@ -174,12 +236,15 @@ def prepare(df: pd.DataFrame, meta: dict, zones: Zones, params: dict, scale_px_p
     else:
         scale = {**estimate_scale(df, params["calibration"]["car_length_m"]), "source": "median car length"}
     px_per_m = scale["px_per_m"]
+    df, stitch = stitch_tracks(df, fps_eff, px_per_m, params.get("stitching", {}))
+    df = majority_class(df)  # merged tracks: re-vote the class
     df = smooth_and_speed(df, fps_eff, px_per_m, params["filters"]["smooth_window_s"])
     summ = summarize_tracks(df, px_per_m, params["filters"])
     df = df[df["track_id"].isin(summ["track_id"])].merge(summ[["track_id", "category"]], on="track_id")
     info = {"fps": meta["fps"], "fps_eff": fps_eff, "vid_stride": meta["vid_stride"], "n_frames": meta["n_frames"],
             "n_processed_frames": n_proc, "duration_s": meta["n_frames"] / meta["fps"], "scale": scale,
             "px_per_m": px_per_m,
+            "stitching": stitch,
             "static_filter": {"cells_flagged": int(hotspots.sum()) if hotspots is not None else 0,
                               "ped_rows_removed": n_removed,
                               "ped_rows_removed_pct": round(100 * n_removed / max(1, n_raw_ped), 1)},

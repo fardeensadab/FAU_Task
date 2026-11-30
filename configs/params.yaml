@@ -13,6 +13,13 @@ static_filter:                     # remove fixed objects mistaken for pedestria
   cell_px: 8
   dilate: 1
 
+stitching:                         # join tracks broken by occlusion (trees, poles, crowds)
+  enabled: true
+  max_gap_s: 2.0                   # longest gap that may be bridged
+  radius_ped_m: 1.2                # new track must start this close to where the old one was heading
+  radius_veh_m: 3.0
+  radius_growth_m_per_s: 0.75      # allowed extra distance per second of gap
+
 filters:
   min_track_s: 1.0                 # drop tracks shorter than this (likely false detections)
   stationary_vehicle_disp_m: 3.0   # vehicle that never moves more than this = parked/stopped

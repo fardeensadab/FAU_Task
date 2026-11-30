@@ -155,3 +155,123 @@ def dist_compare(ax, series: dict, title, xlabel, bins=30, rng=None):
     ax.set_xlabel(xlabel, fontsize=8)
     ax.set_ylabel("density", fontsize=8)
     ax.legend(fontsize=7)
+
+
+# ------------------------------------------------------------------ clearer trajectory figures
+from matplotlib.collections import LineCollection
+from matplotlib.colors import Normalize
+
+
+def _faded(bg, keep=0.45):
+    """Greyscale, lightened background so coloured trajectories stand out."""
+    g = np.dot(bg[..., :3], [0.299, 0.587, 0.114])[..., None].repeat(3, axis=2)
+    return (keep * g + (1 - keep) * 255).astype(np.uint8)
+
+
+def _tracks(df, cats, min_path_px):
+    for tid, g in df[df["category"].isin(cats)].groupby("track_id"):
+        g = g.sort_values("frame")
+        xy = g[["sx", "sy"]].to_numpy()
+        if len(xy) > 2 and np.hypot(*np.diff(xy, axis=0).T).sum() >= min_path_px:
+            yield tid, g, xy
+
+
+def traj_by_heading(ax, bg, zones, df, title, px_per_m, min_path_m=4.0):
+    """Pedestrian paths coloured by walking direction (compass colours)."""
+    ax.imshow(_faded(bg))
+    segs, ang = [], []
+    for _, g, xy in _tracks(df, ["pedestrian"], min_path_m * px_per_m):
+        d = np.diff(xy, axis=0)
+        segs.append(np.stack([xy[:-1], xy[1:]], axis=1))
+        ang.append(np.degrees(np.arctan2(-d[:, 1], d[:, 0])) % 360)   # 0 = east, 90 = north
+    if segs:
+        lc = LineCollection(np.concatenate(segs), cmap="hsv", norm=Normalize(0, 360), linewidths=1.1, alpha=0.75)
+        lc.set_array(np.concatenate(ang))
+        ax.add_collection(lc)
+    _outline(ax, zones, road=False)
+    ax.set_xlim(0, FRAME_W); ax.set_ylim(FRAME_H, 0); ax.axis("off")
+    ax.set_title(f"{title}  ({len(segs)} pedestrians)", fontsize=10)
+    # compass legend
+    ins = ax.inset_axes([0.80, 0.80, 0.18, 0.18], projection="polar")
+    th = np.linspace(0, 2 * np.pi, 361)
+    ins.scatter(th, np.ones_like(th), c=np.degrees(th), cmap="hsv", s=12, norm=Normalize(0, 360))
+    ins.set_yticks([]); ins.set_xticks(np.radians([0, 90, 180, 270]), ["E", "N", "W", "S"], fontsize=7)
+    ins.set_ylim(0, 1.2); ins.grid(False); ins.set_facecolor((1, 1, 1, 0.7))
+
+
+def traj_by_speed(ax, bg, zones, df, title, px_per_m, cats=("vehicle_moving",), vmax=40, unit="km/h",
+                  min_path_m=10.0, cmap="plasma"):
+    """Paths coloured by instantaneous speed."""
+    ax.imshow(_faded(bg))
+    segs, spd = [], []
+    k = 3.6 if unit == "km/h" else 1.0
+    for _, g, xy in _tracks(df, list(cats), min_path_m * px_per_m):
+        segs.append(np.stack([xy[:-1], xy[1:]], axis=1))
+        spd.append(g["speed_mps"].to_numpy()[1:] * k)
+    if segs:
+        lc = LineCollection(np.concatenate(segs), cmap=cmap, norm=Normalize(0, vmax), linewidths=1.3, alpha=0.8)
+        lc.set_array(np.concatenate(spd))
+        ax.add_collection(lc)
+        cb = plt.colorbar(lc, ax=ax, fraction=0.04, pad=0.01)
+        cb.set_label(unit, fontsize=8)
+    _outline(ax, zones, road=False)
+    ax.set_xlim(0, FRAME_W); ax.set_ylim(FRAME_H, 0); ax.axis("off")
+    ax.set_title(f"{title}  ({len(segs)} tracks)", fontsize=10)
+
+
+def _resample(xy, n=60):
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(xy, axis=0).T))]
+    if d[-1] == 0:
+        return np.repeat(xy[:1], n, axis=0)
+    s = np.linspace(0, d[-1], n)
+    return np.c_[np.interp(s, d, xy[:, 0]), np.interp(s, d, xy[:, 1])]
+
+
+def _quadrant(x, y, cx, cy):
+    return ("N" if y < cy else "S") + ("W" if x < cx else "E")
+
+
+def flow_lines(ax, bg, zones, df, title, kind, px_per_m, min_count=2):
+    """Main flows: median path for each origin->destination, line width = number of tracks.
+    kind='pedestrian': corner to corner (NW/NE/SW/SE); kind='vehicle': street arm to street arm (N/S/E/W)."""
+    from .analysis import _arm  # same arm definition as the OD table
+    import shapely
+    ax.imshow(_faded(bg, 0.4))
+    c = zones.center
+    groups = {}
+    if kind == "pedestrian":
+        offroad = lambda x, y: not shapely.contains_xy(zones.road, x, y)
+        for _, g, xy in _tracks(df, ["pedestrian"], 6 * px_per_m):
+            (x0, y0), (x1, y1) = xy[0], xy[-1]
+            if not (offroad(x0, y0) and offroad(x1, y1)):
+                continue
+            a, b = _quadrant(x0, y0, c.x, c.y), _quadrant(x1, y1, c.x, c.y)
+            if a != b:
+                groups.setdefault((a, b), []).append(_resample(xy))
+        cmap = plt.get_cmap("tab20")
+    else:
+        for _, g, xy in _tracks(df, ["vehicle_moving"], 15 * px_per_m):
+            (x0, y0), (x1, y1) = xy[0], xy[-1]
+            if np.hypot(x0 - c.x, y0 - c.y) < 200 or np.hypot(x1 - c.x, y1 - c.y) < 200:
+                continue
+            a = _arm(np.array([x0]), np.array([y0]), c.x, c.y)[0]
+            b = _arm(np.array([x1]), np.array([y1]), c.x, c.y)[0]
+            if a != b:
+                groups.setdefault((a, b), []).append(_resample(xy))
+        cmap = plt.get_cmap("tab10")
+    items = sorted([(k, v) for k, v in groups.items() if len(v) >= min_count], key=lambda kv: -len(kv[1]))
+    mx = max([len(v) for _, v in items], default=1)
+    for i, ((a, b), paths) in enumerate(items):
+        med = np.median(np.stack(paths), axis=0)
+        w = 1.5 + 9 * len(paths) / mx
+        col = cmap(i % cmap.N)
+        ax.plot(med[:, 0], med[:, 1], color=col, lw=w, alpha=0.75, solid_capstyle="round",
+                label=f"{a}→{b}: {len(paths)}")
+        j = int(0.75 * len(med))
+        ax.annotate("", xy=med[j + 1], xytext=med[j - 1],
+                    arrowprops=dict(arrowstyle="-|>", color=col, lw=0, mutation_scale=10 + w * 2))
+    _outline(ax, zones, road=False)
+    ax.set_xlim(0, FRAME_W); ax.set_ylim(FRAME_H, 0); ax.axis("off")
+    ax.legend(loc="lower right", fontsize=6.5, framealpha=0.85, ncol=2 if len(items) > 8 else 1,
+              title="from→to: count", title_fontsize=7)
+    ax.set_title(title, fontsize=10)
