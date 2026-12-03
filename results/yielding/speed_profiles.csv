@@ -1,0 +1,161 @@
+movement,group,dist_m,n,mean_mps,lo_mps,hi_mps,year
+entering,no pedestrian in path,0.5,26,5.566,4.613,6.552,2019
+entering,no pedestrian in path,1.5,26,5.44,4.526,6.396,2019
+entering,no pedestrian in path,2.5,26,5.354,4.353,6.295,2019
+entering,no pedestrian in path,3.5,26,5.18,4.367,6.012,2019
+entering,no pedestrian in path,4.5,26,4.814,4.022,5.539,2019
+entering,no pedestrian in path,5.5,26,3.807,3.252,4.341,2019
+entering,no pedestrian in path,6.5,25,2.735,2.285,3.124,2019
+entering,no pedestrian in path,7.5,19,1.741,1.385,2.094,2019
+entering,no pedestrian in path,8.5,6,0.866,0.683,1.065,2019
+entering,pedestrian in path,0.5,11,3.369,2.546,4.35,2019
+entering,pedestrian in path,1.5,11,3.235,2.41,4.117,2019
+entering,pedestrian in path,2.5,11,2.842,1.854,3.806,2019
+entering,pedestrian in path,3.5,11,2.451,1.443,3.594,2019
+entering,pedestrian in path,4.5,11,2.086,1.051,3.206,2019
+entering,pedestrian in path,5.5,11,1.402,0.723,2.186,2019
+entering,pedestrian in path,6.5,10,1.46,0.818,2.093,2019
+entering,pedestrian in path,7.5,7,1.329,0.919,1.8,2019
+entering,pedestrian in path,8.5,5,1.029,0.401,1.812,2019
+entering,pedestrian in path,9.5,1,1.613,1.613,1.613,2019
+entering,pedestrian in path,10.5,1,1.094,1.094,1.094,2019
+entering,pedestrian in path,11.5,1,0.217,0.217,0.217,2019
+entering,pedestrian in path,12.5,1,0.105,0.105,0.105,2019
+straight,no pedestrian in path,0.5,74,7.977,7.558,8.438,2019
+straight,no pedestrian in path,1.5,74,7.901,7.502,8.302,2019
+straight,no pedestrian in path,2.5,74,7.84,7.408,8.251,2019
+straight,no pedestrian in path,3.5,74,7.802,7.371,8.215,2019
+straight,no pedestrian in path,4.5,74,7.769,7.374,8.185,2019
+straight,no pedestrian in path,5.5,74,7.744,7.341,8.138,2019
+straight,no pedestrian in path,6.5,74,7.73,7.321,8.107,2019
+straight,no pedestrian in path,7.5,74,7.71,7.342,8.144,2019
+straight,no pedestrian in path,8.5,74,7.673,7.273,8.094,2019
+straight,no pedestrian in path,9.5,74,7.649,7.252,8.064,2019
+straight,no pedestrian in path,10.5,74,7.62,7.213,8.017,2019
+straight,no pedestrian in path,11.5,74,7.58,7.18,8.005,2019
+straight,no pedestrian in path,12.5,74,7.532,7.118,7.954,2019
+straight,no pedestrian in path,13.5,74,7.477,7.026,7.922,2019
+straight,no pedestrian in path,14.5,74,7.422,6.94,7.858,2019
+straight,pedestrian in path,0.5,13,7.643,6.657,8.624,2019
+straight,pedestrian in path,1.5,13,7.598,6.598,8.651,2019
+straight,pedestrian in path,2.5,13,7.549,6.547,8.584,2019
+straight,pedestrian in path,3.5,13,7.484,6.453,8.679,2019
+straight,pedestrian in path,4.5,13,7.443,6.349,8.534,2019
+straight,pedestrian in path,5.5,13,7.355,6.384,8.406,2019
+straight,pedestrian in path,6.5,13,7.363,6.396,8.283,2019
+straight,pedestrian in path,7.5,13,7.257,6.307,8.313,2019
+straight,pedestrian in path,8.5,13,7.226,6.197,8.32,2019
+straight,pedestrian in path,9.5,13,7.191,6.153,8.262,2019
+straight,pedestrian in path,10.5,13,7.134,6.093,8.25,2019
+straight,pedestrian in path,11.5,13,7.068,6.038,8.199,2019
+straight,pedestrian in path,12.5,13,6.982,5.909,8.136,2019
+straight,pedestrian in path,13.5,13,6.95,5.916,8.05,2019
+straight,pedestrian in path,14.5,13,6.889,5.813,8.027,2019
+turning,no pedestrian in path,0.5,11,3.276,2.877,3.745,2019
+turning,no pedestrian in path,1.5,11,3.136,2.749,3.624,2019
+turning,no pedestrian in path,2.5,11,3.019,2.493,3.518,2019
+turning,no pedestrian in path,3.5,11,2.948,2.409,3.409,2019
+turning,no pedestrian in path,4.5,11,2.959,2.514,3.436,2019
+turning,no pedestrian in path,5.5,11,2.972,2.527,3.334,2019
+turning,no pedestrian in path,6.5,11,2.882,2.473,3.249,2019
+turning,no pedestrian in path,7.5,11,2.779,2.259,3.28,2019
+turning,no pedestrian in path,8.5,11,2.677,1.995,3.379,2019
+turning,no pedestrian in path,9.5,9,2.978,2.271,3.66,2019
+turning,no pedestrian in path,10.5,9,3.105,2.06,4.082,2019
+turning,no pedestrian in path,11.5,9,2.591,1.486,3.887,2019
+turning,no pedestrian in path,12.5,9,2.107,1.21,3.383,2019
+turning,no pedestrian in path,13.5,5,1.698,1.002,2.506,2019
+turning,no pedestrian in path,14.5,3,1.575,0.766,3.075,2019
+turning,pedestrian in path,0.5,33,3.552,3.006,4.063,2019
+turning,pedestrian in path,1.5,33,3.209,2.603,3.727,2019
+turning,pedestrian in path,2.5,33,3.126,2.612,3.629,2019
+turning,pedestrian in path,3.5,33,3.029,2.558,3.511,2019
+turning,pedestrian in path,4.5,33,2.992,2.536,3.41,2019
+turning,pedestrian in path,5.5,33,2.987,2.555,3.403,2019
+turning,pedestrian in path,6.5,33,3.057,2.705,3.414,2019
+turning,pedestrian in path,7.5,33,3.075,2.777,3.403,2019
+turning,pedestrian in path,8.5,33,3.076,2.771,3.401,2019
+turning,pedestrian in path,9.5,32,2.972,2.575,3.398,2019
+turning,pedestrian in path,10.5,32,2.965,2.545,3.439,2019
+turning,pedestrian in path,11.5,32,2.73,2.269,3.265,2019
+turning,pedestrian in path,12.5,29,2.561,2.036,3.104,2019
+turning,pedestrian in path,13.5,19,2.496,1.821,3.19,2019
+turning,pedestrian in path,14.5,15,2.258,1.51,3.024,2019
+entering,no pedestrian in path,0.5,13,5.147,3.757,6.595,2025
+entering,no pedestrian in path,1.5,13,5.273,4.03,6.606,2025
+entering,no pedestrian in path,2.5,13,5.04,3.804,6.262,2025
+entering,no pedestrian in path,3.5,13,4.485,3.337,5.657,2025
+entering,no pedestrian in path,4.5,13,3.428,2.474,4.355,2025
+entering,no pedestrian in path,5.5,13,2.803,2.074,3.545,2025
+entering,no pedestrian in path,6.5,7,2.312,1.523,2.995,2025
+entering,no pedestrian in path,7.5,4,1.107,0.77,1.445,2025
+entering,no pedestrian in path,8.5,1,0.405,0.405,0.405,2025
+entering,pedestrian in path,0.5,7,3.907,2.139,5.949,2025
+entering,pedestrian in path,1.5,7,3.873,2.017,5.737,2025
+entering,pedestrian in path,2.5,7,3.874,2.355,5.631,2025
+entering,pedestrian in path,3.5,7,3.593,2.234,5.104,2025
+entering,pedestrian in path,4.5,7,2.338,1.316,3.336,2025
+entering,pedestrian in path,5.5,7,1.521,0.748,2.43,2025
+entering,pedestrian in path,6.5,4,0.392,0.05,0.901,2025
+entering,pedestrian in path,7.5,4,0.346,0.044,0.648,2025
+entering,pedestrian in path,8.5,1,0.383,0.383,0.383,2025
+straight,no pedestrian in path,0.5,56,7.568,6.926,8.209,2025
+straight,no pedestrian in path,1.5,56,7.519,6.896,8.126,2025
+straight,no pedestrian in path,2.5,56,7.484,6.855,8.099,2025
+straight,no pedestrian in path,3.5,56,7.45,6.819,8.008,2025
+straight,no pedestrian in path,4.5,56,7.421,6.807,8.083,2025
+straight,no pedestrian in path,5.5,56,7.4,6.766,8.038,2025
+straight,no pedestrian in path,6.5,56,7.39,6.749,8.041,2025
+straight,no pedestrian in path,7.5,56,7.392,6.79,7.992,2025
+straight,no pedestrian in path,8.5,56,7.383,6.793,7.995,2025
+straight,no pedestrian in path,9.5,56,7.355,6.742,7.96,2025
+straight,no pedestrian in path,10.5,56,7.33,6.706,7.928,2025
+straight,no pedestrian in path,11.5,56,7.301,6.731,7.862,2025
+straight,no pedestrian in path,12.5,56,7.263,6.652,7.856,2025
+straight,no pedestrian in path,13.5,56,7.224,6.595,7.859,2025
+straight,no pedestrian in path,14.5,56,7.195,6.602,7.849,2025
+straight,pedestrian in path,0.5,3,7.971,6.748,9.904,2025
+straight,pedestrian in path,1.5,3,7.864,6.714,9.834,2025
+straight,pedestrian in path,2.5,3,7.771,6.634,9.78,2025
+straight,pedestrian in path,3.5,3,7.691,6.6,9.713,2025
+straight,pedestrian in path,4.5,3,7.627,6.556,9.704,2025
+straight,pedestrian in path,5.5,3,7.533,6.466,9.66,2025
+straight,pedestrian in path,6.5,3,7.466,6.359,9.653,2025
+straight,pedestrian in path,7.5,3,7.46,6.328,9.65,2025
+straight,pedestrian in path,8.5,3,7.369,6.181,9.602,2025
+straight,pedestrian in path,9.5,3,7.307,6.065,9.56,2025
+straight,pedestrian in path,10.5,3,7.266,5.985,9.532,2025
+straight,pedestrian in path,11.5,3,7.228,5.905,9.572,2025
+straight,pedestrian in path,12.5,3,7.147,5.744,9.563,2025
+straight,pedestrian in path,13.5,3,7.113,5.635,9.592,2025
+straight,pedestrian in path,14.5,3,7.131,5.664,9.603,2025
+turning,no pedestrian in path,0.5,11,4.588,4.001,5.081,2025
+turning,no pedestrian in path,1.5,11,4.42,3.886,4.917,2025
+turning,no pedestrian in path,2.5,11,4.325,3.794,4.802,2025
+turning,no pedestrian in path,3.5,11,4.234,3.671,4.734,2025
+turning,no pedestrian in path,4.5,11,4.19,3.585,4.707,2025
+turning,no pedestrian in path,5.5,11,4.169,3.603,4.701,2025
+turning,no pedestrian in path,6.5,11,4.21,3.578,4.813,2025
+turning,no pedestrian in path,7.5,11,4.22,3.528,4.823,2025
+turning,no pedestrian in path,8.5,11,4.104,3.382,4.8,2025
+turning,no pedestrian in path,9.5,11,3.891,3.001,4.788,2025
+turning,no pedestrian in path,10.5,10,3.69,2.579,4.69,2025
+turning,no pedestrian in path,11.5,9,3.853,2.65,4.917,2025
+turning,no pedestrian in path,12.5,7,3.854,2.736,4.795,2025
+turning,no pedestrian in path,13.5,6,3.497,2.725,4.201,2025
+turning,no pedestrian in path,14.5,5,2.051,1.492,2.921,2025
+turning,pedestrian in path,0.5,23,3.315,2.844,3.79,2025
+turning,pedestrian in path,1.5,23,2.952,2.374,3.543,2025
+turning,pedestrian in path,2.5,23,2.822,2.303,3.417,2025
+turning,pedestrian in path,3.5,23,2.819,2.244,3.384,2025
+turning,pedestrian in path,4.5,23,2.837,2.324,3.357,2025
+turning,pedestrian in path,5.5,23,2.821,2.305,3.393,2025
+turning,pedestrian in path,6.5,23,2.857,2.333,3.421,2025
+turning,pedestrian in path,7.5,23,2.981,2.489,3.538,2025
+turning,pedestrian in path,8.5,22,3.126,2.565,3.687,2025
+turning,pedestrian in path,9.5,22,2.836,2.121,3.543,2025
+turning,pedestrian in path,10.5,21,2.881,2.183,3.594,2025
+turning,pedestrian in path,11.5,17,3.008,2.304,3.758,2025
+turning,pedestrian in path,12.5,17,2.351,1.616,3.116,2025
+turning,pedestrian in path,13.5,10,2.34,1.694,3.225,2025
+turning,pedestrian in path,14.5,8,1.765,0.957,2.809,2025

@@ -7,6 +7,7 @@ Steps
   2. zones      fig00_zones.png (check the zone polygons)
   3. tracking   YOLOv8x + ByteTrack on both clips (GPU)          -> tracks/
   4. analysis   all metrics, figures, summary table, per-ID files -> results/, exports/
+     4b yielding  vehicles slowing / stopping for pedestrians at crosswalks -> results/yielding/, fig11-12
   5. validation frames for hand counting + comparison with the manual counts -> validation/, results/
   6. videos     boxes, blur, both, speed, speed_blur for both clips -> videos_out/
   7. zip        results_for_repo.zip (small results to copy into the GitHub repo)
@@ -59,6 +60,7 @@ def main():
         extra = (["--max-frames", a.max_frames] if a.max_frames else []) + (["--weights", a.weights] if a.weights else [])
         run("3/7 detection + tracking (GPU)", [S / "run_tracking.py", *common, *clips, *extra])
     run("4/7 analysis: metrics, figures, per-ID files", [S / "run_analysis.py", *common, *clips, "--results", results])
+    run("4b/7 yielding at crosswalks", [S / "run_yielding.py", *common, *clips, "--results", results])
     run("5a/7 validation frames", [S / "validation.py", "export", *common, *clips])
     run("5b/7 validation vs manual counts", [S / "validation.py", "compare", *common, *clips, "--results", results])
     if not a.skip_videos:

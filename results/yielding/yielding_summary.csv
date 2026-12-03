@@ -1,0 +1,25 @@
+year,scope,movement,group,passes,median_entry_kmh,median_min_kmh,slowed_pct,stopped_pct,queued_pct,p_min_speed,p_slowed
+2019,all passes,entering,no pedestrian in path,26,18.0,4.9,57.7,15.4,23.1,0.004,0.262
+2019,all passes,entering,pedestrian in path,11,12.2,0.0,81.8,63.6,9.1,0.004,0.262
+2019,all passes,straight,no pedestrian in path,74,29.1,26.6,0.0,0.0,8.1,0.382,1.0
+2019,all passes,straight,pedestrian in path,13,27.1,25.3,0.0,0.0,0.0,0.382,1.0
+2019,all passes,turning,no pedestrian in path,11,11.3,4.5,54.5,0.0,27.3,0.871,1.0
+2019,all passes,turning,pedestrian in path,33,14.1,5.4,51.5,24.2,3.0,0.871,1.0
+2019,not queued,entering,no pedestrian in path,20,21.7,5.4,50.0,10.0,0.0,0.007,0.235
+2019,not queued,entering,pedestrian in path,10,11.7,0.0,80.0,60.0,0.0,0.007,0.235
+2019,not queued,straight,no pedestrian in path,68,29.1,26.6,0.0,0.0,0.0,0.25,1.0
+2019,not queued,straight,pedestrian in path,13,27.1,25.3,0.0,0.0,0.0,0.25,1.0
+2019,not queued,turning,no pedestrian in path,8,10.9,6.0,50.0,0.0,0.0,0.906,1.0
+2019,not queued,turning,pedestrian in path,32,14.4,5.4,50.0,21.9,0.0,0.906,1.0
+2025,all passes,entering,no pedestrian in path,13,17.6,5.8,46.2,15.4,23.1,0.047,0.374
+2025,all passes,entering,pedestrian in path,7,13.8,0.0,71.4,71.4,0.0,0.047,0.374
+2025,all passes,straight,no pedestrian in path,56,29.7,27.1,1.8,1.8,8.9,0.935,1.0
+2025,all passes,straight,pedestrian in path,3,26.4,22.6,0.0,0.0,0.0,0.935,1.0
+2025,all passes,turning,no pedestrian in path,11,17.6,11.7,9.1,0.0,18.2,0.004,0.003
+2025,all passes,turning,pedestrian in path,23,12.5,4.3,65.2,34.8,8.7,0.004,0.003
+2025,not queued,entering,no pedestrian in path,10,18.8,7.8,30.0,0.0,0.0,0.045,0.153
+2025,not queued,entering,pedestrian in path,7,13.8,0.0,71.4,71.4,0.0,0.045,0.153
+2025,not queued,straight,no pedestrian in path,51,29.8,27.5,0.0,0.0,0.0,0.776,1.0
+2025,not queued,straight,pedestrian in path,3,26.4,22.6,0.0,0.0,0.0,0.776,1.0
+2025,not queued,turning,no pedestrian in path,9,16.8,11.7,11.1,0.0,0.0,0.01,0.017
+2025,not queued,turning,pedestrian in path,21,12.5,4.3,61.9,33.3,0.0,0.01,0.017

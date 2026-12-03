@@ -17,6 +17,27 @@ Both clips are **7 minutes of daylight** (0:00–7:00 of each sample video), 832
 | + | Bounding boxes | videos with boxes, IDs and short trails |
 | + | Live speed | videos with each object's ID and current speed (m/s pedestrians, km/h vehicles) and 3 s trails |
 | + | Per-ID text files | per-frame and per-ID tables + MOTChallenge file for further analysis |
+| + | Yielding at crosswalks | do vehicles slow down or stop when a pedestrian is in their path? speed profiles before each crosswalk, 2019 vs 2025 (see below) |
+
+## Extra analysis — yielding at crosswalks
+
+`scripts/run_yielding.py` (also step 4b of `run_all.py`; needs only the existing tracks, no GPU, about 10 s).
+
+- **Pass** = one moving vehicle driving into one crosswalk (the first time its centre enters the crosswalk).
+  Only passes with at least 5 m of approach in view are used (vehicles entering from the frame edge are often seen
+  for only a few metres).
+- **Pedestrian in path** = a pedestrian on that crosswalk within 6 m of the point where the vehicle enters it, while
+  the vehicle was in its last 10 m.
+- **Movement**: *turning* = leaving the intersection after a turn (crosses pedestrians who usually have a green light:
+  the real yielding case); *entering* = driving into the intersection (the intersection is signalised, so a stop here is
+  mostly a red light); *straight* = leaving straight ahead.
+- **Measures**: speed profile over the last 15 m (1 m bins, 95% bootstrap interval), lowest speed in the last 10 m,
+  *stopped* (< 0.5 m/s), *slowed to walking pace* (< 1.5 m/s = 5.4 km/h). Vehicles queued behind another vehicle
+  are flagged and reported separately. Tests: Mann–Whitney (lowest speed) and Fisher exact (shares).
+- Outputs: `results/yielding/` (passes_<clip>.csv, speed_profiles.csv, yielding_summary.csv, year_comparison.csv,
+  summary.md) and `results/figures/fig11_yielding_speed_profiles.png`, `fig12_yielding_summary.png`.
+- Limits: distances are measured from the vehicle centre (the front bumper is about 2.3 m ahead); signal phases are not
+  known; groups are small (about 10–35 passes each), so differences of a few percentage points are not meaningful.
 
 ## Item 7 — near-misses and accident anticipation
 
@@ -58,9 +79,10 @@ detected near-misses are real.
 configs/      clip2019.yaml, clip2025.yaml, full2019.yaml (zone polygons), params.yaml (all thresholds),
               accident.yaml (item 7 thresholds), bytetrack_constellation.yaml
 src/traffic/  tracking, preprocessing/calibration, analysis, export, rendering, validation, plotting,
-              conflicts.py + conflict_render.py (item 7)
+              yielding.py (yielding at crosswalks), conflicts.py + conflict_render.py (item 7)
 scripts/      run_all.py (runs everything) + the single steps: download_data.py, preview_zones.py,
-              run_tracking.py, run_analysis.py, validation.py, render_videos.py; run_accident.py (item 7)
+              run_tracking.py, run_analysis.py, run_yielding.py, validation.py, render_videos.py;
+              run_accident.py (item 7)
 notebooks/    colab_pipeline.ipynb (items 1–6), colab_accident_anticipation.ipynb (item 7)
 validation/   manual_counts.csv  (the hand counts used for validation)
 results/      small outputs copied from a run: metrics, summary table, figures (large files live in Google Drive)
@@ -101,6 +123,9 @@ tracking with YOLOv8x is slow without a GPU.
     fig04c main flows (median path per origin→destination, line width = number of people/vehicles)
   - fig05–06 pedestrian / vehicle heatmaps, fig07 crossing outside crosswalks, fig08 crosswalk usage,
     fig09 waiting, fig10 vehicle movements (origin–destination)
+  - fig11 yielding: vehicle speed approaching crosswalks with / without a pedestrian in the path,
+    fig12 yielding summary (stopped, slowed, lowest speed; 2019 vs 2025)
+- `results/yielding/` — passes per clip, speed profiles, summary and 2019 vs 2025 tables
 - `videos_out/` (Drive) — `<clip>_boxes` (boxes + IDs + trails), `_blur` (privacy), `_both` (blur + boxes),
   `_speed` (ID + live speed + 3 s trails), `_speed_blur` (same, pedestrians blurred)
 - `results/<clip>/` — metrics.json, counts_per_minute.csv, density_timeseries.csv, od_vehicles.csv, wait_episodes.csv, tracks_summary.csv

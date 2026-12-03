@@ -1,0 +1,267 @@
+track_id,crosswalk,movement,origin_arm,t_enter_s,observed_approach_m,used,ped_on_crosswalk,n_peds,ped_near_path,v_entry_mps,v_min_mps,d_at_vmin_m,stopped,slowed,approach_time_s,queued_behind_vehicle,group
+1.0,north,straight,S,54.74,14.9,True,False,0,False,4.079,3.907,4.033,False,False,2.464,True,no pedestrian in path
+2.0,north,entering,N,42.28,6.0,True,True,8,True,2.322,0.0,5.031,True,True,42.284,False,pedestrian in path
+17.0,north,entering,N,46.55,6.8,True,True,8,True,1.496,0.0,6.791,True,True,46.546,False,pedestrian in path
+97.0,north,entering,N,49.81,8.8,True,True,1,True,6.345,0.0,8.712,True,True,31.763,True,pedestrian in path
+109.0,north,turning,W,32.5,14.6,True,False,0,False,3.673,2.056,9.976,False,False,6.392,False,no pedestrian in path
+126.0,north,turning,W,35.89,14.7,True,False,0,False,3.56,2.711,7.912,False,False,5.927,True,no pedestrian in path
+147.0,north,straight,S,53.0,14.8,True,False,0,False,4.237,3.58,8.345,False,False,2.53,False,no pedestrian in path
+187.0,north,straight,S,57.4,14.7,True,False,0,False,3.936,3.848,1.7,False,False,2.464,False,no pedestrian in path
+188.0,north,entering,N,52.87,8.2,True,False,0,False,5.508,1.088,8.152,False,True,2.264,False,no pedestrian in path
+192.0,north,entering,N,55.14,7.1,True,False,0,False,2.503,0.539,7.039,False,True,4.129,False,no pedestrian in path
+207.0,north,entering,N,54.8,7.7,True,False,0,False,6.914,1.57,7.656,False,False,1.665,True,no pedestrian in path
+231.0,north,straight,S,66.39,15.0,True,False,0,False,6.494,3.398,9.946,False,False,2.064,False,no pedestrian in path
+236.0,north,entering,N,58.13,2.7,False,False,0,False,3.095,0.552,2.706,False,True,1.465,True,no pedestrian in path
+250.0,north,straight,S,69.39,14.8,True,False,0,False,6.212,4.957,9.947,False,False,1.865,False,no pedestrian in path
+252.0,north,entering,N,61.2,6.9,True,False,0,False,3.506,1.065,6.652,False,True,2.198,False,no pedestrian in path
+263.0,north,entering,N,63.46,7.6,True,False,0,False,3.426,1.329,7.38,False,True,2.331,True,no pedestrian in path
+300.0,north,straight,S,72.72,14.8,True,False,0,False,8.192,6.866,9.795,False,False,1.332,False,no pedestrian in path
+329.0,north,entering,N,72.78,7.2,True,False,0,False,8.443,2.206,7.211,False,False,1.265,False,no pedestrian in path
+330.0,north,straight,S,75.58,14.9,True,False,0,False,8.298,7.375,8.105,False,False,1.265,False,no pedestrian in path
+339.0,north,straight,S,77.11,14.6,True,False,0,False,7.972,7.423,8.075,False,False,1.265,False,no pedestrian in path
+349.0,north,straight,S,78.58,14.8,True,False,0,False,8.081,7.809,7.997,False,False,1.265,False,no pedestrian in path
+364.0,north,straight,S,80.04,14.5,True,False,0,False,8.566,8.278,5.605,False,False,1.199,False,no pedestrian in path
+443.0,north,entering,N,129.72,7.5,True,True,3,True,4.006,0.0,6.421,True,True,36.025,False,pedestrian in path
+489.0,north,turning,W,120.73,14.9,True,True,2,True,3.925,2.209,9.978,False,False,3.596,False,pedestrian in path
+547.0,north,entering,N,131.18,8.3,True,True,1,True,5.538,0.839,8.279,False,True,2.53,False,pedestrian in path
+548.0,north,straight,S,134.71,15.0,True,False,0,False,7.959,7.14,9.546,False,False,1.332,False,no pedestrian in path
+557.0,north,entering,N,141.04,8.3,True,True,1,False,2.218,0.582,4.854,False,True,9.056,False,no pedestrian in path
+562.0,north,straight,S,137.71,14.9,True,False,0,False,7.607,7.08,9.908,False,False,1.398,False,no pedestrian in path
+603.0,north,entering,N,144.7,7.0,True,False,0,False,9.522,2.956,6.996,False,False,1.132,False,no pedestrian in path
+604.0,north,straight,S,148.36,14.5,True,True,1,False,11.394,10.868,9.497,False,False,0.866,False,no pedestrian in path
+611.0,north,straight,S,149.89,14.7,True,True,1,False,11.333,11.029,9.557,False,False,0.866,False,no pedestrian in path
+639.0,north,straight,S,156.62,14.9,True,True,1,False,10.775,10.649,2.717,False,False,0.932,False,no pedestrian in path
+644.0,north,straight,S,158.48,15.0,True,True,1,False,10.562,10.356,4.977,False,False,0.999,False,no pedestrian in path
+652.0,north,straight,S,160.48,14.5,True,True,1,False,9.775,9.69,3.085,False,False,0.999,False,no pedestrian in path
+654.0,north,entering,N,160.01,6.5,True,True,1,True,3.399,2.37,5.336,False,False,1.798,False,pedestrian in path
+668.0,north,straight,S,165.01,14.6,True,True,1,False,9.929,9.581,6.196,False,False,0.999,False,no pedestrian in path
+670.0,north,straight,S,167.8,14.5,True,True,1,False,9.685,9.387,4.359,False,False,0.999,False,no pedestrian in path
+672.0,north,entering,N,166.61,6.3,True,True,1,True,4.566,2.125,6.28,False,False,1.532,False,pedestrian in path
+696.0,north,straight,S,224.4,14.8,True,False,0,False,7.073,6.175,9.795,False,False,1.532,False,no pedestrian in path
+703.0,north,turning,E,188.98,11.9,True,True,2,True,2.35,1.543,3.189,False,False,5.261,False,pedestrian in path
+710.0,north,entering,N,214.15,8.4,True,True,3,True,0.848,0.0,5.428,True,True,29.099,False,pedestrian in path
+764.0,north,entering,N,218.35,8.5,True,False,0,False,4.538,0.199,6.659,True,True,7.525,True,no pedestrian in path
+787.0,north,entering,N,220.61,8.3,True,False,0,False,5.477,0.784,8.337,False,True,2.53,True,no pedestrian in path
+799.0,north,straight,S,226.4,14.8,True,False,0,False,7.108,6.328,9.968,False,False,1.531,False,no pedestrian in path
+817.0,north,entering,N,226.47,2.4,False,False,0,False,0.818,0.451,0.679,True,True,1.864,False,no pedestrian in path
+826.0,north,straight,S,229.6,14.6,True,False,0,False,7.845,7.375,9.822,False,False,1.332,False,no pedestrian in path
+843.0,north,entering,N,232.06,7.3,True,False,0,False,3.111,0.284,7.234,True,True,4.195,True,no pedestrian in path
+850.0,north,straight,S,232.99,14.4,True,False,0,False,9.337,9.183,3.678,False,False,1.065,False,no pedestrian in path
+856.0,north,entering,N,234.66,7.3,True,True,1,False,9.813,2.639,7.327,False,False,1.132,False,no pedestrian in path
+861.0,north,straight,S,237.59,14.8,True,True,1,False,7.956,7.698,4.625,False,False,1.265,False,no pedestrian in path
+867.0,north,entering,N,237.06,7.1,True,True,1,False,10.133,3.284,7.053,False,False,1.066,False,no pedestrian in path
+869.0,north,straight,S,240.65,14.9,True,False,0,False,6.854,6.854,1.657,False,False,1.398,False,no pedestrian in path
+873.0,north,entering,N,240.72,7.6,True,False,0,False,3.853,1.522,7.647,False,False,1.998,False,no pedestrian in path
+877.0,north,straight,S,243.78,14.7,True,False,0,False,7.405,7.108,7.557,False,False,1.398,False,no pedestrian in path
+885.0,north,entering,N,243.18,6.8,True,False,0,False,4.114,1.406,6.771,False,True,1.931,False,no pedestrian in path
+895.0,north,straight,S,247.05,14.7,True,False,0,False,9.963,9.501,9.632,False,False,0.999,False,no pedestrian in path
+900.0,north,straight,S,248.44,14.4,True,False,0,False,9.724,9.664,9.853,False,False,1.065,False,no pedestrian in path
+904.0,north,entering,N,247.84,2.1,False,False,0,False,3.28,0.8,2.029,False,True,1.199,False,no pedestrian in path
+907.0,north,entering,N,250.17,7.7,True,True,1,False,3.177,1.034,7.404,False,True,2.797,True,no pedestrian in path
+919.0,north,straight,S,253.77,14.4,True,True,1,True,9.415,9.415,0.0,False,False,1.065,False,pedestrian in path
+934.0,north,straight,S,255.57,14.3,True,False,0,False,9.253,9.253,0.0,False,False,1.065,False,no pedestrian in path
+938.0,north,straight,S,257.03,14.9,True,False,0,False,9.626,9.36,4.063,False,False,1.066,False,no pedestrian in path
+956.0,north,entering,N,310.5,7.6,True,True,8,True,3.096,0.0,4.819,True,True,53.937,False,pedestrian in path
+961.0,north,straight,S,313.43,14.8,True,False,0,False,6.649,6.011,9.615,False,False,1.531,False,no pedestrian in path
+970.0,north,entering,N,307.91,8.1,True,True,8,True,3.713,0.0,5.549,True,True,48.743,False,pedestrian in path
+1015.0,north,turning,W,281.94,14.3,True,True,6,True,2.002,1.295,2.366,False,True,9.189,False,pedestrian in path
+1097.0,north,turning,E,287.2,12.1,True,True,3,True,1.792,1.043,1.576,False,True,5.261,False,pedestrian in path
+1162.0,north,entering,N,311.1,8.2,True,False,0,False,6.82,0.827,8.218,False,True,2.197,False,no pedestrian in path
+1164.0,north,straight,S,316.1,14.8,True,False,0,False,7.556,6.828,9.917,False,False,1.398,False,no pedestrian in path
+1166.0,north,entering,N,313.57,8.0,True,False,0,False,6.573,1.234,8.003,False,True,1.931,False,no pedestrian in path
+1173.0,north,entering,N,316.03,7.8,True,False,0,False,7.365,1.46,7.779,False,True,1.731,False,no pedestrian in path
+1175.0,north,straight,S,319.29,14.8,True,False,0,False,6.971,6.109,9.994,False,False,1.532,False,no pedestrian in path
+1177.0,north,entering,N,316.03,2.2,False,False,0,False,4.772,1.751,2.192,False,False,0.799,False,no pedestrian in path
+1190.0,north,straight,S,321.89,15.0,True,False,0,False,6.122,6.122,0.0,False,False,1.531,False,no pedestrian in path
+1194.0,north,straight,S,323.49,14.8,True,False,0,False,5.775,5.775,0.0,False,False,1.598,True,no pedestrian in path
+1200.0,north,straight,S,325.55,14.9,True,False,0,False,5.435,5.402,1.552,False,False,1.798,False,no pedestrian in path
+1209.0,north,entering,N,325.15,7.5,True,False,0,False,8.02,3.332,7.531,False,False,1.332,False,no pedestrian in path
+1216.0,north,entering,N,327.55,7.8,True,False,0,False,4.386,1.586,7.769,False,False,1.931,False,no pedestrian in path
+1217.0,north,straight,S,330.81,14.7,True,False,0,False,7.867,7.064,8.842,False,False,1.332,False,no pedestrian in path
+1218.0,north,entering,N,328.02,6.6,True,False,0,False,9.86,2.171,6.574,False,False,1.132,False,no pedestrian in path
+1226.0,north,straight,S,333.08,15.0,True,True,1,True,7.961,7.026,7.606,False,False,1.398,False,pedestrian in path
+1229.0,north,entering,N,332.21,7.5,True,True,1,False,6.675,1.956,7.509,False,False,1.531,False,no pedestrian in path
+1231.0,north,straight,S,335.61,14.6,True,True,1,True,7.754,7.294,7.77,False,False,1.332,False,pedestrian in path
+1238.0,north,straight,S,337.41,14.7,True,False,0,False,7.833,7.481,7.6,False,False,1.332,False,no pedestrian in path
+1258.0,north,straight,S,343.13,14.7,True,True,1,False,9.3,7.865,9.634,False,False,1.132,False,no pedestrian in path
+1262.0,north,straight,S,345.0,14.6,True,True,1,False,8.823,8.35,3.991,False,False,1.199,False,no pedestrian in path
+1267.0,north,entering,N,343.87,6.7,True,True,1,False,4.519,2.164,6.439,False,False,1.665,False,no pedestrian in path
+1280.0,north,straight,S,348.73,14.6,True,True,2,False,8.267,8.133,5.863,False,False,1.199,False,no pedestrian in path
+1284.0,north,straight,S,349.86,14.8,True,True,2,False,8.237,7.94,4.116,False,False,1.265,True,no pedestrian in path
+1289.0,north,straight,S,351.06,14.8,True,True,2,False,7.913,7.812,6.258,False,False,1.265,True,no pedestrian in path
+1313.0,north,straight,S,402.13,14.9,True,False,0,False,7.295,6.674,9.773,False,False,1.465,False,no pedestrian in path
+1353.0,north,turning,W,368.1,14.0,True,True,2,True,4.457,3.653,9.392,False,False,4.462,False,pedestrian in path
+1425.0,north,turning,E,390.41,12.5,True,True,3,True,4.843,3.952,3.965,False,False,3.13,False,pedestrian in path
+1446.0,north,entering,N,397.94,6.7,True,True,2,False,2.558,0.011,2.339,True,True,9.722,False,no pedestrian in path
+1469.0,north,straight,S,403.86,14.7,True,False,0,False,7.604,7.467,9.701,False,False,1.332,False,no pedestrian in path
+1488.0,north,straight,S,407.86,14.9,True,False,0,False,6.799,6.799,0.0,False,False,1.398,False,no pedestrian in path
+1501.0,north,straight,S,409.72,14.6,True,False,0,False,5.764,5.764,0.0,False,False,1.465,False,no pedestrian in path
+1518.0,north,straight,S,413.52,14.6,True,True,1,False,4.842,4.842,0.0,False,False,1.798,False,no pedestrian in path
+1529.0,north,straight,S,415.98,14.9,True,True,1,False,4.404,4.243,0.909,False,False,2.131,True,no pedestrian in path
+1532.0,north,straight,S,418.84,14.8,True,True,2,False,2.004,2.004,0.0,False,False,3.329,True,no pedestrian in path
+61.0,south,turning,W,16.78,12.5,True,True,3,True,2.869,1.64,3.349,False,False,5.061,False,pedestrian in path
+97.0,south,straight,N,52.54,14.9,True,False,0,False,9.239,7.998,9.832,False,False,1.199,False,no pedestrian in path
+147.0,south,entering,S,46.48,3.6,False,False,0,False,2.804,0.005,3.425,True,True,11.586,False,no pedestrian in path
+187.0,south,entering,S,52.14,3.7,False,False,0,False,3.875,0.747,3.663,False,True,1.864,False,no pedestrian in path
+188.0,south,straight,N,56.0,14.6,True,False,0,False,8.364,6.934,9.747,False,False,1.332,False,no pedestrian in path
+207.0,south,straight,N,57.6,14.6,True,False,0,False,8.109,7.479,9.75,False,False,1.265,False,no pedestrian in path
+209.0,south,entering,S,55.27,3.6,False,False,0,False,3.874,0.625,3.384,False,True,2.064,False,no pedestrian in path
+231.0,south,entering,S,57.67,3.6,False,False,0,False,4.139,0.825,3.445,False,True,1.532,True,no pedestrian in path
+250.0,south,entering,S,63.79,3.7,False,False,0,False,1.867,0.24,1.708,True,True,5.194,True,no pedestrian in path
+279.0,south,entering,S,65.59,3.8,False,False,0,False,2.078,0.608,3.836,False,True,2.664,False,no pedestrian in path
+300.0,south,entering,S,68.65,3.3,False,False,0,False,2.303,0.442,3.253,True,True,2.464,False,no pedestrian in path
+308.0,south,entering,S,68.92,3.5,False,False,0,False,3.757,0.876,3.306,False,True,1.665,False,no pedestrian in path
+322.0,south,entering,S,71.58,3.6,False,False,0,False,3.77,0.968,3.523,False,True,1.598,True,no pedestrian in path
+329.0,south,straight,N,75.38,14.8,True,False,0,False,8.408,7.903,2.919,False,False,1.265,False,no pedestrian in path
+330.0,south,entering,S,72.52,2.7,False,False,0,False,5.652,1.467,2.703,False,True,0.932,False,no pedestrian in path
+339.0,south,entering,S,74.11,3.0,False,False,0,False,6.459,1.768,3.026,False,False,0.799,True,no pedestrian in path
+349.0,south,entering,S,75.71,2.8,False,False,0,False,7.142,2.591,2.793,False,False,0.732,True,no pedestrian in path
+364.0,south,entering,S,77.31,2.8,False,False,0,False,7.426,2.888,2.777,False,False,0.666,False,no pedestrian in path
+423.0,south,turning,W,99.35,12.7,True,True,5,True,2.397,1.499,1.55,False,True,6.326,False,pedestrian in path
+443.0,south,straight,N,133.64,15.0,True,False,0,False,6.703,5.69,9.647,False,False,1.598,False,no pedestrian in path
+463.0,south,turning,W,104.34,12.3,True,True,2,True,4.065,1.209,4.833,False,True,5.46,False,pedestrian in path
+518.0,south,turning,W,180.59,12.5,True,False,0,False,2.944,0.624,3.53,False,True,9.589,False,no pedestrian in path
+547.0,south,straight,N,134.51,14.7,True,False,0,False,6.82,6.532,5.064,False,False,1.532,False,no pedestrian in path
+548.0,south,entering,S,131.31,3.8,False,False,0,False,4.759,0.637,3.719,False,True,1.864,False,no pedestrian in path
+562.0,south,entering,S,134.44,3.3,False,False,0,False,6.146,1.378,3.271,False,True,0.999,False,no pedestrian in path
+572.0,south,entering,S,137.57,3.4,False,False,0,False,2.924,0.95,3.192,False,True,1.598,False,no pedestrian in path
+597.0,south,entering,S,142.57,2.9,False,False,0,False,6.404,2.685,1.887,False,False,0.799,False,no pedestrian in path
+603.0,south,straight,N,146.96,14.5,True,False,0,False,9.567,9.243,9.628,False,False,1.065,False,no pedestrian in path
+604.0,south,entering,S,146.3,2.3,False,False,0,False,8.831,4.099,2.268,False,False,0.533,False,no pedestrian in path
+611.0,south,entering,S,147.83,1.9,False,False,0,False,5.448,4.671,1.89,False,False,0.399,False,no pedestrian in path
+639.0,south,entering,S,154.49,1.8,False,False,0,False,4.763,4.763,0.0,False,False,0.399,False,no pedestrian in path
+644.0,south,entering,S,156.22,1.8,False,False,0,False,7.187,2.761,1.46,False,False,0.533,False,no pedestrian in path
+652.0,south,entering,S,158.28,2.3,False,False,0,False,9.103,4.381,2.335,False,False,0.533,False,no pedestrian in path
+668.0,south,entering,S,162.68,2.4,False,False,0,False,7.923,2.621,2.374,False,False,0.599,False,no pedestrian in path
+670.0,south,entering,S,165.47,2.4,False,False,0,False,8.196,3.618,2.396,False,False,0.599,False,no pedestrian in path
+693.0,south,turning,W,185.38,12.8,True,False,0,False,2.645,0.937,9.96,False,True,4.661,False,no pedestrian in path
+696.0,south,entering,S,220.28,3.5,False,True,1,True,3.237,0.0,2.405,True,True,43.815,False,pedestrian in path
+710.0,south,straight,N,219.81,14.9,True,False,0,False,8.186,6.123,9.686,False,False,1.398,False,no pedestrian in path
+764.0,south,straight,N,221.54,14.6,True,False,0,False,8.891,7.119,9.792,False,False,1.265,False,no pedestrian in path
+787.0,south,straight,N,223.81,14.8,True,False,0,False,8.063,6.888,9.934,False,False,1.398,False,no pedestrian in path
+799.0,south,entering,S,222.61,3.6,False,False,0,False,4.332,0.833,3.452,False,True,1.731,True,no pedestrian in path
+826.0,south,entering,S,226.47,3.1,False,False,0,False,6.179,1.801,3.103,False,False,0.866,False,no pedestrian in path
+844.0,south,entering,S,229.2,2.8,False,False,0,False,4.428,1.372,2.825,False,True,0.999,False,no pedestrian in path
+850.0,south,entering,S,230.6,2.4,False,False,0,False,7.969,3.441,2.377,False,False,0.533,False,no pedestrian in path
+856.0,south,straight,N,236.72,14.5,True,False,0,False,11.091,10.442,9.719,False,False,0.932,False,no pedestrian in path
+861.0,south,entering,S,234.79,2.6,False,False,0,False,7.05,2.437,2.611,False,False,0.666,False,no pedestrian in path
+867.0,south,straight,N,239.12,14.8,True,False,0,False,11.042,10.468,9.327,False,False,0.932,False,no pedestrian in path
+869.0,south,entering,S,237.52,2.7,False,False,0,False,6.953,3.023,2.683,False,False,0.666,False,no pedestrian in path
+877.0,south,entering,S,240.72,2.8,False,False,0,False,6.973,2.619,2.771,False,False,0.732,False,no pedestrian in path
+886.0,south,entering,S,243.12,3.5,False,False,0,False,2.406,0.947,3.053,False,True,1.731,False,no pedestrian in path
+895.0,south,entering,S,244.71,2.1,False,False,0,False,7.981,3.723,2.081,False,False,0.533,False,no pedestrian in path
+900.0,south,entering,S,246.05,2.7,False,False,0,False,7.518,2.343,2.658,False,False,0.666,True,no pedestrian in path
+914.0,south,entering,S,251.44,3.4,False,False,0,False,4.651,1.145,3.256,False,True,1.265,False,no pedestrian in path
+919.0,south,entering,S,251.44,2.5,False,False,0,False,8.41,3.537,2.49,False,False,0.599,False,no pedestrian in path
+934.0,south,entering,S,253.24,2.5,False,False,0,False,8.69,3.994,2.456,False,False,0.533,False,no pedestrian in path
+938.0,south,entering,S,254.7,2.2,False,False,0,False,8.654,4.08,2.174,False,False,0.533,False,no pedestrian in path
+956.0,south,straight,N,315.03,14.9,True,True,2,True,5.933,4.921,9.584,False,False,1.865,False,pedestrian in path
+961.0,south,entering,S,308.97,3.5,False,True,10,True,3.211,0.0,2.421,True,True,51.34,False,pedestrian in path
+970.0,south,straight,N,311.24,14.9,True,True,2,False,9.113,7.009,9.744,False,False,1.265,False,no pedestrian in path
+1042.0,south,turning,W,291.53,12.4,True,True,9,True,1.213,0.0,4.715,True,True,18.578,False,pedestrian in path
+1162.0,south,straight,N,313.7,14.7,True,True,2,False,9.321,8.619,9.735,False,False,1.132,False,no pedestrian in path
+1164.0,south,entering,S,312.7,3.5,False,True,2,False,5.122,0.872,3.549,False,True,1.398,False,no pedestrian in path
+1166.0,south,straight,N,316.5,14.6,True,True,2,False,8.077,7.378,9.762,False,False,1.332,False,no pedestrian in path
+1173.0,south,straight,N,318.83,14.8,True,True,2,False,7.823,7.591,2.629,False,False,1.332,False,no pedestrian in path
+1175.0,south,entering,S,315.63,2.9,False,True,2,False,5.27,1.47,2.891,False,True,0.932,False,no pedestrian in path
+1177.0,south,straight,N,320.63,14.7,True,True,2,True,4.713,4.111,5.031,False,False,2.331,False,pedestrian in path
+1190.0,south,entering,S,318.36,3.1,False,True,2,False,5.565,1.434,3.14,False,True,0.932,False,no pedestrian in path
+1194.0,south,entering,S,319.96,3.2,False,True,2,False,5.196,1.539,2.857,False,False,1.065,True,no pedestrian in path
+1200.0,south,entering,S,321.96,2.7,False,True,2,False,5.802,1.751,2.456,False,False,0.866,False,no pedestrian in path
+1209.0,south,straight,N,327.75,14.9,True,True,2,False,8.534,8.07,9.636,False,False,1.199,False,no pedestrian in path
+1210.0,south,entering,S,325.49,3.1,False,True,2,False,4.035,1.313,3.061,False,True,1.132,False,no pedestrian in path
+1217.0,south,entering,S,327.48,3.4,False,True,2,False,5.262,1.137,3.13,False,True,1.199,False,no pedestrian in path
+1218.0,south,straight,N,330.01,14.6,True,True,2,True,11.303,10.476,9.841,False,False,0.932,False,pedestrian in path
+1226.0,south,entering,S,329.75,3.1,False,True,2,False,5.476,1.404,3.066,False,True,0.999,False,no pedestrian in path
+1229.0,south,straight,N,335.48,14.8,True,True,2,True,6.96,6.294,9.822,False,False,1.532,False,pedestrian in path
+1231.0,south,entering,S,332.55,3.1,False,True,2,False,6.929,2.831,3.08,False,False,0.799,False,no pedestrian in path
+1238.0,south,entering,S,334.48,2.9,False,True,2,False,7.873,1.98,1.309,False,False,0.799,False,no pedestrian in path
+1245.0,south,entering,S,336.94,2.8,False,True,2,False,5.284,1.811,2.79,False,False,0.866,False,no pedestrian in path
+1258.0,south,entering,S,340.2,2.9,False,True,2,False,5.97,1.999,2.864,False,False,0.799,False,no pedestrian in path
+1262.0,south,entering,S,342.27,2.9,False,True,2,False,7.189,2.512,2.871,False,False,0.733,False,no pedestrian in path
+1280.0,south,entering,S,346.0,2.6,False,True,2,False,7.515,3.088,2.624,False,False,0.599,False,no pedestrian in path
+1284.0,south,entering,S,347.06,2.3,False,True,3,False,7.513,3.654,2.282,False,False,0.533,True,no pedestrian in path
+1289.0,south,entering,S,348.39,2.1,False,True,3,True,8.412,4.152,2.054,False,False,0.533,True,pedestrian in path
+1313.0,south,entering,S,398.47,4.1,False,True,11,True,4.401,0.0,4.116,True,True,44.881,False,pedestrian in path
+1374.0,south,turning,W,381.36,13.4,True,True,4,True,2.67,0.278,3.024,True,True,9.189,False,pedestrian in path
+1395.0,south,turning,W,384.62,13.4,True,True,3,True,3.294,0.005,5.503,True,True,8.923,True,pedestrian in path
+1446.0,south,straight,N,402.53,14.9,True,True,2,True,6.286,5.167,9.855,False,False,1.731,False,pedestrian in path
+1469.0,south,entering,S,400.8,3.0,False,True,2,False,6.004,1.439,3.05,False,True,0.999,False,no pedestrian in path
+1488.0,south,entering,S,404.79,2.6,False,False,0,False,6.733,2.806,2.577,False,False,0.666,False,no pedestrian in path
+1501.0,south,entering,S,406.73,2.7,False,False,0,False,7.147,2.192,2.737,False,False,0.733,False,no pedestrian in path
+1513.0,south,entering,S,408.92,3.1,False,False,0,False,6.024,2.852,3.082,False,False,0.866,False,no pedestrian in path
+1518.0,south,entering,S,410.19,2.1,False,False,0,False,8.175,4.059,2.055,False,False,0.533,False,no pedestrian in path
+1529.0,south,entering,S,412.05,2.5,False,False,0,False,7.246,3.323,2.525,False,False,0.599,False,no pedestrian in path
+1532.0,south,entering,S,413.45,2.6,False,False,0,False,6.718,2.997,2.571,False,False,0.666,True,no pedestrian in path
+1538.0,south,entering,S,417.18,3.0,False,True,1,False,5.081,1.428,2.852,False,True,1.065,False,no pedestrian in path
+3.0,west,entering,W,8.66,4.5,False,True,5,True,4.218,0.002,4.459,True,True,8.657,False,pedestrian in path
+5.0,west,straight,E,12.25,14.8,True,True,2,True,7.017,6.319,9.617,False,False,1.532,False,pedestrian in path
+17.0,west,entering,W,51.47,12.4,True,True,6,True,2.17,0.645,2.537,False,True,7.059,False,pedestrian in path
+55.0,west,entering,W,11.92,4.8,False,True,3,True,2.465,0.663,4.633,False,True,3.463,False,pedestrian in path
+61.0,west,entering,W,12.45,4.7,False,True,2,True,2.794,0.776,4.74,False,True,2.331,False,pedestrian in path
+72.0,west,entering,W,15.71,0.9,False,True,2,True,0.876,0.292,0.403,True,True,3.396,True,pedestrian in path
+79.0,west,entering,W,16.51,4.6,False,True,2,True,2.678,0.878,4.239,False,True,2.264,True,pedestrian in path
+82.0,west,straight,E,17.45,14.7,True,True,2,True,9.253,9.253,0.0,False,False,0.932,False,pedestrian in path
+109.0,west,entering,W,25.24,4.9,False,True,2,False,1.387,0.511,4.852,False,True,5.527,False,no pedestrian in path
+115.0,west,entering,W,26.17,4.9,False,True,2,True,3.565,0.377,4.794,True,True,3.596,False,pedestrian in path
+126.0,west,entering,W,29.3,4.9,False,True,2,False,3.412,0.448,4.927,True,True,2.597,True,no pedestrian in path
+192.0,west,turning,N,57.4,12.6,True,True,1,False,3.129,1.263,7.424,False,True,4.129,False,no pedestrian in path
+209.0,west,turning,S,69.19,14.9,True,True,1,True,4.232,0.626,9.992,False,True,4.395,False,pedestrian in path
+236.0,west,turning,N,60.2,8.6,True,True,1,False,3.308,0.552,8.627,False,True,3.529,True,no pedestrian in path
+241.0,west,straight,E,95.89,15.0,True,False,0,False,5.484,5.484,0.0,False,False,1.731,False,no pedestrian in path
+252.0,west,turning,N,63.13,12.4,True,True,1,False,2.545,2.545,0.0,False,False,3.063,False,no pedestrian in path
+263.0,west,turning,N,66.26,13.3,True,True,1,False,3.398,2.887,3.052,False,False,3.862,False,no pedestrian in path
+304.0,west,entering,W,90.23,5.0,False,True,2,True,3.699,0.0,4.605,True,True,23.706,False,pedestrian in path
+308.0,west,turning,S,72.85,14.8,True,True,1,True,5.37,4.418,9.895,False,False,2.996,False,pedestrian in path
+322.0,west,turning,S,78.31,14.5,True,True,2,True,5.614,2.125,9.796,False,False,5.194,False,pedestrian in path
+423.0,west,entering,W,93.49,4.8,False,False,0,False,3.622,0.762,4.725,False,True,2.064,False,no pedestrian in path
+463.0,west,entering,W,99.42,4.2,False,False,0,False,2.872,1.247,3.942,False,True,1.665,False,no pedestrian in path
+489.0,west,entering,W,111.74,4.8,False,True,1,True,4.153,0.726,4.764,False,True,2.064,False,pedestrian in path
+496.0,west,straight,E,116.13,14.9,True,True,1,False,10.202,9.771,9.755,False,False,0.999,False,no pedestrian in path
+518.0,west,entering,W,172.13,4.7,False,True,8,True,1.756,0.0,3.699,True,True,54.27,False,pedestrian in path
+597.0,west,turning,S,149.63,14.2,True,True,2,False,5.662,1.235,9.509,False,True,6.259,True,no pedestrian in path
+623.0,west,straight,E,185.45,15.0,True,False,0,False,9.839,9.012,9.786,False,False,1.065,False,no pedestrian in path
+654.0,west,turning,N,165.07,12.6,True,True,2,True,2.755,1.267,1.4,False,True,5.993,False,pedestrian in path
+672.0,west,turning,N,168.54,12.5,True,True,1,True,4.593,4.155,3.398,False,False,2.664,False,pedestrian in path
+693.0,west,entering,W,181.92,4.9,False,False,0,False,2.436,0.002,2.417,True,True,6.925,True,no pedestrian in path
+726.0,west,straight,E,192.38,14.5,True,False,0,False,13.113,12.523,9.54,False,False,0.799,False,no pedestrian in path
+731.0,west,straight,E,201.96,14.8,True,True,3,True,8.688,8.35,7.644,False,False,1.199,False,pedestrian in path
+803.0,west,entering,W,270.75,4.7,False,True,7,True,4.016,0.0,3.394,True,True,49.276,False,pedestrian in path
+817.0,west,turning,N,230.53,8.7,True,True,5,True,3.819,0.418,5.69,True,True,5.926,False,pedestrian in path
+843.0,west,turning,N,241.52,13.3,True,True,4,True,1.773,0.0,1.143,True,True,10.921,False,pedestrian in path
+844.0,west,turning,S,247.31,14.3,True,True,5,True,4.473,0.002,9.586,True,True,16.714,False,pedestrian in path
+885.0,west,turning,N,244.98,12.6,True,True,1,True,4.741,4.085,6.463,False,False,2.73,False,pedestrian in path
+886.0,west,turning,S,258.23,14.2,True,True,1,True,1.397,0.329,1.919,True,True,13.717,False,pedestrian in path
+904.0,west,turning,N,249.91,8.2,True,True,1,False,3.091,0.8,8.097,False,True,3.263,False,no pedestrian in path
+907.0,west,turning,N,253.04,13.6,True,True,1,False,2.789,2.703,1.33,False,False,4.128,False,no pedestrian in path
+914.0,west,turning,S,261.16,14.6,True,True,1,True,1.617,1.294,3.811,False,True,8.856,False,pedestrian in path
+1015.0,west,entering,W,272.22,4.7,False,True,1,False,2.43,0.418,2.935,True,True,4.928,False,no pedestrian in path
+1042.0,west,entering,W,274.15,4.7,False,True,2,True,1.947,0.807,4.669,False,True,2.797,False,pedestrian in path
+1210.0,west,turning,S,340.8,15.0,True,True,1,True,6.472,2.662,9.883,False,False,2.597,False,pedestrian in path
+1245.0,west,turning,S,342.53,14.0,True,True,1,True,5.089,1.525,7.448,False,False,5.061,False,pedestrian in path
+1267.0,west,turning,N,346.13,13.0,True,True,1,True,4.052,3.79,2.038,False,False,2.997,False,pedestrian in path
+1353.0,west,entering,W,363.31,4.4,False,True,1,False,3.699,1.119,4.065,False,True,1.731,False,no pedestrian in path
+1374.0,west,entering,W,372.37,5.0,True,True,3,False,2.774,0.325,5.015,True,True,3.862,False,no pedestrian in path
+1395.0,west,entering,W,376.09,4.8,False,True,3,True,2.413,0.673,4.621,False,True,2.664,True,pedestrian in path
+1513.0,west,turning,S,415.52,14.3,True,True,4,True,3.877,2.372,6.538,False,False,5.793,False,pedestrian in path
+2.0,east,turning,N,49.01,15.0,True,True,5,True,5.383,2.216,9.795,False,False,3.662,False,pedestrian in path
+3.0,east,straight,W,12.05,14.7,True,False,0,False,10.123,8.517,9.937,False,False,1.132,False,no pedestrian in path
+5.0,east,entering,E,7.59,3.1,False,False,0,False,3.048,0.0,3.094,True,True,7.591,False,no pedestrian in path
+79.0,east,straight,W,21.84,14.7,True,False,0,False,6.22,5.603,9.845,False,False,1.665,False,no pedestrian in path
+82.0,east,entering,E,15.12,2.4,False,False,0,False,9.347,4.128,0.824,False,False,0.599,False,no pedestrian in path
+115.0,east,straight,W,30.83,14.7,True,True,2,True,6.291,5.473,9.792,False,False,1.665,False,pedestrian in path
+241.0,east,entering,E,91.49,3.9,False,True,20,True,4.444,0.0,3.922,True,True,34.293,False,pedestrian in path
+279.0,east,turning,S,71.98,11.1,True,True,9,True,2.35,0.7,4.178,False,True,7.924,False,pedestrian in path
+304.0,east,straight,W,94.49,14.6,True,True,1,False,6.971,6.496,9.716,False,False,1.465,False,no pedestrian in path
+496.0,east,entering,E,113.6,2.2,False,False,0,False,8.394,3.753,2.194,False,False,0.533,False,no pedestrian in path
+557.0,east,turning,N,146.56,15.0,True,True,5,True,5.465,2.641,9.942,False,False,5.127,False,pedestrian in path
+572.0,east,turning,S,142.1,11.0,True,True,5,True,2.395,2.183,3.889,False,False,5.327,False,pedestrian in path
+623.0,east,entering,E,182.52,4.0,False,True,7,True,6.153,0.0,3.922,True,True,32.429,False,pedestrian in path
+703.0,east,entering,E,184.05,3.2,False,False,0,False,3.377,0.284,3.235,True,True,1.998,False,no pedestrian in path
+726.0,east,entering,E,190.31,2.0,False,False,0,False,7.564,4.472,2.044,False,False,0.466,False,no pedestrian in path
+731.0,east,entering,E,198.97,2.7,False,True,1,False,7.148,2.333,2.732,False,False,0.666,False,no pedestrian in path
+803.0,east,straight,W,274.68,14.9,True,True,3,True,7.527,7.065,9.919,False,False,1.398,False,pedestrian in path
+873.0,east,turning,N,251.44,14.8,True,True,2,True,5.875,0.084,9.825,True,True,9.056,False,pedestrian in path
+1097.0,east,entering,E,282.34,3.5,False,False,0,False,3.086,0.869,3.121,False,True,1.865,False,no pedestrian in path
+1216.0,east,turning,N,340.0,14.9,True,True,2,True,5.811,1.186,9.97,False,True,3.329,False,pedestrian in path
+1425.0,east,entering,E,387.21,2.8,False,False,0,False,4.565,1.589,2.372,False,False,0.999,False,no pedestrian in path
