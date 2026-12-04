@@ -1,0 +1,15 @@
+{
+  "clip2019": {
+    "start_s": 50.0,
+    "score": 53.0
+  },
+  "clip2025": {
+    "start_s": 125.0,
+    "score": 36.8
+  },
+  "prediction2019": {
+    "start_s_in_video": 238.0,
+    "recording_time_s": 398.0,
+    "near_misses": 5
+  }
+}
