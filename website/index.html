@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2019 and 2025 Traffic Behavior at a Manhattan Intersection</title>
+<meta name="description" content="Pedestrian and vehicle behavior at one Manhattan intersection in 2019 and 2025, measured from high-altitude video with the Constellation detector.">
+<meta property="og:title" content="2019 and 2025 Traffic Behavior at a Manhattan Intersection">
+<meta property="og:description" content="Counts, speeds, trajectories, crossings, waits, yielding and near-misses measured from high-altitude video.">
+<meta property="og:image" content="assets/videos/boxes_blur_2019.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="config.js"></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#top">Manhattan intersection, 2019 and 2025</a>
+    <nav aria-label="Sections">
+      <a href="#watch">Videos</a>
+      <a href="#glance">Key numbers</a>
+      <a href="#results">Results</a>
+      <a href="#near-misses">Near-misses</a>
+      <a href="#method">Method</a>
+      <a class="nav-pdf" href="assets/report.pdf" data-media>Report (PDF)</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">Florida Atlantic University task report</p>
+    <h1>2019 and 2025 Traffic Behavior at a Manhattan Intersection</h1>
+    <p class="lede">A camera high above one Manhattan intersection recorded the same street corners in 2019 and 2025. Every pedestrian, cyclist and vehicle in seven minutes of daylight from each year was detected, tracked and turned into measurements: how many people pass, how fast they move, where they cross, how long they wait, whether drivers yield, and where near-misses happen.</p>
+    <p class="byline">Fardeen Sadab Anonta<br>Department of Computer Science and Engineering, Islamic University of Technology (IUT)</p>
+    <div class="actions">
+      <a class="btn btn--solid" href="assets/report.pdf" data-media>Read the report (PDF)</a>
+      <a class="btn" href="https://github.com/fardeensadab/FAU_Task">Code on GitHub</a>
+      <a class="btn" href="https://arxiv.org/abs/2404.16944">Reference paper</a>
+      <a class="btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7529910614345834498/">Reference LinkedIn post</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ MAIN PLAYER -->
+<section class="watch" id="watch" aria-labelledby="watch-title">
+  <div class="wrap">
+    <div class="watch__head">
+      <h2 id="watch-title">Watch the intersection</h2>
+      <p>30-second clips chosen from the busiest part of each recording. Every pedestrian is blurred.</p>
+    </div>
+
+    <div class="player" data-player="main" tabindex="-1">
+      <div class="player__toolbar">
+        <div class="seg" role="group" aria-label="Year">
+          <button type="button" data-year="2019" aria-pressed="true"><span class="dot dot--19"></span>2019</button>
+          <button type="button" data-year="2025" aria-pressed="false"><span class="dot dot--25"></span>2025</button>
+          <button type="button" data-year="both" aria-pressed="false">Side by side</button>
+        </div>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view="boxes" aria-pressed="true">Detection and blur</button>
+          <button type="button" data-view="speed" aria-pressed="false">Speed and trails</button>
+        </div>
+      </div>
+
+      <div class="player__screens">
+        <figure class="screen" data-screen="a">
+          <video muted playsinline loop preload="metadata"
+                 src="assets/videos/boxes_blur_2019.mp4" poster="assets/videos/boxes_blur_2019.jpg" data-media
+                 title="2019 video clip"></video>
+          <figcaption class="screen__tag"><span class="dot dot--19"></span><span data-tag>2019</span></figcaption>
+        </figure>
+        <figure class="screen" data-screen="b" hidden>
+          <video muted playsinline loop preload="none"
+                 src="assets/videos/boxes_blur_2025.mp4" poster="assets/videos/boxes_blur_2025.jpg" data-media
+                 title="2025 video clip"></video>
+          <figcaption class="screen__tag"><span class="dot dot--25"></span><span data-tag>2025</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="player__bar">
+        <button type="button" class="icon-btn" data-act="play" aria-label="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <input type="range" class="scrub" min="0" max="30" step="0.05" value="0" aria-label="Position in clip">
+        <span class="timecode num" data-time>0:00.0 / 0:30</span>
+        <div class="rates" role="group" aria-label="Playback speed">
+          <button type="button" data-rate="0.5" aria-pressed="false">0.5×</button>
+          <button type="button" data-rate="1" aria-pressed="true">1×</button>
+          <button type="button" data-rate="2" aria-pressed="false">2×</button>
+        </div>
+        <button type="button" class="icon-btn" data-act="fullscreen" aria-label="Full screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3zm10-5h6v5h-2V6h-4zM6 15v3h3v2H4v-5zm12 0h2v5h-5v-2h3z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <dl class="legend">
+      <div><dt><span class="swatch sw-ped"></span>Pedestrian</dt><dd>red box, blurred; speed in m/s</dd></div>
+      <div><dt><span class="swatch sw-veh"></span>Vehicle</dt><dd>blue box; speed in km/h</dd></div>
+      <div><dt><span class="swatch sw-fast"></span>Fast mover</dt><dd>green box; most likely a cyclist</dd></div>
+      <div><dt><span class="swatch sw-park"></span>Parked vehicle</dt><dd>gray box</dd></div>
+    </dl>
+    <p class="note" data-clipnote>2019 clip: 0:50 to 1:20 of the recording. 2025 clip: 2:05 to 2:35.</p>
+  </div>
+</section>
+
+<!-- ============================================================ AT A GLANCE -->
+<section class="glance" id="glance" aria-labelledby="glance-title">
+  <div class="wrap">
+    <h2 id="glance-title">Key numbers</h2>
+    <p class="section-lede">Seven minutes of daylight per year, measured the same way. The 2019 recording is almost twice as busy; how each person moves changed far less.</p>
+
+    <div class="pairs">
+      <div class="pair" data-a="40.1" data-b="21.7">
+        <p class="pair__label">Pedestrians per minute</p>
+        <div class="bar bar--19"><span></span><b class="num">40.1</b></div>
+        <div class="bar bar--25"><span></span><b class="num">21.7</b></div>
+      </div>
+      <div class="pair" data-a="19.7" data-b="14.4">
+        <p class="pair__label">Moving vehicles per minute</p>
+        <div class="bar bar--19"><span></span><b class="num">19.7</b></div>
+        <div class="bar bar--25"><span></span><b class="num">14.4</b></div>
+      </div>
+      <div class="pair" data-a="1.20" data-b="1.26">
+        <p class="pair__label">Median walking speed, m/s</p>
+        <div class="bar bar--19"><span></span><b class="num">1.20</b></div>
+        <div class="bar bar--25"><span></span><b class="num">1.26</b></div>
+      </div>
+      <div class="pair" data-a="16.8" data-b="16.8">
+        <p class="pair__label">Median vehicle speed, km/h</p>
+        <div class="bar bar--19"><span></span><b class="num">16.8</b></div>
+        <div class="bar bar--25"><span></span><b class="num">16.8</b></div>
+      </div>
+      <div class="pair" data-a="20.6" data-b="16.5">
+        <p class="pair__label">Crossing pedestrians who used the road outside the crosswalks, %</p>
+        <div class="bar bar--19"><span></span><b class="num">20.6</b></div>
+        <div class="bar bar--25"><span></span><b class="num">16.5</b></div>
+      </div>
+      <div class="pair" data-a="15.1" data-b="16.3">
+        <p class="pair__label">Median curb wait before crossing, s</p>
+        <div class="bar bar--19"><span></span><b class="num">15.1</b></div>
+        <div class="bar bar--25"><span></span><b class="num">16.3</b></div>
+      </div>
+      <div class="pair" data-a="24" data-b="35">
+        <p class="pair__label">Turning drivers who stopped for a pedestrian in their path, %</p>
+        <div class="bar bar--19"><span></span><b class="num">24</b></div>
+        <div class="bar bar--25"><span></span><b class="num">35</b></div>
+      </div>
+    </div>
+    <p class="keyline"><span><span class="dot dot--19"></span>2019</span><span><span class="dot dot--25"></span>2025</span></p>
+  </div>
+</section>
+
+<!-- ============================================================ PIPELINE -->
+<section class="pipeline" aria-labelledby="pipe-title">
+  <div class="wrap">
+    <h2 id="pipe-title">From video to measurements</h2>
+    <ol class="steps">
+      <li><h3>Detect</h3><p>The Constellation YOLOv8x detector finds pedestrians and vehicles in every second frame.</p></li>
+      <li><h3>Track</h3><p>ByteTrack links the boxes over time, so each person and vehicle keeps one ID.</p></li>
+      <li><h3>Clean and calibrate</h3><p>Fixed objects are removed, broken tracks joined, paths smoothed, and pixels converted to meters.</p></li>
+      <li><h3>Measure</h3><p>Zones for the road, crosswalks and curbs turn the tracks into counts, speeds, crossings, waits and near-misses.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ RESULTS -->
+<section class="results" id="results" aria-labelledby="results-title">
+  <div class="wrap">
+    <h2 id="results-title" class="section-title">Results</h2>
+
+    <article class="finding" id="counts">
+      <div class="finding__text">
+        <h3>Counts and density</h3>
+        <p>2019 had almost twice as many pedestrians per minute (40.1 compared with 21.7) and about 37% more moving vehicles (19.7 compared with 14.4). The gap holds through every minute of the clips. Vehicle density on the road was slightly higher in 2025 because fewer cars passed but they stayed longer in view.</p>
+      </div>
+      <div class="figs">
+        <button class="fig" type="button" data-full><img src="assets/figures/counts.webp" data-media alt="Bar charts of pedestrians and moving vehicles per minute, and new arrivals per minute for 2019 and 2025" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/density.webp" data-media alt="Bar charts of density per 100 square meters by zone, and pedestrians in view over time" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/heat_ped.webp" data-media alt="Pedestrian occupancy heatmaps for 2019 and 2025" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/heat_veh.webp" data-media alt="Moving-vehicle occupancy heatmaps for 2019 and 2025" loading="lazy"></button>
+      </div>
+    </article>
+
+    <article class="finding" id="speed">
+      <div class="finding__text">
+        <h3>Speed and trajectories</h3>
+        <p>Speeds hardly changed: the median walking speed was 1.20 and 1.26 m/s, and the median vehicle speed 16.8 km/h in both years. Pedestrians follow the four crosswalks with a few diagonal shortcuts. South-to-north traffic dominates the vehicle flows in both years.</p>
+      </div>
+      <div class="figs">
+        <button class="fig" type="button" data-full><img src="assets/figures/speeds.webp" data-media alt="Histograms of walking speed and vehicle speed for 2019 and 2025" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/traj_ped.webp" data-media alt="Pedestrian paths colored by walking direction" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/traj_veh.webp" data-media alt="Vehicle paths colored by speed" loading="lazy"></button>
+        <button class="fig fig--narrow" type="button" data-full><img src="assets/figures/od.webp" data-media alt="Vehicle movements by entry arm and exit arm" loading="lazy"></button>
+      </div>
+    </article>
+
+    <article class="finding" id="crossing">
+      <div class="finding__text">
+        <h3>Crossing outside the crosswalks</h3>
+        <p>20.6% of crossing pedestrians used the road outside the crosswalks in 2019, and 16.5% in 2025, mostly right next to the crosswalks and along a few shortcuts. Inside the crosswalks, 17 to 28% of the width was never used: people keep to the side nearest where they come from or go to.</p>
+      </div>
+      <div class="figs">
+        <button class="fig" type="button" data-full><img src="assets/figures/outside.webp" data-media alt="Heatmaps of pedestrians on the road outside crosswalks and the share of crossing pedestrians who did so" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/usage.webp" data-media alt="Crosswalk usage per half-meter cell and lateral use profiles" loading="lazy"></button>
+      </div>
+    </article>
+
+    <article class="finding" id="waiting">
+      <div class="finding__text">
+        <h3>Waiting at the curb</h3>
+        <p>Each year had 22 curb waits that ended in a crossing. The median wait was 15.1 s in 2019 and 16.3 s in 2025, a small difference compared with the spread. People wait at the corners next to the crosswalks.</p>
+      </div>
+      <div class="figs">
+        <button class="fig" type="button" data-full><img src="assets/figures/waiting.webp" data-media alt="Maps of where pedestrians stand still and box plots of curb wait times" loading="lazy"></button>
+      </div>
+    </article>
+
+    <article class="finding" id="yielding">
+      <div class="finding__text">
+        <h3>Yielding at crosswalks</h3>
+        <p>Drivers turning out of the intersection stopped before the crosswalk only when a pedestrian was in their path: 24% of such passes in 2019 and 35% in 2025, and never without a pedestrian. In 2025 turning drivers slowed to 4.3 km/h with a pedestrian present, compared with 11.7 km/h without.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Vehicles turning out of the intersection</caption>
+            <thead><tr><th scope="col"></th><th scope="col">2019, pedestrian</th><th scope="col">2019, none</th><th scope="col">2025, pedestrian</th><th scope="col">2025, none</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Passes</th><td class="num">33</td><td class="num">11</td><td class="num">23</td><td class="num">11</td></tr>
+              <tr><th scope="row">Stopped, %</th><td class="num">24</td><td class="num">0</td><td class="num">35</td><td class="num">0</td></tr>
+              <tr><th scope="row">Slowed to walking pace, %</th><td class="num">52</td><td class="num">55</td><td class="num">65</td><td class="num">9</td></tr>
+              <tr><th scope="row">Median lowest speed, km/h</th><td class="num">5.4</td><td class="num">4.5</td><td class="num">4.3</td><td class="num">11.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="figs">
+        <button class="fig" type="button" data-full><img src="assets/figures/yielding.webp" data-media alt="Bar charts of stops, slowing and lowest speed before the crosswalk, with and without a pedestrian in the path" loading="lazy"></button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ NEAR-MISSES -->
+<section class="near" id="near-misses" aria-labelledby="near-title">
+  <div class="wrap">
+    <h2 id="near-title" class="section-title">Near-misses and anticipation, 2019</h2>
+    <p class="section-lede">The footage contains no crashes, so near-misses stand in for them: moments when two road users would have touched within 1.5 s (time-to-collision) or passed the same spot within 1.5 s of each other (post-encroachment time). The full 2019 recording holds 32 near-misses in 13.8 minutes, 17 of them serious.</p>
+
+    <div class="near__grid">
+      <div class="player player--single" data-player="prediction" tabindex="-1">
+        <div class="player__screens">
+          <figure class="screen" data-screen="a">
+            <video muted playsinline loop preload="metadata"
+                   src="assets/videos/prediction_2019.mp4" poster="assets/videos/prediction_2019.jpg" data-media
+                   title="2019 prediction video"></video>
+          </figure>
+        </div>
+        <div class="player__bar">
+          <button type="button" class="icon-btn" data-act="play" aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <input type="range" class="scrub" min="0" max="30" step="0.05" value="0" aria-label="Position in clip">
+          <span class="timecode num" data-time>0:00.0 / 0:30</span>
+          <div class="rates" role="group" aria-label="Playback speed">
+            <button type="button" data-rate="0.5" aria-pressed="false">0.5×</button>
+            <button type="button" data-rate="1" aria-pressed="true">1×</button>
+            <button type="button" data-rate="2" aria-pressed="false">2×</button>
+          </div>
+          <button type="button" class="icon-btn" data-act="fullscreen" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3zm10-5h6v5h-2V6h-4zM6 15v3h3v2H4v-5zm12 0h2v5h-5v-2h3z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="near__side">
+        <h3>Reading the prediction video</h3>
+        <ul class="plain">
+          <li><b>Dotted line:</b> where a road user is predicted to go in the next 3 s.</li>
+          <li><b>Shaded shape and red cross:</b> predicted positions and point of contact, with a countdown.</li>
+          <li><b>Magenta circle:</b> a near-miss found in the full tracks.</li>
+        </ul>
+        <p class="note">Recording time 6:38 to 7:08, which holds 5 near-misses. Predictions use only the last second of movement.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Anticipation on the busiest 5 minutes (17 near-misses)</caption>
+            <thead><tr><th scope="col">Predictor</th><th scope="col">Warned in time</th><th scope="col">False alarms per min</th><th scope="col">Median lead, s</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Constant velocity</th><td class="num">5 of 17</td><td class="num">7.0</td><td class="num">1.2</td></tr>
+              <tr><th scope="row">Kalman filter</th><td class="num">5 of 17</td><td class="num">6.8</td><td class="num">1.2</td></tr>
+              <tr><th scope="row">Learned model</th><td class="num">9 of 17</td><td class="num">26.0</td><td class="num">0.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="figs figs--two">
+      <button class="fig" type="button" data-full><img src="assets/figures/acc01_map_2019.webp" data-media alt="Map of near-miss locations in 2019 by type and severity" loading="lazy"></button>
+      <div class="figs__stack">
+        <button class="fig" type="button" data-full><img src="assets/figures/acc02_timeline_2019.webp" data-media alt="Timeline of near-misses in the 2019 recording with the selected 5-minute window" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/acc03_ttc_pet_2019.webp" data-media alt="Histograms of minimum time-to-collision and post-encroachment time" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="figs">
+      <button class="fig" type="button" data-full><img src="assets/figures/nm_anticipation.webp" data-media alt="Precision against recall for the three predictors, and warning lead times" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ METHOD -->
+<section class="method" id="method" aria-labelledby="method-title">
+  <div class="wrap">
+    <h2 id="method-title" class="section-title">Method</h2>
+
+    <article class="finding">
+      <div class="finding__text">
+        <h3>Data and zones</h3>
+        <p>Both recordings come from the same camera, warped to a straight-down 832 × 832 view at 30 frames per second. The 2025 video is in daylight only for its first seven minutes, so both were cut to 0:00 to 7:00; near-misses use the full 13.8-minute 2019 recording. Road, crosswalk, sidewalk and curb zones were drawn on each view. One shared scale of 20.65 pixels per meter, from the median car length, keeps the years comparable.</p>
+      </div>
+      <div class="figs">
+        <button class="fig" type="button" data-full><img src="assets/figures/zones.webp" data-media alt="Analysis zones on the 2019 and 2025 views" loading="lazy"></button>
+      </div>
+    </article>
+
+    <article class="finding">
+      <div class="finding__text">
+        <h3>Anonymization</h3>
+        <p>Faces are not recognizable from this height, but every pedestrian box is still covered with a strong Gaussian blur on every frame.</p>
+      </div>
+      <div class="figs figs--pair">
+        <button class="fig" type="button" data-full><img src="assets/figures/frame_anon_full.webp" data-media alt="Full video frame with blurred pedestrians, vehicles and fast movers boxed" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/frame_anon_zoom.webp" data-media alt="Enlarged corner showing blurred pedestrians and fast movers" loading="lazy"></button>
+      </div>
+    </article>
+
+    <article class="finding">
+      <div class="finding__text">
+        <h3>Validation</h3>
+        <p>Twenty frames per clip were counted by hand. In 2025 the raw detector counted bins, poles and a vendor stand as pedestrians; a filter for objects that never move fixed this without changing 2019.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Model count divided by hand count (1.00 = perfect)</caption>
+            <thead><tr><th scope="col">Clip and class</th><th scope="col">Hand</th><th scope="col">Model</th><th scope="col">Ratio</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2019 pedestrians</th><td class="num">237</td><td class="num">244</td><td class="num">1.03</td></tr>
+              <tr><th scope="row">2019 vehicles</th><td class="num">115</td><td class="num">124</td><td class="num">1.08</td></tr>
+              <tr><th scope="row">2025 pedestrians, raw detector</th><td class="num">142</td><td class="num">307</td><td class="num">2.16</td></tr>
+              <tr><th scope="row">2025 pedestrians, after filter</th><td class="num">142</td><td class="num">163</td><td class="num">1.15</td></tr>
+              <tr><th scope="row">2025 vehicles</th><td class="num">128</td><td class="num">142</td><td class="num">1.11</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="figs">
+        <button class="fig" type="button" data-full><img src="assets/figures/fixed_objects.webp" data-media alt="Fixed objects removed by the filter in 2019 and 2025" loading="lazy"></button>
+      </div>
+    </article>
+
+    <article class="finding finding--text">
+      <div class="finding__text">
+        <h3>Limitations</h3>
+        <ul class="plain">
+          <li>Each year is seven minutes recorded in a different season and weather, so differences describe these recordings rather than long-term trends.</li>
+          <li>Speeds and distances rely on an assumed 4.6 m car length; a different value would shift both years equally.</li>
+          <li>The footage contains no real accidents, so near-misses stand in for them.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <h2>References</h2>
+      <ol class="refs">
+        <li>M. K. Turkcan, S. Narasimhan, C. Zang, G. H. Je, B. Yu, M. Ghasemi, J. Ghaderi, G. Zussman, and Z. Kostic, “Constellation dataset: Benchmarking high-altitude object detection for an urban intersection,” <i>arXiv preprint arXiv:2404.16944</i>, 2024. <a href="https://arxiv.org/abs/2404.16944">arxiv.org/abs/2404.16944</a></li>
+        <li>Dataset code: <a href="https://github.com/zk2172-columbia/constellation-dataset">github.com/zk2172-columbia/constellation-dataset</a></li>
+        <li>Y. Zhang et al., “ByteTrack: Multi-object tracking by associating every detection box,” in <i>Proc. ECCV</i>, 2022.</li>
+        <li>G. Jocher, A. Chaurasia, and J. Qiu, “Ultralytics YOLOv8,” 2023.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>About this page</h2>
+      <p>Fardeen Sadab Anonta, Department of Computer Science and Engineering, Islamic University of Technology (IUT). Florida Atlantic University task report, December 2026.</p>
+      <p>Videos and figures are derived from the Constellation dataset videos, shared under CC BY-NC-SA 3.0; this page is non-commercial and shares them under the same license.</p>
+      <p><a href="https://github.com/fardeensadab/FAU_Task">Source code and full results on GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <button type="button" class="lightbox__close" aria-label="Close">×</button>
+</dialog>
+
+</body>
+</html>

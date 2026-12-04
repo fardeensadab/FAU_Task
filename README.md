@@ -78,6 +78,7 @@ detected near-misses are real.
 ```
 configs/      clip2019.yaml, clip2025.yaml, full2019.yaml (zone polygons), params.yaml (all thresholds),
               accident.yaml (item 7 thresholds), bytetrack_constellation.yaml
+website/     the project website (Vercel); media in website/assets/
 src/traffic/  tracking, preprocessing/calibration, analysis, export, rendering, validation, plotting,
               yielding.py (yielding at crosswalks), conflicts.py + conflict_render.py (item 7)
 scripts/      run_all.py (runs everything) + the single steps: download_data.py, preview_zones.py,
@@ -87,6 +88,12 @@ notebooks/    colab_pipeline.ipynb (items 1–6), colab_accident_anticipation.ip
 validation/   manual_counts.csv  (the hand counts used for validation)
 results/      small outputs copied from a run: metrics, summary table, figures (large files live in Google Drive)
 ```
+
+## Website
+
+`website/` holds the project website (static HTML, deployed on Vercel from this repository).
+See `website/README.md` for updating it; `scripts/make_web_media.py` builds its 30 s clips and figures
+from the Drive data folder, and `.github/workflows/website.yml` checks every change before Vercel publishes it.
 
 ## Running on Google Colab
 

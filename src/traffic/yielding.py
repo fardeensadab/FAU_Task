@@ -262,7 +262,7 @@ def fig_summary(P_by_label: dict, colors: dict, path):
         ax.set_axisbelow(True)
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, ncol=4, fontsize=8, frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.04))
-    fig.suptitle("Yielding at crosswalks: 2019 vs 2025 (small grey numbers = passes per bar)", fontsize=11)
+    fig.suptitle("Yielding at crosswalks in 2019 and 2025 (small grey numbers = passes per bar)", fontsize=11)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     from .viz import save
     save(fig, path)
