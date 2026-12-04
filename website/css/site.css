@@ -111,6 +111,17 @@ p { margin: 0 0 0.9em; }
 .player:fullscreen .screen video { max-height: calc(100vh - 140px); width: min(100%, calc(100vh - 140px)); }
 .player:fullscreen .player__screens.is-pair .screen video { width: 100%; }
 .player__toolbar { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; padding: 12px; }
+.toolbar__right { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.switch {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px 0 6px;
+  background: transparent; border: 0; color: var(--on-asphalt); font: 600 14px/1 var(--f-body); cursor: pointer; border-radius: 8px;
+}
+.switch:hover { background: var(--control); }
+.switch__track { width: 40px; height: 22px; border-radius: 11px; background: #3a4a63; position: relative; flex: none; transition: background 0.2s; }
+.switch__thumb { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.switch[aria-checked="true"] .switch__track { background: var(--zone); }
+.switch[aria-checked="true"] .switch__thumb { transform: translateX(18px); }
+@media (prefers-reduced-motion: reduce) { .switch__track, .switch__thumb { transition: none; } }
 .seg { display: inline-flex; background: var(--control); border-radius: 8px; padding: 3px; gap: 2px; flex-wrap: wrap; }
 .seg button, .rates button {
   font: 600 14px/1 var(--f-body); color: var(--ink-2); background: transparent; border: 0;
@@ -268,7 +279,7 @@ ul.plain li { margin-bottom: 6px; }
   .btn { flex: 1 1 100%; justify-content: center; }
   .watch { padding: 36px 0 32px; }
   .player__toolbar { padding: 10px; }
-  .seg { width: 100%; }
+  .seg, .toolbar__right { width: 100%; }
   .seg button { flex: 1 1 auto; justify-content: center; padding: 10px 8px; }
   .player__bar { gap: 8px; padding: 8px; }
   .scrub { order: -1; flex: 1 1 100%; }

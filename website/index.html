@@ -57,7 +57,7 @@
   <div class="wrap">
     <div class="watch__head">
       <h2 id="watch-title">Watch the intersection</h2>
-      <p>30-second clips chosen from the busiest part of each recording. Every pedestrian is blurred.</p>
+      <p>30-second clips from the busiest part of each recording. Pedestrians are blurred; turn the blur off to watch people walk.</p>
     </div>
 
     <div class="player" data-player="main" tabindex="-1">
@@ -67,9 +67,15 @@
           <button type="button" data-year="2025" aria-pressed="false"><span class="dot dot--25"></span>2025</button>
           <button type="button" data-year="both" aria-pressed="false">Side by side</button>
         </div>
-        <div class="seg" role="group" aria-label="View">
-          <button type="button" data-view="boxes" aria-pressed="true">Detection and blur</button>
-          <button type="button" data-view="speed" aria-pressed="false">Speed and trails</button>
+        <div class="toolbar__right">
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" data-view="boxes" aria-pressed="true">Detection boxes</button>
+            <button type="button" data-view="speed" aria-pressed="false">Speed and trails</button>
+          </div>
+          <button type="button" class="switch" role="switch" aria-checked="true" data-blur>
+            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            <span class="switch__label">Blur pedestrians</span>
+          </button>
         </div>
       </div>
 
@@ -106,7 +112,7 @@
     </div>
 
     <dl class="legend">
-      <div><dt><span class="swatch sw-ped"></span>Pedestrian</dt><dd>red box, blurred; speed in m/s</dd></div>
+      <div><dt><span class="swatch sw-ped"></span>Pedestrian</dt><dd>red box, blurred while the blur is on; speed in m/s</dd></div>
       <div><dt><span class="swatch sw-veh"></span>Vehicle</dt><dd>blue box; speed in km/h</dd></div>
       <div><dt><span class="swatch sw-fast"></span>Fast mover</dt><dd>green box; most likely a cyclist</dd></div>
       <div><dt><span class="swatch sw-park"></span>Parked vehicle</dt><dd>gray box</dd></div>
@@ -335,7 +341,7 @@
     <article class="finding">
       <div class="finding__text">
         <h3>Anonymization</h3>
-        <p>Faces are not recognizable from this height, but every pedestrian box is still covered with a strong Gaussian blur on every frame.</p>
+        <p>Faces are not recognizable from this height, but every pedestrian box is still covered with a strong Gaussian blur on every frame. The player at the top can switch the blur off to show the same clip unblurred.</p>
       </div>
       <div class="figs figs--pair">
         <button class="fig" type="button" data-full><img src="assets/figures/frame_anon_full.webp" data-media alt="Full video frame with blurred pedestrians, vehicles and fast movers boxed" loading="lazy"></button>

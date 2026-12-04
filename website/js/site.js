@@ -46,7 +46,8 @@
     const rateBtns = [...root.querySelectorAll("[data-rate]")];
     const yearBtns = [...root.querySelectorAll("[data-year]")];
     const viewBtns = [...root.querySelectorAll("[data-view]")];
-    let year = "2019", view = "boxes", rate = 1, scrubbing = false;
+    const blurBtn = root.querySelector("[data-blur]");
+    let year = "2019", view = "boxes", blur = true, rate = 1, scrubbing = false;
 
     const active = () => (year === "both" ? [vA, vB] : [vA]);
     const playing = () => !vA.paused;
@@ -65,15 +66,17 @@
       const wasPlaying = playing();
       const t = vA.currentTime || 0;
       const yA = year === "both" ? "2019" : year;
-      const a = sources(view, yA);
+      const a = sources(view, yA, blur);
+      const changed = new Set();
       if (vA.getAttribute("src") !== a.src) {
+        changed.add(vA);
         vA.src = a.src; vA.poster = a.poster;
         screenA.querySelector("[data-tag]").textContent = yA;
         screenA.querySelector(".dot").className = "dot dot--" + yA.slice(2);
       }
       if (vB) {
-        const b = sources(view, "2025");
-        if (vB.getAttribute("src") !== b.src) { vB.src = b.src; vB.poster = b.poster; }
+        const b = sources(view, "2025", blur);
+        if (vB.getAttribute("src") !== b.src) { changed.add(vB); vB.src = b.src; vB.poster = b.poster; }
         vB.preload = year === "both" ? "auto" : "none";
         screenB.hidden = year !== "both";
       }
@@ -81,7 +84,8 @@
       active().forEach((v) => {
         v.playbackRate = rate;
         const seek = () => { try { v.currentTime = Math.min(t, (v.duration || 30) - 0.1); } catch (e) {} };
-        if (v.readyState >= 1) seek(); else v.addEventListener("loadedmetadata", seek, { once: true });
+        // a new source starts at 0: jump to the same moment once it has loaded
+        if (changed.has(v) || v.readyState < 1) v.addEventListener("loadedmetadata", seek, { once: true }); else seek();
         if (wasPlaying) v.play().catch(() => {});
       });
       if (!wasPlaying && vB && year !== "both") vB.pause();
@@ -119,6 +123,11 @@
     }));
     yearBtns.forEach((b) => b.addEventListener("click", () => { year = b.dataset.year; press(yearBtns, b); setSources(); }));
     viewBtns.forEach((b) => b.addEventListener("click", () => { view = b.dataset.view; press(viewBtns, b); setSources(); }));
+    if (blurBtn) blurBtn.addEventListener("click", () => {
+      blur = !blur;
+      blurBtn.setAttribute("aria-checked", String(blur));
+      setSources();
+    });
 
     // full screen: the whole player (both screens and controls); iPhone falls back to the video itself
     fsBtn.addEventListener("click", () => {
@@ -155,8 +164,9 @@
 
   const mainRoot = document.querySelector('[data-player="main"]');
   if (mainRoot) {
-    Player(mainRoot, (view, y) => {
-      const name = (view === "speed" ? "speed_" : "boxes_blur_") + y;
+    Player(mainRoot, (view, y, blur) => {
+      // same 30 s window either way: blurred clips and their unblurred twins
+      const name = view === "speed" ? (blur ? "speed_" : "speed_clear_") + y : (blur ? "boxes_blur_" : "boxes_clear_") + y;
       return { src: mediaUrl("assets/videos/" + name + ".mp4"), poster: mediaUrl("assets/videos/" + name + ".jpg") };
     });
   }

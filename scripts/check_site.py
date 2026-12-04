@@ -41,7 +41,7 @@ def main():
     media_local = (m.group(1) if m else "assets/") == "assets/"
     # the videos the player switches between are built in js/site.js
     for y in ("2019", "2025"):
-        for name in ("boxes_blur", "speed"):
+        for name in ("boxes_blur", "speed", "boxes_clear", "speed_clear"):
             p.refs += [f"assets/videos/{name}_{y}.mp4", f"assets/videos/{name}_{y}.jpg"]
     for ref in sorted(set(p.refs)):
         path = SITE / ref

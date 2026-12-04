@@ -10,6 +10,10 @@ assets/
   videos/boxes_blur_2025.mp4 .jpg same, 2025
   videos/speed_2019.mp4 .jpg      live speed + trails, 2019
   videos/speed_2025.mp4 .jpg      same, 2025
+  videos/boxes_clear_2019.mp4 .jpg the same clips without blur (blur switch in the player)
+  videos/boxes_clear_2025.mp4 .jpg
+  videos/speed_clear_2019.mp4 .jpg
+  videos/speed_clear_2025.mp4 .jpg
   videos/prediction_2019.mp4 .jpg near-miss prediction, 2019
   figures/*.webp                  figures (see the img tags in ../index.html)
 ```

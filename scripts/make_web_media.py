@@ -5,6 +5,7 @@
 Reads videos_out/, accident/videos/, exports/ and the figures, and writes everything to
 <data-root>/web_media/ in the same layout the website expects under website/assets/:
   videos/<name>.mp4, videos/<name>.jpg (poster), figures/<name>.webp, clips.json (chosen windows)
+  (blurred clips plus the same windows without blur: boxes_clear_<year>, speed_clear_<year>)
 Copy that folder's contents into website/assets/ (or upload them to your media host).
 """
 import argparse
@@ -102,6 +103,10 @@ def main():
         y = clip[-4:]
         cut(root / "videos_out" / f"{clip}_both.mp4", t0, vids / f"boxes_blur_{y}.mp4")
         cut(root / "videos_out" / f"{clip}_speed_blur.mp4", t0, vids / f"speed_{y}.mp4")
+        # the same 30 s without the blur, for the website's blur switch
+        for src, name in ((f"{clip}_boxes.mp4", f"boxes_clear_{y}.mp4"), (f"{clip}_speed.mp4", f"speed_clear_{y}.mp4")):
+            if (root / "videos_out" / src).exists():
+                cut(root / "videos_out" / src, t0, vids / name)
     pred = root / "accident" / "videos" / "prediction_full2019_160-460s.mp4"
     if pred.exists():
         t0, n = busiest_events_window(root / "accident" / "events.csv", 160.0, 300.0)
