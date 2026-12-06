@@ -1,0 +1,112 @@
+{
+  "ok": true,
+  "cycle_s": 90.1,
+  "offset_s": 87.5,
+  "clearance_s": 4.0,
+  "ns_green_s": 47.0,
+  "ew_green_s": 35.0,
+  "ns_start_in_cycle_s": 87.5,
+  "ew_start_in_cycle_s": 48.4,
+  "fit_score": 0.981,
+  "n_entries": 430,
+  "entries_on_green_pct": 98.8,
+  "entries_on_change_pct": 0.2,
+  "entries_outside_green_pct": 0.9,
+  "drift": {
+    "windows": [
+      {
+        "window_start_s": 0.0,
+        "shift_s": 0.5,
+        "n": 62
+      },
+      {
+        "window_start_s": 90.1,
+        "shift_s": 0.0,
+        "n": 55
+      },
+      {
+        "window_start_s": 180.2,
+        "shift_s": 0.0,
+        "n": 53
+      },
+      {
+        "window_start_s": 270.3,
+        "shift_s": 0.0,
+        "n": 63
+      },
+      {
+        "window_start_s": 360.4,
+        "shift_s": 0.0,
+        "n": 64
+      },
+      {
+        "window_start_s": 450.5,
+        "shift_s": 0.0,
+        "n": 62
+      },
+      {
+        "window_start_s": 540.6,
+        "shift_s": 0.0,
+        "n": 57
+      },
+      {
+        "window_start_s": 630.7,
+        "shift_s": 0.0,
+        "n": 60
+      },
+      {
+        "window_start_s": 720.8,
+        "shift_s": 0.0,
+        "n": 67
+      },
+      {
+        "window_start_s": 810.9,
+        "shift_s": 0.0,
+        "n": 64
+      },
+      {
+        "window_start_s": 901.0,
+        "shift_s": 0.0,
+        "n": 61
+      },
+      {
+        "window_start_s": 991.1,
+        "shift_s": 0.0,
+        "n": 65
+      },
+      {
+        "window_start_s": 1081.2,
+        "shift_s": 0.0,
+        "n": 61
+      },
+      {
+        "window_start_s": 1171.3,
+        "shift_s": 0.0,
+        "n": 63
+      },
+      {
+        "window_start_s": 1261.4,
+        "shift_s": 0.0,
+        "n": 62
+      },
+      {
+        "window_start_s": 1351.5,
+        "shift_s": 0.0,
+        "n": 79
+      },
+      {
+        "window_start_s": 1441.6,
+        "shift_s": 0.0,
+        "n": 77
+      },
+      {
+        "window_start_s": 1531.7,
+        "shift_s": 0.0,
+        "n": 75
+      }
+    ],
+    "median_abs_shift_s": 0.0,
+    "max_abs_shift_s": 0.5
+  },
+  "walk_lead_s": 5.5
+}

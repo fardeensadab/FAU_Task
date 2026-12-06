@@ -1,0 +1,13 @@
+period,approach,U-turn,left,right,through
+day,E,2,0,1,10
+day,N,0,4,11,24
+day,S,0,10,4,56
+day,W,0,5,9,8
+dusk,E,0,1,1,6
+dusk,N,0,5,10,20
+dusk,S,0,16,2,55
+dusk,W,0,8,3,8
+evening,E,0,2,0,6
+evening,N,0,5,11,20
+evening,S,1,19,2,61
+evening,W,0,5,6,8

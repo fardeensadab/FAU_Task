@@ -1,0 +1,19 @@
+version,period,class,frames,manual_total,model_total,model_over_manual,MAE_per_frame,mean_bias_per_frame
+raw detector,day,pedestrian,8,63,128,2.032,8.12,8.12
+raw detector,day,pedestrian+cyclist,8,67,128,1.91,7.62,7.62
+raw detector,day,vehicle,8,52,57,1.096,0.62,0.62
+after static-object filter,day,pedestrian,8,63,84,1.333,2.62,2.62
+after static-object filter,day,pedestrian+cyclist,8,67,84,1.254,2.12,2.12
+after static-object filter,day,vehicle,8,52,57,1.096,0.62,0.62
+raw detector,dusk,pedestrian,8,83,133,1.602,6.25,6.25
+raw detector,dusk,pedestrian+cyclist,8,89,133,1.494,5.5,5.5
+raw detector,dusk,vehicle,8,51,46,0.902,0.88,-0.62
+after static-object filter,dusk,pedestrian,8,83,99,1.193,2.0,2.0
+after static-object filter,dusk,pedestrian+cyclist,8,89,99,1.112,1.5,1.25
+after static-object filter,dusk,vehicle,8,51,46,0.902,0.88,-0.62
+raw detector,evening,pedestrian,8,79,124,1.57,5.62,5.62
+raw detector,evening,pedestrian+cyclist,8,85,124,1.459,4.88,4.88
+raw detector,evening,vehicle,8,43,38,0.884,0.88,-0.62
+after static-object filter,evening,pedestrian,8,79,98,1.241,2.38,2.38
+after static-object filter,evening,pedestrian+cyclist,8,85,98,1.153,1.62,1.62
+after static-object filter,evening,vehicle,8,43,38,0.884,0.88,-0.62

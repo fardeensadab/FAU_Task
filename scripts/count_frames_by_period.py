@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 from _common import DEFAULT_DATA_ROOT, REPO, tracks_csv
-from traffic.config import load_clip, load_params, polygons
+from traffic.config import load_clip, load_params, params_for, polygons
 from traffic.preprocess import clean_detections
 from traffic.validation import compare
 
@@ -73,7 +73,7 @@ def main():
     manual = pd.read_csv(sheet, encoding="utf-8-sig").dropna(subset=["pedestrians", "vehicles"])
     if manual.empty:
         raise SystemExit(f"No counts filled in yet: {sheet}")
-    prm = load_params()
+    prm = params_for(c.raw, load_params())
     cleaned = clean_detections(tracks, c.zones, prm, tracks["frame"].nunique())[0]
     out = []
     for name, g in manual.groupby("period"):

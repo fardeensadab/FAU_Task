@@ -29,7 +29,7 @@ import yaml
 
 from _common import DEFAULT_DATA_ROOT, REPO, tracks_csv
 from traffic import intelligence as I
-from traffic.config import load_clip, load_params
+from traffic.config import load_clip, load_params, params_for
 from traffic.export import zone_labels
 from traffic.preprocess import load_tracks, prepare
 
@@ -87,8 +87,8 @@ def main():
     ap.add_argument("--skip-near-misses", action="store_true")
     ap.add_argument("--cycle-range", nargs=2, type=float, default=[60, 150])
     a = ap.parse_args()
-    prm = load_params()
     c = load_clip(REPO / "configs" / f"{a.clip}.yaml")
+    prm = params_for(c.raw, load_params())
     periods = c.raw.get("periods") or {}
     out = a.data_root / "results" / "intelligence" / a.clip
     fig_dir = out / "figures"
@@ -141,6 +141,7 @@ def main():
 
     # ---------------------------------------------------------------- near-misses
     events = pd.DataFrame(columns=["time_s"])
+    all_events = events
     if not a.skip_near_misses:
         from traffic import conflicts as Cf
         acfg = yaml.safe_load(open(REPO / "configs" / "accident.yaml"))
@@ -150,14 +151,26 @@ def main():
             if sig.get("ok"):
                 events["signal"], events["signal_elapsed_s"], _ = I.phase_at(events["time_s"].to_numpy(), sig)
             events["period"] = I.period_of(events["time_s"], periods)
+            events["trusted"] = True
+            vv_ok = (c.raw.get("near_misses") or {}).get("vehicle_vehicle_periods")
+            if vv_ok is not None:
+                events.loc[(events["pair_type"] == "vehicle-vehicle") & ~events["period"].isin(vv_ok), "trusted"] = False
         events.to_csv(out / "near_misses.csv", index=False)
-        log(f"near-misses: {len(events)}")
+        n_set = int((~events["trusted"]).sum()) if len(events) else 0
+        log(f"near-misses: {len(events)} ({n_set} set aside as unreliable, see configs/{a.clip}.yaml)")
+    all_events = events
+    events = events[events["trusted"]] if len(events) and "trusted" in events else events
 
     # ---------------------------------------------------------------- state per second
     st = I.state_per_second(df, c.zones, p, cross, events, sig, prm, ppm, duration, periods)
     st.to_csv(out / "state_per_second.csv", index=False)
     video = a.data_root / c.video
-    br = brightness(video, duration) if video.exists() else pd.DataFrame(columns=["t", "mean_brightness"])
+    if video.exists():
+        br = brightness(video, duration)
+    elif (out / "brightness.csv").exists():
+        br = pd.read_csv(out / "brightness.csv")          # keep the earlier measurement
+    else:
+        br = pd.DataFrame(columns=["t", "mean_brightness"])
     br.to_csv(out / "brightness.csv", index=False)
 
     # ---------------------------------------------------------------- summary
@@ -173,10 +186,12 @@ def main():
             "crossings_per_min": round(len(ck) / mins[k], 1),
             "crossings_by_signal_pct": rel,
             "near_misses": int((events.get("period") == k).sum()) if len(events) else 0,
+            "near_misses_set_aside": int(((all_events.get("period") == k) & ~all_events["trusted"]).sum()) if len(all_events) and "trusted" in all_events else 0,
             "mean_brightness": round(float(br.loc[I.period_of(br["t"], periods) == k, "mean_brightness"].mean()), 1) if len(br) else None,
         }
     summary = {"clip": a.clip, "minutes": round(duration / 60, 1), "vehicle_passes": int(len(p)),
                "pedestrian_crossings": int(len(cross)), "near_misses": int(len(events)),
+               "near_misses_set_aside": int(len(all_events) - len(events)),
                "signal": {k: v for k, v in sig.items() if k != "drift"} | ({"drift": {k: v for k, v in sig["drift"].items() if k != "windows"}} if sig.get("ok") else {}),
                "leading_pedestrian_interval": lpi,
                "turning_movements": turns.to_dict(orient="index"),
@@ -210,14 +225,16 @@ def write_md(path, s, turns):
               "- Crossings are classified against this pedestrian signal: walk from that head start until the vehicle "
               "green ends, then the change interval.", ""]
     L += ["## Turning movements (vehicles)", turns.to_markdown(), "",
-          "## By lighting period", "| period | min | vehicles/min | crossings/min | with signal % | against % | near-misses | brightness |",
-          "|---|---|---|---|---|---|---|---|"]
+          "## By lighting period", "| period | min | vehicles/min | crossings/min | with signal % | against % | near-misses | set aside | brightness |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for k, v in s["by_period"].items():
         r = v["crossings_by_signal_pct"]
         L.append(f"| {k} | {v['minutes']} | {v['vehicles_per_min']} | {v['crossings_per_min']} | "
-                 f"{r.get('with signal', '')} | {r.get('against signal', '')} | {v['near_misses']} | {v['mean_brightness']} |")
+                 f"{r.get('with signal', '')} | {r.get('against signal', '')} | {v['near_misses']} | {v['near_misses_set_aside']} | {v['mean_brightness']} |")
     L += ["", "Pedestrian numbers after dark depend on how well the detector sees people in low light: "
-          "check them against the hand counts per period before reading them as real changes."]
+          "check them against the hand counts per period before reading them as real changes.",
+          "Near-misses set aside: vehicle-vehicle events outside the periods where they were checked as reliable "
+          "(see the clip config); they stay in near_misses.csv with trusted = False."]
     path.write_text("\n".join(L))
 
 

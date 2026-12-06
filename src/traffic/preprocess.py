@@ -52,6 +52,50 @@ def drop_static_hotspots(df: pd.DataFrame, mask: np.ndarray, cell_px: int = 8, c
     return df.loc[~hit].copy()
 
 
+def junction_box(zones: Zones):
+    """The road between the four crosswalks (None if the crosswalks are not named north/south/west/east)."""
+    cw = zones.crosswalks
+    if not all(k in cw for k in ("north", "south", "west", "east")):
+        return None
+    from shapely.geometry import box
+    return box(cw["west"].bounds[2], cw["north"].bounds[3], cw["east"].bounds[0], cw["south"].bounds[1])
+
+
+def drop_junction_hotspots(df: pd.DataFrame, zones: Zones, window_s: float, min_frac: float, cell_px: int = 8,
+                           dilate: int = 1, cls: str = "pedestrian"):
+    """Fixed objects that only appear for part of a long video, inside the junction.
+
+    Nobody stands still in the middle of the junction, but a lit signal head after dark can look like a person
+    there. Within each window of window_s seconds, a cell inside the junction holding a `cls` detection in at least
+    min_frac of that window's frames is treated as a fixed object for that window."""
+    import cv2
+    jb = junction_box(zones)
+    if jb is None or df.empty:
+        return df, None
+    n = FRAME_W // cell_px
+    win = (df["time_s"] // window_s).astype(int)
+    in_box = shapely.contains_xy(jb, df["cx"].to_numpy(), df["cy"].to_numpy()) & (df["cls"] == cls).to_numpy()
+    cell = ((df["cy"] // cell_px).astype(int).clip(0, n - 1) * n + (df["cx"] // cell_px).astype(int).clip(0, n - 1)).to_numpy()
+    drop = np.zeros(len(df), bool)
+    union = np.zeros((n, n), bool)
+    for w in np.unique(win):
+        in_w = (win == w).to_numpy()
+        n_frames = df.loc[in_w, "frame"].nunique()
+        sel = in_w & in_box
+        if not sel.any():
+            continue
+        pres = pd.DataFrame({"f": df["frame"].to_numpy()[sel], "c": cell[sel]}).drop_duplicates().groupby("c").size()
+        m = np.zeros(n * n, np.uint8)
+        m[pres.index[(pres / max(1, n_frames) >= min_frac).to_numpy()]] = 1
+        m = m.reshape(n, n)
+        if dilate:
+            m = cv2.dilate(m, np.ones((2 * dilate + 1, 2 * dilate + 1), np.uint8))
+        hit = m.astype(bool).ravel()[cell] & in_w & in_box
+        drop |= hit
+        union |= m.astype(bool)
+    return df.loc[~drop].copy(), union
+
+
 def clean_detections(df: pd.DataFrame, zones: Zones, params: dict, n_proc_frames: int):
     """Ignore-mask + static-object filter, applied to raw tracker rows. Returns (df, hotspot_mask or None)."""
     df = drop_ignored(df, zones)
@@ -59,7 +103,13 @@ def clean_detections(df: pd.DataFrame, zones: Zones, params: dict, n_proc_frames
     if not sf.get("enabled", True):
         return df, None
     mask = static_hotspots(df, n_proc_frames, sf.get("cell_px", 8), sf.get("min_frac", 0.2), sf.get("dilate", 1))
-    return drop_static_hotspots(df, mask, sf.get("cell_px", 8)), mask
+    df = drop_static_hotspots(df, mask, sf.get("cell_px", 8))
+    if sf.get("junction_window_s"):          # off by default; set per clip for long videos (see full2025.yaml)
+        df, jmask = drop_junction_hotspots(df, zones, sf["junction_window_s"], sf.get("junction_min_frac", 0.05),
+                                           sf.get("cell_px", 8), sf.get("dilate", 1))
+        if jmask is not None:
+            mask = mask | jmask
+    return df, mask
 
 
 def majority_class(df: pd.DataFrame) -> pd.DataFrame:

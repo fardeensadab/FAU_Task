@@ -11,6 +11,21 @@ trim_duration_s: 1800
 # Same scale as the report (shared estimate from median car length over all clips).
 scale_px_per_m: 20.65217391304348
 
+# A long video needs one more cleaning step: after dark the lit signal head on the mast arm in the middle of
+# the junction is detected as a "pedestrian", but only for the last ten minutes, too briefly for the whole-video
+# fixed-object filter. Inside the junction, a spot holding a still "pedestrian" in >= 5% of the frames of any
+# 5-minute window is treated as a fixed object for that window (preprocess.drop_junction_hotspots).
+params_override:
+  static_filter:
+    junction_window_s: 300
+    junction_min_frac: 0.05
+
+# Vehicle-vehicle near-misses are trusted only in daylight. Checked on the video: after dark most come from two
+# boxes on one car, or one oversized box around two cars (headlight glare), so the gap between the "vehicles"
+# collapses. Pedestrian and cyclist near-misses after dark were checked too and look real; they are kept.
+near_misses:
+  vehicle_vehicle_periods: [day]
+
 # Lighting changes during the video. Results are also reported per period, because
 # detection gets harder after dark (check with the hand counts per period).
 periods:

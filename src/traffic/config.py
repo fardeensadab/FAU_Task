@@ -32,6 +32,17 @@ def load_params(path: str | Path | None = None) -> dict:
     return load_yaml(path or REPO_ROOT / "configs" / "params.yaml")
 
 
+def params_for(clip_raw: dict, params: dict) -> dict:
+    """Shared parameters with a clip's own `params_override` section merged in (nested keys)."""
+    import copy
+
+    def merge(a, b):
+        for k, v in b.items():
+            a[k] = merge(a.get(k, {}), v) if isinstance(v, dict) and isinstance(a.get(k), dict) else v
+        return a
+    return merge(copy.deepcopy(params), clip_raw.get("params_override") or {})
+
+
 @dataclass
 class Zones:
     road: Polygon
