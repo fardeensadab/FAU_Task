@@ -8,8 +8,15 @@ For each clip this writes, into --out (default website/assets/twin):
   twin_<year>_clear.mp4  the same clip without the blur, for the blur switch
 and one shared meta.json with the scale, crosswalk zones and 2019 near-misses.
 
+The 30-minute 2025 recording ("2025full") adds what the predictive twin needs, and has no video copy:
+  plate_2025full_<period>.jpg   one empty-street image per lighting period (day, dusk, evening)
+  forecast_2025full.json        the state each second and the twin's forecasts 10, 30 and 60 s ahead
+  and in meta.json: the reconstructed signal, the ghost-future settings and the trusted near-misses.
+  Needs results/intelligence/full2025 and results/forecast/full2025 in --data-root.
+
 Usage:
   python scripts/make_twin_data.py --data-root D:/Personal/FAU/Task/FAU_Task_data
+  python scripts/make_twin_data.py --data-root D:/Personal/FAU/Task/FAU_Task_data --datasets 2025full --no-video
 """
 import argparse
 import json
@@ -23,7 +30,11 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 HZ = 5                      # positions per second in the export
-CLIPS = {"2019": "clip2019", "2025": "clip2025"}
+DATASETS = {
+    "2019": {"clip": "clip2019", "video": "clip2019_7min.mp4", "events": "full2019"},
+    "2025": {"clip": "clip2025", "video": "clip2025_7min.mp4", "events": None},
+    "2025full": {"clip": "full2025", "video": "2025_sample.mp4", "events": "intelligence", "no_video": True},
+}
 
 
 def plate(video: Path, out: Path, n: int = 150, ignore=None):
@@ -160,6 +171,51 @@ def small_video(src: Path, out: Path, size: int = 480, crf: int = 30):
     ], check=True)
 
 
+def plate_window(video: Path, out: Path, t0: float, t1: float, n: int = 120):
+    """Median of n frames between t0 and t1 seconds."""
+    cap = cv2.VideoCapture(str(video))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    frames = []
+    for t in np.linspace(t0 + 1, t1 - 1, n):
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(t * fps))
+        ok, f = cap.read()
+        if ok:
+            frames.append(f)
+    cap.release()
+    img = np.median(np.stack(frames), axis=0).astype(np.uint8)
+    cv2.imwrite(str(out), img, [cv2.IMWRITE_JPEG_QUALITY, 88])
+
+
+def intelligence_events(csv: Path, duration: float):
+    """Trusted near-misses from scripts/run_intelligence.py, in the twin's format."""
+    if not csv.exists():
+        return []
+    e = pd.read_csv(csv)
+    if "trusted" in e:
+        e = e[e["trusted"]]
+    e = e[e["time_s"] <= duration].sort_values("time_s")
+    return [{"t": round(float(r.time_s), 2), "pair": r.pair_type,
+             "sev": "serious" if r.severity == "serious" else "near-miss", "measure": r.measure,
+             "value": round(float(r.severity_s), 2),
+             "gap": None if pd.isna(r.min_gap_m) else round(float(r.min_gap_m), 1),
+             "x": round(float(r.x), 2), "y": round(float(r.y), 2)} for r in e.itertuples()]
+
+
+def forecast_json(data_root: Path, clip: str, out: Path):
+    """State per second and out-of-period twin forecasts, as compact arrays indexed by second."""
+    st = pd.read_csv(data_root / "results" / "intelligence" / clip / "state_per_second.csv")
+    fc = pd.read_csv(data_root / "results" / "forecast" / clip / "state_forecasts.csv")
+    T = len(st)
+    state_cols = [c for c in st.columns if c.endswith("_waiting") or c in ("crossings_started", "near_misses")]
+    j = {"T": T, "state": {c: st[c].astype(int).tolist() for c in state_cols}, "forecast": {}, "horizons": []}
+    for (tgt, h), g in fc.groupby(["target", "horizon_s"]):
+        arr = np.full(T, np.nan)
+        arr[g["t"].to_numpy()] = g["twin forecast"].to_numpy()
+        j["forecast"].setdefault(tgt, {})[str(int(h))] = [None if np.isnan(v) else round(float(v), 2) for v in arr]
+        j["horizons"] = sorted(set(j["horizons"]) | {int(h)})
+    out.write_text(json.dumps(j, separators=(",", ":")))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-root", required=True, type=Path)
@@ -170,20 +226,27 @@ def main():
                     help="folder with <clip>_7min.mp4 (default: <data-root>/raw)")
     ap.add_argument("--no-video", action="store_true")
     ap.add_argument("--keep-plate", action="store_true", help="reuse existing plate images")
+    ap.add_argument("--datasets", nargs="+", default=["2019", "2025"], choices=list(DATASETS))
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     video_dir = a.video_dir or a.data_root / "videos_out"
     raw_dir = a.raw_dir or a.data_root / "raw"
 
-    ppm = json.loads((a.data_root / "results" / "scale.json").read_text())["px_per_m"]
-    meta = {"hz": HZ, "px_per_m": ppm, "years": {}}
     old = json.loads((a.out / "meta.json").read_text()) if (a.out / "meta.json").exists() else {}
-    for year, clip in CLIPS.items():
+    sj = a.data_root / "results" / "scale.json"
+    ppm = json.loads(sj.read_text())["px_per_m"] if sj.exists() else old.get("px_per_m")
+    meta = {"hz": HZ, "px_per_m": ppm, "years": dict(old.get("years", {}))}
+    for year in a.datasets:
+        d = DATASETS[year]
+        clip = d["clip"]
         cfg = yaml.safe_load((ROOT / "configs" / f"{clip}.yaml").read_text())
+        ppm = cfg.get("scale_px_per_m") or ppm
+        meta["px_per_m"] = meta["px_per_m"] or ppm
+        video = raw_dir / d["video"]
         if a.keep_plate and (a.out / f"plate_{year}.jpg").exists():
             wpx = hpx = cv2.imread(str(a.out / f"plate_{year}.jpg")).shape[0]
         else:
-            wpx, hpx = plate(raw_dir / f"{clip}_7min.mp4", a.out / f"plate_{year}.jpg")
+            wpx, hpx = plate(video, a.out / f"plate_{year}.jpg")
         zones = {n: [[round(px / ppm, 2), round(py / ppm, 2)] for px, py in poly]
                  for n, poly in cfg["crosswalks"].items()}
         road_m = np.array(cfg["road"], np.float32) / ppm
@@ -192,17 +255,41 @@ def main():
             a.data_root / "exports" / clip / "tracks_by_frame.csv", ppm, road_m, fixed.get(clip) or {})
         (a.out / f"tracks_{year}.json").write_text(json.dumps(
             {"year": year, "duration": duration, "tracks": tracks}, separators=(",", ":")))
-        events = near_misses(a.data_root / "accident" / "events.csv",
-                             "full2019", duration) if year == "2019" else []
-        meta["years"][year] = {
+        if d["events"] == "intelligence":
+            events = intelligence_events(a.data_root / "results" / "intelligence" / clip / "near_misses.csv", duration)
+        elif d["events"]:
+            events = near_misses(a.data_root / "accident" / "events.csv", d["events"], duration)
+        else:
+            events = []
+        y = {
             "width_m": round(wpx / ppm, 2), "height_m": round(hpx / ppm, 2),
             "duration": duration, "zones": zones, "near_misses": events,
             "counts": {c: sum(t["c"] == c for t in tracks) for c in "pfvs"},
             "vehicle_kinds": {k: sum(t.get("kind") == k for t in tracks) for k in ("car", "van", "truck", "bus")},
+            "video": not d.get("no_video", False),
         }
         if "height" in old.get("years", {}).get(year, {}):        # keep make_depth.py's output
-            meta["years"][year]["height"] = old["years"][year]["height"]
-        if not a.no_video:
+            y["height"] = old["years"][year]["height"]
+        periods = cfg.get("periods")
+        if periods and d.get("no_video"):
+            y["periods"] = periods
+            y["plates"] = {}
+            for name, (p0, p1) in periods.items():
+                f = f"plate_{year}_{name}.jpg"
+                if not (a.keep_plate and (a.out / f).exists()):
+                    plate_window(video, a.out / f, p0, min(p1, duration))
+                y["plates"][name] = f
+        intel = a.data_root / "results" / "intelligence" / clip / "signal.json"
+        if intel.exists():
+            y["signal"] = {k: v for k, v in json.loads(intel.read_text()).items() if k != "drift"}
+        gp = a.data_root / "results" / "forecast" / clip / "ghost_params.json"
+        if gp.exists():
+            y["ghost_params"] = json.loads(gp.read_text())
+        if (a.data_root / "results" / "forecast" / clip / "state_forecasts.csv").exists():
+            forecast_json(a.data_root, clip, a.out / f"forecast_{year}.json")
+            y["forecast"] = f"forecast_{year}.json"
+        meta["years"][year] = y
+        if not a.no_video and not d.get("no_video"):
             # blurred (default) and unblurred copies of the same clip, both with boxes
             small_video(video_dir / f"{clip}_both.mp4", a.out / f"twin_{year}.mp4")
             small_video(video_dir / f"{clip}_boxes.mp4", a.out / f"twin_{year}_clear.mp4")

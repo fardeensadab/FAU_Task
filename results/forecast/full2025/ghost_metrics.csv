@@ -1,0 +1,121 @@
+split,group,method,horizon_s,n,mean_error_m,median_error_m,within_2m_pct
+test (minutes 20-30),vehicles approaching a stop line,constant velocity,1,1462,0.21,0.06,97.9
+period: day,vehicles approaching a stop line,constant velocity,1,1853,0.16,0.04,98.4
+period: dusk,vehicles approaching a stop line,constant velocity,1,1663,0.2,0.05,98.1
+period: evening,vehicles approaching a stop line,constant velocity,1,1462,0.21,0.06,97.9
+test (minutes 20-30),all moving vehicles,constant velocity,1,2342,0.5,0.12,94.5
+period: day,all moving vehicles,constant velocity,1,2732,0.38,0.06,96.2
+period: dusk,all moving vehicles,constant velocity,1,2657,0.43,0.13,96.3
+period: evening,all moving vehicles,constant velocity,1,2342,0.5,0.12,94.5
+test (minutes 20-30),pedestrians,constant velocity,1,6826,0.29,0.2,99.6
+period: day,pedestrians,constant velocity,1,5315,0.25,0.16,99.7
+period: dusk,pedestrians,constant velocity,1,6707,0.26,0.18,99.8
+period: evening,pedestrians,constant velocity,1,6826,0.29,0.2,99.6
+test (minutes 20-30),cyclists,constant velocity,1,268,0.66,0.49,97.4
+period: day,cyclists,constant velocity,1,149,0.7,0.57,96.0
+period: dusk,cyclists,constant velocity,1,219,0.76,0.61,95.0
+period: evening,cyclists,constant velocity,1,268,0.66,0.49,97.4
+test (minutes 20-30),vehicles approaching a stop line,signal-aware,1,1462,0.18,0.03,97.9
+period: day,vehicles approaching a stop line,signal-aware,1,1853,0.15,0.02,98.4
+period: dusk,vehicles approaching a stop line,signal-aware,1,1663,0.18,0.02,98.1
+period: evening,vehicles approaching a stop line,signal-aware,1,1462,0.18,0.03,97.9
+test (minutes 20-30),all moving vehicles,signal-aware,1,2342,0.49,0.06,94.5
+period: day,all moving vehicles,signal-aware,1,2732,0.37,0.03,96.2
+period: dusk,all moving vehicles,signal-aware,1,2657,0.41,0.1,96.3
+period: evening,all moving vehicles,signal-aware,1,2342,0.49,0.06,94.5
+test (minutes 20-30),vehicles approaching a stop line,constant velocity,2,1459,0.48,0.09,92.5
+period: day,vehicles approaching a stop line,constant velocity,2,1854,0.37,0.06,94.2
+period: dusk,vehicles approaching a stop line,constant velocity,2,1664,0.45,0.09,93.7
+period: evening,vehicles approaching a stop line,constant velocity,2,1459,0.48,0.09,92.5
+test (minutes 20-30),all moving vehicles,constant velocity,2,2185,1.07,0.18,80.0
+period: day,all moving vehicles,constant velocity,2,2589,0.8,0.1,84.7
+period: dusk,all moving vehicles,constant velocity,2,2518,0.91,0.21,83.7
+period: evening,all moving vehicles,constant velocity,2,2185,1.07,0.18,80.0
+test (minutes 20-30),pedestrians,constant velocity,2,6519,0.55,0.38,96.9
+period: day,pedestrians,constant velocity,2,5099,0.49,0.32,97.5
+period: dusk,pedestrians,constant velocity,2,6421,0.51,0.34,97.6
+period: evening,pedestrians,constant velocity,2,6519,0.55,0.38,96.9
+test (minutes 20-30),cyclists,constant velocity,2,232,1.43,1.08,74.6
+period: day,cyclists,constant velocity,2,133,1.53,1.05,74.4
+period: dusk,cyclists,constant velocity,2,194,1.77,1.47,66.5
+period: evening,cyclists,constant velocity,2,232,1.43,1.08,74.6
+test (minutes 20-30),vehicles approaching a stop line,signal-aware,2,1459,0.42,0.03,92.6
+period: day,vehicles approaching a stop line,signal-aware,2,1854,0.34,0.02,94.3
+period: dusk,vehicles approaching a stop line,signal-aware,2,1664,0.4,0.03,94.0
+period: evening,vehicles approaching a stop line,signal-aware,2,1459,0.42,0.03,92.6
+test (minutes 20-30),all moving vehicles,signal-aware,2,2185,1.03,0.06,80.0
+period: day,all moving vehicles,signal-aware,2,2589,0.78,0.03,84.8
+period: dusk,all moving vehicles,signal-aware,2,2518,0.88,0.12,83.9
+period: evening,all moving vehicles,signal-aware,2,2185,1.03,0.06,80.0
+test (minutes 20-30),vehicles approaching a stop line,constant velocity,3,1458,0.85,0.13,89.2
+period: day,vehicles approaching a stop line,constant velocity,3,1853,0.66,0.09,90.8
+period: dusk,vehicles approaching a stop line,constant velocity,3,1663,0.79,0.13,89.1
+period: evening,vehicles approaching a stop line,constant velocity,3,1458,0.85,0.13,89.2
+test (minutes 20-30),all moving vehicles,constant velocity,3,2026,1.74,0.23,72.3
+period: day,all moving vehicles,constant velocity,3,2442,1.31,0.13,79.2
+period: dusk,all moving vehicles,constant velocity,3,2377,1.49,0.27,74.9
+period: evening,all moving vehicles,constant velocity,3,2026,1.74,0.23,72.3
+test (minutes 20-30),pedestrians,constant velocity,3,6237,0.86,0.57,90.6
+period: day,pedestrians,constant velocity,3,4904,0.78,0.49,91.2
+period: dusk,pedestrians,constant velocity,3,6164,0.8,0.53,91.6
+period: evening,pedestrians,constant velocity,3,6237,0.86,0.57,90.6
+test (minutes 20-30),cyclists,constant velocity,3,196,2.37,1.63,56.6
+period: day,cyclists,constant velocity,3,115,2.5,2.09,47.0
+period: dusk,cyclists,constant velocity,3,170,2.99,2.69,40.6
+period: evening,cyclists,constant velocity,3,196,2.37,1.63,56.6
+test (minutes 20-30),vehicles approaching a stop line,signal-aware,3,1458,0.75,0.03,89.5
+period: day,vehicles approaching a stop line,signal-aware,3,1853,0.61,0.02,90.8
+period: dusk,vehicles approaching a stop line,signal-aware,3,1663,0.71,0.03,89.2
+period: evening,vehicles approaching a stop line,signal-aware,3,1458,0.75,0.03,89.5
+test (minutes 20-30),all moving vehicles,signal-aware,3,2026,1.66,0.06,72.5
+period: day,all moving vehicles,signal-aware,3,2442,1.27,0.03,79.2
+period: dusk,all moving vehicles,signal-aware,3,2377,1.44,0.12,75.1
+period: evening,all moving vehicles,signal-aware,3,2026,1.66,0.06,72.5
+test (minutes 20-30),vehicles approaching a stop line,constant velocity,4,1456,1.3,0.17,86.0
+period: day,vehicles approaching a stop line,constant velocity,4,1851,1.02,0.11,88.4
+period: dusk,vehicles approaching a stop line,constant velocity,4,1660,1.21,0.17,86.0
+period: evening,vehicles approaching a stop line,constant velocity,4,1456,1.3,0.17,86.0
+test (minutes 20-30),all moving vehicles,constant velocity,4,1884,2.34,0.27,70.9
+period: day,all moving vehicles,constant velocity,4,2315,1.8,0.15,77.3
+period: dusk,all moving vehicles,constant velocity,4,2246,2.1,0.32,70.7
+period: evening,all moving vehicles,constant velocity,4,1884,2.34,0.27,70.9
+test (minutes 20-30),pedestrians,constant velocity,4,5966,1.2,0.77,82.5
+period: day,pedestrians,constant velocity,4,4694,1.11,0.7,83.4
+period: dusk,pedestrians,constant velocity,4,5911,1.14,0.74,83.9
+period: evening,pedestrians,constant velocity,4,5966,1.2,0.77,82.5
+test (minutes 20-30),cyclists,constant velocity,4,168,3.5,2.54,42.9
+period: day,cyclists,constant velocity,4,99,3.67,3.22,36.4
+period: dusk,cyclists,constant velocity,4,149,4.37,3.8,28.2
+period: evening,cyclists,constant velocity,4,168,3.5,2.54,42.9
+test (minutes 20-30),vehicles approaching a stop line,signal-aware,4,1456,1.15,0.03,86.1
+period: day,vehicles approaching a stop line,signal-aware,4,1851,0.94,0.02,88.2
+period: dusk,vehicles approaching a stop line,signal-aware,4,1660,1.09,0.03,85.7
+period: evening,vehicles approaching a stop line,signal-aware,4,1456,1.15,0.03,86.1
+test (minutes 20-30),all moving vehicles,signal-aware,4,1884,2.22,0.06,71.0
+period: day,all moving vehicles,signal-aware,4,2315,1.74,0.03,77.1
+period: dusk,all moving vehicles,signal-aware,4,2246,2.0,0.12,70.4
+period: evening,all moving vehicles,signal-aware,4,1884,2.22,0.06,71.0
+test (minutes 20-30),vehicles approaching a stop line,constant velocity,5,1448,1.77,0.22,83.8
+period: day,vehicles approaching a stop line,constant velocity,5,1842,1.38,0.14,87.1
+period: dusk,vehicles approaching a stop line,constant velocity,5,1652,1.68,0.21,82.7
+period: evening,vehicles approaching a stop line,constant velocity,5,1448,1.77,0.22,83.8
+test (minutes 20-30),all moving vehicles,constant velocity,5,1772,2.85,0.3,71.2
+period: day,all moving vehicles,constant velocity,5,2206,2.18,0.18,77.4
+period: dusk,all moving vehicles,constant velocity,5,2128,2.64,0.37,68.8
+period: evening,all moving vehicles,constant velocity,5,1772,2.85,0.3,71.2
+test (minutes 20-30),pedestrians,constant velocity,5,5707,1.58,1.0,74.1
+period: day,pedestrians,constant velocity,5,4506,1.47,0.9,76.0
+period: dusk,pedestrians,constant velocity,5,5666,1.51,0.98,75.1
+period: evening,pedestrians,constant velocity,5,5707,1.58,1.0,74.1
+test (minutes 20-30),cyclists,constant velocity,5,140,4.65,3.49,33.6
+period: day,cyclists,constant velocity,5,84,4.9,4.33,32.1
+period: dusk,cyclists,constant velocity,5,130,5.86,5.44,23.1
+period: evening,cyclists,constant velocity,5,140,4.65,3.49,33.6
+test (minutes 20-30),vehicles approaching a stop line,signal-aware,5,1448,1.54,0.04,83.5
+period: day,vehicles approaching a stop line,signal-aware,5,1842,1.27,0.02,86.5
+period: dusk,vehicles approaching a stop line,signal-aware,5,1652,1.49,0.04,82.6
+period: evening,vehicles approaching a stop line,signal-aware,5,1448,1.54,0.04,83.5
+test (minutes 20-30),all moving vehicles,signal-aware,5,1772,2.66,0.05,70.9
+period: day,all moving vehicles,signal-aware,5,2206,2.09,0.03,77.0
+period: dusk,all moving vehicles,signal-aware,5,2128,2.5,0.12,68.7
+period: evening,all moving vehicles,signal-aware,5,1772,2.66,0.05,70.9

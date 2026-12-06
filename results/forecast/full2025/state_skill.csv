@@ -1,0 +1,49 @@
+split,group,horizon_s,cycle profile,gradient boosting,persistence,twin forecast,skill_cycle profile,skill_gradient boosting,skill_twin forecast
+"test on day, train on the others",arrivals,10,0.4029,0.4668,0.6927,0.423,0.4185,0.3262,0.3893
+"test on day, train on the others",arrivals,30,0.8471,0.9792,1.655,0.912,0.4882,0.4083,0.4489
+"test on day, train on the others",arrivals,60,1.3257,1.6161,2.3357,1.5326,0.4324,0.3081,0.3438
+"test on day, train on the others",crossings,10,1.8899,1.5012,1.6663,1.3017,-0.1342,0.0991,0.2188
+"test on day, train on the others",crossings,30,4.3268,3.9495,2.8967,2.6646,-0.4937,-0.3635,0.0801
+"test on day, train on the others",crossings,60,8.2656,5.5382,4.4595,4.4399,-0.8535,-0.2419,0.0044
+"test on day, train on the others",queue,10,0.5689,0.3337,0.2234,0.2234,-1.5463,-0.4937,0.0
+"test on day, train on the others",queue,30,0.5655,0.4447,0.5594,0.4551,-0.0108,0.2051,0.1865
+"test on day, train on the others",queue,60,0.5545,0.4679,0.6619,0.4647,0.1622,0.293,0.2979
+"test on day, train on the others",waiting,10,0.7193,0.7783,0.6777,0.6637,-0.0615,-0.1485,0.0206
+"test on day, train on the others",waiting,30,0.7135,0.8636,0.845,0.7028,0.1556,-0.022,0.1683
+"test on day, train on the others",waiting,60,0.7143,0.9478,0.894,0.6889,0.201,-0.0602,0.2295
+"test on dusk, train on the others",arrivals,10,0.4073,0.5025,0.7058,0.4266,0.423,0.2881,0.3956
+"test on dusk, train on the others",arrivals,30,0.8938,1.1128,1.6489,0.9844,0.4579,0.3251,0.403
+"test on dusk, train on the others",arrivals,60,1.4758,1.794,2.4062,1.6948,0.3867,0.2545,0.2957
+"test on dusk, train on the others",crossings,10,1.832,1.9949,2.1953,1.7754,0.1655,0.0913,0.1913
+"test on dusk, train on the others",crossings,30,3.9551,3.9195,4.1088,3.6426,0.0374,0.0461,0.1135
+"test on dusk, train on the others",crossings,60,6.0153,6.1026,6.6954,5.7242,0.1016,0.0885,0.145
+"test on dusk, train on the others",queue,10,0.4427,0.3253,0.2831,0.2831,-0.5641,-0.1492,0.0
+"test on dusk, train on the others",queue,30,0.447,0.4628,0.6741,0.4323,0.3369,0.3134,0.3587
+"test on dusk, train on the others",queue,60,0.4573,0.4912,0.7306,0.4605,0.374,0.3276,0.3697
+"test on dusk, train on the others",waiting,10,0.731,0.7478,0.6508,0.6465,-0.1232,-0.1489,0.0066
+"test on dusk, train on the others",waiting,30,0.7324,0.8315,0.9645,0.7527,0.2406,0.1379,0.2196
+"test on dusk, train on the others",waiting,60,0.7342,0.8527,0.9875,0.7731,0.2565,0.1365,0.2171
+"test on evening, train on the others",arrivals,10,0.4305,0.484,0.7667,0.443,0.4385,0.3687,0.4221
+"test on evening, train on the others",arrivals,30,0.8562,1.0046,1.8087,0.9163,0.5266,0.4446,0.4934
+"test on evening, train on the others",arrivals,60,1.3867,1.9708,2.5949,1.5571,0.4656,0.2405,0.3999
+"test on evening, train on the others",crossings,10,1.9642,2.4434,2.6705,2.0458,0.2645,0.0851,0.2339
+"test on evening, train on the others",crossings,30,4.0941,6.0163,5.7166,4.146,0.2838,-0.0524,0.2747
+"test on evening, train on the others",crossings,60,6.8073,9.8858,9.4814,6.0736,0.282,-0.0426,0.3594
+"test on evening, train on the others",queue,10,0.5802,0.3095,0.2301,0.2301,-1.5221,-0.3454,0.0
+"test on evening, train on the others",queue,30,0.5781,0.4384,0.6116,0.4546,0.0548,0.2832,0.2567
+"test on evening, train on the others",queue,60,0.578,0.4406,0.6758,0.4687,0.1447,0.348,0.3065
+"test on evening, train on the others",waiting,10,0.7882,0.7718,0.6842,0.7036,-0.152,-0.128,-0.0284
+"test on evening, train on the others",waiting,30,0.7863,0.8331,0.9543,0.7838,0.1761,0.127,0.1787
+"test on evening, train on the others",waiting,60,0.7814,0.8135,1.013,0.7853,0.2286,0.1969,0.2248
+"train 0-20 min, test 20-30 min",arrivals,10,0.4305,0.481,0.7667,0.443,0.4385,0.3726,0.4221
+"train 0-20 min, test 20-30 min",arrivals,30,0.8562,1.0013,1.8087,0.9163,0.5266,0.4464,0.4934
+"train 0-20 min, test 20-30 min",arrivals,60,1.3867,1.9285,2.5949,1.5571,0.4656,0.2568,0.3999
+"train 0-20 min, test 20-30 min",crossings,10,1.9642,2.4547,2.6705,2.0458,0.2645,0.0808,0.2339
+"train 0-20 min, test 20-30 min",crossings,30,4.0941,6.2149,5.7166,4.146,0.2838,-0.0872,0.2747
+"train 0-20 min, test 20-30 min",crossings,60,6.8073,9.49,9.4814,6.1941,0.282,-0.0009,0.3467
+"train 0-20 min, test 20-30 min",queue,10,0.5802,0.3088,0.2301,0.2301,-1.5221,-0.3424,0.0
+"train 0-20 min, test 20-30 min",queue,30,0.5781,0.4359,0.6116,0.4546,0.0548,0.2873,0.2567
+"train 0-20 min, test 20-30 min",queue,60,0.578,0.4426,0.6758,0.4569,0.1447,0.345,0.3239
+"train 0-20 min, test 20-30 min",waiting,10,0.7882,0.7712,0.6842,0.7056,-0.152,-0.1271,-0.0312
+"train 0-20 min, test 20-30 min",waiting,30,0.7863,0.8391,0.9543,0.7839,0.1761,0.1207,0.1786
+"train 0-20 min, test 20-30 min",waiting,60,0.7814,0.8033,1.013,0.7824,0.2286,0.207,0.2276

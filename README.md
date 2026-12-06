@@ -96,7 +96,7 @@ the last second and looks 3 s ahead: constant velocity, a Kalman filter, and gra
 - **Braking before crosswalks:** where do drivers start to brake on each approach? Vehicles are visible for only about
   9 m before a crosswalk here, so a wider view or a second camera is needed.
 
-## Digital twin, step 2: traffic intelligence (in progress)
+## Digital twin, step 2: traffic intelligence
 
 Runs on the full 30-minute 2025 sample video, one continuous recording from daylight into the evening
 (`configs/full2025.yaml`), and turns the tracks into the intersection's state over time:
@@ -124,6 +124,29 @@ python scripts/count_frames_by_period.py compare --data-root <folder> --clip ful
 Outputs go to `<folder>/results/intelligence/full2025/`. Pedestrian results after dark depend on detection in low
 light, so they are reported per lighting period next to the hand counts for that period.
 
+## Digital twin, step 3: predictive twin
+
+`scripts/run_forecast.py` (CPU, a few minutes; needs the step 2 results) forecasts what happens next:
+
+- **The intersection's state 10 to 60 s ahead:** vehicles waiting at each stop line, vehicles arriving, people
+  waiting at each corner, crossings starting. Four forecasters are compared on the last 10 minutes after training on
+  the first 20, and on each lighting period after training on the other two: persistence ("same as now"), the
+  signal-cycle profile, gradient boosting, and the twin forecast (the cycle profile scaled by how busy the last
+  5 minutes were, blended with the current value). The twin forecast is the only one never worse than persistence;
+  30 to 60 s ahead it cuts the error by about 16 to 45% depending on the quantity.
+- **Ghost futures:** every road user's position 1 to 5 s ahead. Constant velocity against a signal-aware version for
+  vehicles (stop at a red, move off after the green; settings fitted on the first 20 minutes only), which is about
+  12 to 13% more accurate for vehicles approaching a stop line.
+
+```
+python scripts/run_forecast.py --data-root <folder> --clip full2025
+python scripts/make_twin_data.py --data-root <folder> --datasets 2025full --no-video   # twin data with the forecasts
+python scripts/make_depth.py --datasets 2025full
+```
+
+Outputs go to `<folder>/results/forecast/full2025/` (`state_forecasts.csv`, the per-second forecasts, is left out
+of this repository because of its size; it is recreated by the script).
+
 The replay twin (2D and 3D) is built with `scripts/make_twin_data.py` (tracks, empty-street images, video copies) and
 `scripts/make_depth.py` (height map from Depth Anything V2); vehicle types for its 3D models are in
 `configs/twin_vehicle_types.yaml`.
@@ -135,11 +158,11 @@ configs/      zone polygons (clip2019.yaml, clip2025.yaml, full2019.yaml, full20
               near-miss settings (accident.yaml), tracker settings (bytetrack_constellation.yaml)
 src/traffic/  tracking, cleaning and calibration, analysis, exports, rendering, validation, plotting,
               yielding (yielding.py), near-misses (conflicts.py, conflict_render.py), traffic intelligence
-              (intelligence.py)
+              (intelligence.py), forecasts (forecast.py)
 scripts/      run_all.py (the whole behavior pipeline) and its single steps; run_accident.py (near-misses);
               make_web_media.py and check_site.py (website)
 notebooks/    colab_pipeline.ipynb (behavior analysis), colab_accident_anticipation.ipynb (near-misses),
-              step2_traffic_intelligence.ipynb (digital twin step 2)
+              step2_traffic_intelligence.ipynb (digital twin step 2), step3_predictive_twin.ipynb (step 3)
 validation/   manual_counts.csv (hand counts)
 results/      small results from a run: metrics, summary table, figures, yielding tables
 website/      the project website (static HTML on Vercel); media in website/assets/

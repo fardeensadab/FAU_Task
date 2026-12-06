@@ -1,0 +1,295 @@
+{
+  "state_main": [
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "arrivals",
+      "horizon_s": 10,
+      "cycle profile": 0.4305,
+      "gradient boosting": 0.481,
+      "persistence": 0.7667,
+      "twin forecast": 0.443,
+      "skill_cycle profile": 0.4385,
+      "skill_gradient boosting": 0.3726,
+      "skill_twin forecast": 0.4221
+    },
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "arrivals",
+      "horizon_s": 30,
+      "cycle profile": 0.8562,
+      "gradient boosting": 1.0013,
+      "persistence": 1.8087,
+      "twin forecast": 0.9163,
+      "skill_cycle profile": 0.5266,
+      "skill_gradient boosting": 0.4464,
+      "skill_twin forecast": 0.4934
+    },
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "arrivals",
+      "horizon_s": 60,
+      "cycle profile": 1.3867,
+      "gradient boosting": 1.9285,
+      "persistence": 2.5949,
+      "twin forecast": 1.5571,
+      "skill_cycle profile": 0.4656,
+      "skill_gradient boosting": 0.2568,
+      "skill_twin forecast": 0.3999
+    },
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "crossings",
+      "horizon_s": 10,
+      "cycle profile": 1.9642,
+      "gradient boosting": 2.4547,
+      "persistence": 2.6705,
+      "twin forecast": 2.0458,
+      "skill_cycle profile": 0.2645,
+      "skill_gradient boosting": 0.0808,
+      "skill_twin forecast": 0.2339
+    },
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "crossings",
+      "horizon_s": 30,
+      "cycle profile": 4.0941,
+      "gradient boosting": 6.2149,
+      "persistence": 5.7166,
+      "twin forecast": 4.146,
+      "skill_cycle profile": 0.2838,
+      "skill_gradient boosting": -0.0872,
+      "skill_twin forecast": 0.2747
+    },
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "crossings",
+      "horizon_s": 60,
+      "cycle profile": 6.8073,
+      "gradient boosting": 9.49,
+      "persistence": 9.4814,
+      "twin forecast": 6.1941,
+      "skill_cycle profile": 0.282,
+      "skill_gradient boosting": -0.0009,
+      "skill_twin forecast": 0.3467
+    },
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "queue",
+      "horizon_s": 10,
+      "cycle profile": 0.5802,
+      "gradient boosting": 0.3088,
+      "persistence": 0.2301,
+      "twin forecast": 0.2301,
+      "skill_cycle profile": -1.5221,
+      "skill_gradient boosting": -0.3424,
+      "skill_twin forecast": 0.0
+    },
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "queue",
+      "horizon_s": 30,
+      "cycle profile": 0.5781,
+      "gradient boosting": 0.4359,
+      "persistence": 0.6116,
+      "twin forecast": 0.4546,
+      "skill_cycle profile": 0.0548,
+      "skill_gradient boosting": 0.2873,
+      "skill_twin forecast": 0.2567
+    },
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "queue",
+      "horizon_s": 60,
+      "cycle profile": 0.578,
+      "gradient boosting": 0.4426,
+      "persistence": 0.6758,
+      "twin forecast": 0.4569,
+      "skill_cycle profile": 0.1447,
+      "skill_gradient boosting": 0.345,
+      "skill_twin forecast": 0.3239
+    },
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "waiting",
+      "horizon_s": 10,
+      "cycle profile": 0.7882,
+      "gradient boosting": 0.7712,
+      "persistence": 0.6842,
+      "twin forecast": 0.7056,
+      "skill_cycle profile": -0.152,
+      "skill_gradient boosting": -0.1271,
+      "skill_twin forecast": -0.0312
+    },
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "waiting",
+      "horizon_s": 30,
+      "cycle profile": 0.7863,
+      "gradient boosting": 0.8391,
+      "persistence": 0.9543,
+      "twin forecast": 0.7839,
+      "skill_cycle profile": 0.1761,
+      "skill_gradient boosting": 0.1207,
+      "skill_twin forecast": 0.1786
+    },
+    {
+      "split": "train 0-20 min, test 20-30 min",
+      "group": "waiting",
+      "horizon_s": 60,
+      "cycle profile": 0.7814,
+      "gradient boosting": 0.8033,
+      "persistence": 1.013,
+      "twin forecast": 0.7824,
+      "skill_cycle profile": 0.2286,
+      "skill_gradient boosting": 0.207,
+      "skill_twin forecast": 0.2276
+    }
+  ],
+  "state_cv_mean": [
+    {
+      "group": "arrivals",
+      "horizon_s": 10,
+      "cycle profile": 0.4135,
+      "gradient boosting": 0.4844,
+      "persistence": 0.7217,
+      "twin forecast": 0.4309,
+      "skill_cycle profile": 0.4267,
+      "skill_gradient boosting": 0.3277,
+      "skill_twin forecast": 0.4023
+    },
+    {
+      "group": "arrivals",
+      "horizon_s": 30,
+      "cycle profile": 0.8657,
+      "gradient boosting": 1.0322,
+      "persistence": 1.7042,
+      "twin forecast": 0.9376,
+      "skill_cycle profile": 0.4909,
+      "skill_gradient boosting": 0.3927,
+      "skill_twin forecast": 0.4484
+    },
+    {
+      "group": "arrivals",
+      "horizon_s": 60,
+      "cycle profile": 1.3961,
+      "gradient boosting": 1.7936,
+      "persistence": 2.4456,
+      "twin forecast": 1.5948,
+      "skill_cycle profile": 0.4282,
+      "skill_gradient boosting": 0.2677,
+      "skill_twin forecast": 0.3465
+    },
+    {
+      "group": "crossings",
+      "horizon_s": 10,
+      "cycle profile": 1.8954,
+      "gradient boosting": 1.9798,
+      "persistence": 2.1774,
+      "twin forecast": 1.7076,
+      "skill_cycle profile": 0.0986,
+      "skill_gradient boosting": 0.0918,
+      "skill_twin forecast": 0.2147
+    },
+    {
+      "group": "crossings",
+      "horizon_s": 30,
+      "cycle profile": 4.1253,
+      "gradient boosting": 4.6284,
+      "persistence": 4.2407,
+      "twin forecast": 3.4844,
+      "skill_cycle profile": -0.0575,
+      "skill_gradient boosting": -0.1233,
+      "skill_twin forecast": 0.1561
+    },
+    {
+      "group": "crossings",
+      "horizon_s": 60,
+      "cycle profile": 7.0294,
+      "gradient boosting": 7.1756,
+      "persistence": 6.8788,
+      "twin forecast": 5.4126,
+      "skill_cycle profile": -0.1566,
+      "skill_gradient boosting": -0.0653,
+      "skill_twin forecast": 0.1696
+    },
+    {
+      "group": "queue",
+      "horizon_s": 10,
+      "cycle profile": 0.5306,
+      "gradient boosting": 0.3228,
+      "persistence": 0.2455,
+      "twin forecast": 0.2455,
+      "skill_cycle profile": -1.2108,
+      "skill_gradient boosting": -0.3294,
+      "skill_twin forecast": 0.0
+    },
+    {
+      "group": "queue",
+      "horizon_s": 30,
+      "cycle profile": 0.5302,
+      "gradient boosting": 0.4486,
+      "persistence": 0.6151,
+      "twin forecast": 0.4473,
+      "skill_cycle profile": 0.127,
+      "skill_gradient boosting": 0.2672,
+      "skill_twin forecast": 0.2673
+    },
+    {
+      "group": "queue",
+      "horizon_s": 60,
+      "cycle profile": 0.5299,
+      "gradient boosting": 0.4666,
+      "persistence": 0.6894,
+      "twin forecast": 0.4646,
+      "skill_cycle profile": 0.227,
+      "skill_gradient boosting": 0.3229,
+      "skill_twin forecast": 0.3247
+    },
+    {
+      "group": "waiting",
+      "horizon_s": 10,
+      "cycle profile": 0.7462,
+      "gradient boosting": 0.766,
+      "persistence": 0.6709,
+      "twin forecast": 0.6713,
+      "skill_cycle profile": -0.1122,
+      "skill_gradient boosting": -0.1418,
+      "skill_twin forecast": -0.0004
+    },
+    {
+      "group": "waiting",
+      "horizon_s": 30,
+      "cycle profile": 0.7441,
+      "gradient boosting": 0.8427,
+      "persistence": 0.9213,
+      "twin forecast": 0.7464,
+      "skill_cycle profile": 0.1908,
+      "skill_gradient boosting": 0.081,
+      "skill_twin forecast": 0.1888
+    },
+    {
+      "group": "waiting",
+      "horizon_s": 60,
+      "cycle profile": 0.7433,
+      "gradient boosting": 0.8713,
+      "persistence": 0.9648,
+      "twin forecast": 0.7491,
+      "skill_cycle profile": 0.2287,
+      "skill_gradient boosting": 0.0911,
+      "skill_twin forecast": 0.2238
+    }
+  ],
+  "ghost_params": {
+    "react_s": 3.5,
+    "accel": 0.5,
+    "headway_s": 1.6,
+    "launch_window_s": 5.0
+  },
+  "ghost_gain_vehicles_at_stop_line_pct": {
+    "1": 14.3,
+    "2": 12.5,
+    "3": 11.8,
+    "4": 11.5,
+    "5": 13.0
+  }
+}

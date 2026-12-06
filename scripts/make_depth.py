@@ -27,7 +27,7 @@ from PIL import Image
 from transformers import pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
-CLIPS = {"2019": "clip2019", "2025": "clip2025"}
+CLIPS = {"2019": "clip2019", "2025": "clip2025", "2025full": "full2025"}
 
 
 def ground_plane(disp, road_mask):
@@ -51,6 +51,7 @@ def main():
     ap.add_argument("--max-height", type=float, default=12.0,
                     help="meters given to the 99.5th percentile of the raised areas")
     ap.add_argument("--cell", type=int, default=4, help="plate pixels per height-map cell")
+    ap.add_argument("--datasets", nargs="+", default=["2019", "2025"], choices=list(CLIPS))
     ap.add_argument("--thin-px", type=int, default=21,
                     help="raised features narrower than this many plate pixels are removed")
     a = ap.parse_args()
@@ -60,8 +61,11 @@ def main():
     meta_path = a.twin / "meta.json"
     meta = json.loads(meta_path.read_text())
 
-    for year, clip in CLIPS.items():
-        img = Image.open(a.twin / f"plate_{year}.jpg").convert("RGB")
+    for year in a.datasets:
+        clip = CLIPS[year]
+        ym = meta["years"].get(year, {})
+        plate_file = (ym.get("plates") or {}).get("day", f"plate_{year}.jpg")   # daylight shows the most detail
+        img = Image.open(a.twin / plate_file).convert("RGB")
         disp = depth(img)["predicted_depth"].squeeze().cpu().numpy().astype(np.float64)
         disp = cv2.resize(disp, img.size, interpolation=cv2.INTER_CUBIC)   # larger = closer
 
