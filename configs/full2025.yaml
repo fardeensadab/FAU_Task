@@ -1,0 +1,43 @@
+# The full 30-minute 2025 sample video (2025_sample.mp4), for the traffic-intelligence step.
+# One continuous recording from daylight into evening. Zones are the same as clip2025.
+# All coordinates are pixels in the 832x832 top-down frame, as [x, y].
+name: full2025
+label: "2025 full"
+video: raw/2025_sample.mp4            # used as is, no trimming
+source_video: 2025_sample.mp4         # file name on Hugging Face
+trim_start_s: 0
+trim_duration_s: 1800
+
+# Same scale as the report (shared estimate from median car length over all clips).
+scale_px_per_m: 20.65217391304348
+
+# Lighting changes during the video. Results are also reported per period, because
+# detection gets harder after dark (check with the hand counts per period).
+periods:
+  day: [0, 600]
+  dusk: [600, 1200]
+  evening: [1200, 1800]
+
+road:
+  - [240, 0]
+  - [600, 0]
+  - [600, 290]
+  - [832, 290]
+  - [832, 620]
+  - [600, 620]
+  - [600, 832]
+  - [240, 832]
+  - [240, 600]
+  - [0, 600]
+  - [0, 274]
+  - [240, 274]
+
+crosswalks:
+  north: [[240, 178], [600, 178], [600, 272], [240, 272]]
+  south: [[238, 628], [600, 628], [600, 732], [238, 732]]
+  west:  [[110, 278], [230, 278], [230, 598], [110, 598]]
+  east:  [[610, 300], [725, 300], [725, 615], [610, 615]]
+
+# White blob (camera housing) in the top-left corner.
+ignore:
+  - [[0, 0], [305, 0], [295, 30], [245, 65], [170, 92], [90, 102], [0, 100]]

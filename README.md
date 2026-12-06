@@ -96,16 +96,50 @@ the last second and looks 3 s ahead: constant velocity, a Kalman filter, and gra
 - **Braking before crosswalks:** where do drivers start to brake on each approach? Vehicles are visible for only about
   9 m before a crosswalk here, so a wider view or a second camera is needed.
 
+## Digital twin, step 2: traffic intelligence (in progress)
+
+Runs on the full 30-minute 2025 sample video, one continuous recording from daylight into the evening
+(`configs/full2025.yaml`), and turns the tracks into the intersection's state over time:
+
+- **Traffic signal**, reconstructed from when each approach's vehicles enter the junction: cycle length, green time
+  per direction, and a check that the timing stays fixed. The pedestrian walk signal is estimated from when people
+  step off the curb (it starts a few seconds before the vehicles: a leading pedestrian interval).
+- **Turning movements**, flows and vehicles waiting at each stop line
+- **Pedestrian crossings**, each checked against the pedestrian signal (with it, during the change, against it)
+- **Near-misses** (same definitions as above), placed in the signal cycle
+- **State per second** (`state_per_second.csv`): signal, flows, queues, people waiting and crossing, near-misses;
+  the input for the forecasting step and the twin
+
+Run `notebooks/step2_traffic_intelligence.ipynb` in Colab (GPU), or step by step:
+
+```
+python scripts/download_data.py --data-root <folder> --clips full2025
+python scripts/run_tracking.py --data-root <folder> --clips full2025          # GPU
+python scripts/run_intelligence.py --data-root <folder> --clip full2025
+python scripts/render_signal_check.py --data-root <folder> --clip full2025    # signal drawn on the video
+python scripts/count_frames_by_period.py export --data-root <folder> --clip full2025   # then fill in the sheet
+python scripts/count_frames_by_period.py compare --data-root <folder> --clip full2025
+```
+
+Outputs go to `<folder>/results/intelligence/full2025/`. Pedestrian results after dark depend on detection in low
+light, so they are reported per lighting period next to the hand counts for that period.
+
+The replay twin (2D and 3D) is built with `scripts/make_twin_data.py` (tracks, empty-street images, video copies) and
+`scripts/make_depth.py` (height map from Depth Anything V2); vehicle types for its 3D models are in
+`configs/twin_vehicle_types.yaml`.
+
 ## Repository layout
 
 ```
-configs/      zone polygons (clip2019.yaml, clip2025.yaml, full2019.yaml), thresholds (params.yaml),
+configs/      zone polygons (clip2019.yaml, clip2025.yaml, full2019.yaml, full2025.yaml), thresholds (params.yaml),
               near-miss settings (accident.yaml), tracker settings (bytetrack_constellation.yaml)
 src/traffic/  tracking, cleaning and calibration, analysis, exports, rendering, validation, plotting,
-              yielding (yielding.py), near-misses (conflicts.py, conflict_render.py)
+              yielding (yielding.py), near-misses (conflicts.py, conflict_render.py), traffic intelligence
+              (intelligence.py)
 scripts/      run_all.py (the whole behavior pipeline) and its single steps; run_accident.py (near-misses);
               make_web_media.py and check_site.py (website)
-notebooks/    colab_pipeline.ipynb (behavior analysis), colab_accident_anticipation.ipynb (near-misses)
+notebooks/    colab_pipeline.ipynb (behavior analysis), colab_accident_anticipation.ipynb (near-misses),
+              step2_traffic_intelligence.ipynb (digital twin step 2)
 validation/   manual_counts.csv (hand counts)
 results/      small results from a run: metrics, summary table, figures, yielding tables
 website/      the project website (static HTML on Vercel); media in website/assets/

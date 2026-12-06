@@ -1,0 +1,9 @@
+# Vehicle types for the 3D twin. The tracker only says "vehicle", so the type is
+# guessed from the measured length: bus from 9 m, truck from 6.3 m, van from 5.4 m,
+# otherwise car. The longest vehicles were checked by eye on the video; these are
+# the ones the length rule gets wrong.
+clip2019:
+  17: car      # SUV in a queue under the tree: its box merges with the next car
+  956: truck   # box truck, long because of its trailer-like body
+clip2025:
+  961: bus     # bus turning at the frame edge, only partly measured
