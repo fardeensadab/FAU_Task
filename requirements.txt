@@ -11,3 +11,5 @@ gdown
 huggingface_hub
 scikit-learn
 scipy
+eclipse-sumo==1.29.0
+sumolib==1.29.0

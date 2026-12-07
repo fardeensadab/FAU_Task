@@ -1,0 +1,71 @@
+# Step 4, the simulation twin: SUMO model of the intersection in the full 30-minute 2025 video.
+# Everything here comes from the measurements in results/intelligence/full2025 unless marked as an assumption.
+clip: full2025
+
+network:
+  # Junction center in camera coordinates (meters from the top-left of the frame, x right, y down).
+  # x: the north-south center line, between the measured southbound (14-17 m) and northbound (20-23 m) lane positions.
+  # y: the east-west center line, between westbound (21 m) and eastbound (24 m) vehicles.
+  center: [19.0, 22.55]
+  leg_length_m: 120            # vehicles start well before the camera view, so they arrive at realistic speeds
+  speed_limit_mps: 11.2        # 25 mph, the New York City default (assumption)
+  sidewalk_width_m: 3.0
+  crossing_width_m: 5.0        # the drawn crosswalks are 4.6 to 5.8 m wide
+  # Lanes from the curb inwards, per direction. North-south: bike lane and two traffic lanes, matching the measured
+  # vehicle positions, plus a parking lane on the east side. East-west: a parking lane (no traffic) and one traffic
+  # lane. The parking lanes put the simulated crosswalks where the drawn crosswalks are (within 0.1 m).
+  north_south_lanes: [{width: 1.8, allow: bicycle}, {width: 3.2}, {width: 3.2}]                       # west side
+  north_south_lanes_in_east: [{width: 2.6, allow: custom1}, {width: 1.8, allow: bicycle}, {width: 3.2}, {width: 3.2}]
+  east_west_lanes_in_west: [{width: 4.3, allow: custom1}, {width: 3.5}]       # W_in and E_out (south side)
+  east_west_lanes_in_east: [{width: 5.7, allow: custom1}, {width: 3.5}]       # E_in and W_out (north side)
+
+signal:
+  # Cycle, greens and offset come from results/intelligence/full2025/signal.json (fitted to vehicle entries).
+  # Those greens are "effective" (when vehicles actually enter); the program below turns them into
+  # walk lead + green + yellow + all-red with the same cycle and the same split.
+  walk_lead_s: 3.5     # measured: people start 5.5 s before the first vehicle crosses the stop line; about 2 s of
+                       # that is vehicle start-up, so the walk signal leads the vehicle green by about 3.5 s
+  yellow_s: 3.0        # assumption (typical)
+  all_red_s: 1.0       # assumption (typical)
+  startup_s: 2.0       # assumption: first vehicle crosses the stop line about 2 s after green
+  ped_reaction_s: 1.0  # assumption: people step off about 1 s after the walk signal shows (SUMO pedestrians: 0 s)
+
+simulation:
+  warmup_s: 300        # simulated before video time 0, with daylight demand, so the intersection is not empty
+  step_s: 0.1
+  output_hz: 10        # trajectory output rate (the real tracks are 15 Hz)
+
+pedestrians:
+  speed_mps: 1.29      # measured median walking speed on the crosswalks
+  speed_sd: 0.22       # measured spread (s.d. 0.29, trimmed of tracking noise)
+  # Share crossing against the signal per period. Replaced at run time by the share measured in the video the way
+  # the simulation is measured (results/simulation/full2025/video_crossings.csv); these Step 2 values are a fallback.
+  # Modeled by a pedestrian type that walks on red (jmDriveAfterRedTime); vehicles always brake for them.
+  against_signal: {day: 0.105, dusk: 0.125, evening: 0.188}
+
+vehicles:
+  # vehicle mix from the twin's length-based types over 30 minutes: 404 cars, 43 vans, 24 trucks, 22 buses
+  mix: {car: 0.82, van: 0.09, truck: 0.05, bus: 0.04}
+
+# Settings fitted on minutes 0-15 (scripts/run_simulation.py calibrate); used for validation on minutes 15-30
+calibration:
+  grid:
+    crossing_gap_m: [4, 6]     # gap drivers accept to a pedestrian on the crosswalk when turning (SUMO default 10)
+    impatience: [0.5]          # drivers take smaller gaps the longer they wait (0 left turns stuck behind red walkers)
+    accel: [1.5, 2.6]          # m/s^2
+    decel: [1.5, 2.0, 3.0]     # m/s^2, the braking drivers plan with (SUMO default 4.5); fitted to the hardest braking seen
+    tau: [1.2]                 # s, desired time headway (barely matters here; 1.2 and 1.6 fit equally)
+    speed_factor: [0.65, 0.75, 0.85] # x speed limit
+    turn_accel: [1.0, 1.5, 2.0]  # lateral acceleration that limits turning speed (SUMO default 5.5)
+    # stage 2, pedestrians
+    against_factor: [1.0, 1.5, 2.0, 2.5, 3.0]  # x measured share, for the red-light walkers (one who arrives on green
+                                               # walks with the signal, so more are needed than the share seen)
+    ped_speed_scale: [1.0, 1.15]               # x measured walking speed
+  # the fitted values are written to results/simulation/full2025/calibrated.json
+
+scenarios:
+  baseline: {}
+  no_head_start: {walk_lead_s: 0}
+  longer_head_start: {walk_lead_s: 7}
+  pedestrian_scramble: {scramble_s: 16, walk_lead_s: 0}   # all four crosswalks together, no turning traffic
+  demand_plus_30: {demand_factor: 1.3}

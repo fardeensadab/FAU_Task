@@ -19,6 +19,7 @@ Usage:
   python scripts/make_twin_data.py --data-root D:/Personal/FAU/Task/FAU_Task_data --datasets 2025full --no-video
 """
 import argparse
+import shutil
 import json
 import subprocess
 from pathlib import Path
@@ -34,6 +35,11 @@ DATASETS = {
     "2019": {"clip": "clip2019", "video": "clip2019_7min.mp4", "events": "full2019"},
     "2025": {"clip": "clip2025", "video": "clip2025_7min.mp4", "events": None},
     "2025full": {"clip": "full2025", "video": "2025_sample.mp4", "events": "intelligence", "no_video": True},
+    # Step 4: one simulated run (scripts/run_simulation.py --steps twin), on the 30-minute video's empty-street images
+    "sim": {"clip": "full2025", "video": "2025_sample.mp4", "events": "simulation", "no_video": True,
+            "sim": "baseline", "plates_from": "2025full"},
+    "sim_scramble": {"clip": "full2025", "video": "2025_sample.mp4", "events": "simulation", "no_video": True,
+                     "sim": "pedestrian_scramble", "plates_from": "2025full"},
 }
 
 
@@ -243,7 +249,15 @@ def main():
         ppm = cfg.get("scale_px_per_m") or ppm
         meta["px_per_m"] = meta["px_per_m"] or ppm
         video = raw_dir / d["video"]
-        if a.keep_plate and (a.out / f"plate_{year}.jpg").exists():
+        simdir = a.data_root / "results" / "simulation" / clip / "twin"
+        if d.get("plates_from"):
+            # the simulation runs on the same street: reuse that dataset's empty-street images
+            src = d["plates_from"]
+            if not (a.out / f"plate_{src}.jpg").exists():
+                raise SystemExit(f"make the {src} dataset first (its empty-street images are reused)")
+            shutil.copy(a.out / f"plate_{src}.jpg", a.out / f"plate_{year}.jpg")
+            wpx = hpx = cv2.imread(str(a.out / f"plate_{year}.jpg")).shape[0]
+        elif a.keep_plate and (a.out / f"plate_{year}.jpg").exists():
             wpx = hpx = cv2.imread(str(a.out / f"plate_{year}.jpg")).shape[0]
         else:
             wpx, hpx = plate(video, a.out / f"plate_{year}.jpg")
@@ -251,11 +265,13 @@ def main():
                  for n, poly in cfg["crosswalks"].items()}
         road_m = np.array(cfg["road"], np.float32) / ppm
         fixed = yaml.safe_load((ROOT / "configs" / "twin_vehicle_types.yaml").read_text()) or {}
-        tracks, duration = export_tracks(
-            a.data_root / "exports" / clip / "tracks_by_frame.csv", ppm, road_m, fixed.get(clip) or {})
+        tracks_csv = simdir / f"{d['sim']}_tracks.csv" if d.get("sim") else a.data_root / "exports" / clip / "tracks_by_frame.csv"
+        tracks, duration = export_tracks(tracks_csv, ppm, road_m, {} if d.get("sim") else fixed.get(clip) or {})
         (a.out / f"tracks_{year}.json").write_text(json.dumps(
             {"year": year, "duration": duration, "tracks": tracks}, separators=(",", ":")))
-        if d["events"] == "intelligence":
+        if d["events"] == "simulation":
+            events = intelligence_events(simdir / f"{d['sim']}_near_misses.csv", duration)
+        elif d["events"] == "intelligence":
             events = intelligence_events(a.data_root / "results" / "intelligence" / clip / "near_misses.csv", duration)
         elif d["events"]:
             events = near_misses(a.data_root / "accident" / "events.csv", d["events"], duration)
@@ -276,16 +292,23 @@ def main():
             y["plates"] = {}
             for name, (p0, p1) in periods.items():
                 f = f"plate_{year}_{name}.jpg"
-                if not (a.keep_plate and (a.out / f).exists()):
+                if d.get("plates_from"):
+                    shutil.copy(a.out / f"plate_{d['plates_from']}_{name}.jpg", a.out / f)
+                elif not (a.keep_plate and (a.out / f).exists()):
                     plate_window(video, a.out / f, p0, min(p1, duration))
                 y["plates"][name] = f
-        intel = a.data_root / "results" / "intelligence" / clip / "signal.json"
+        intel = simdir / f"{d['sim']}_signal.json" if d.get("sim") else \
+            a.data_root / "results" / "intelligence" / clip / "signal.json"
         if intel.exists():
             y["signal"] = {k: v for k, v in json.loads(intel.read_text()).items() if k != "drift"}
         gp = a.data_root / "results" / "forecast" / clip / "ghost_params.json"
         if gp.exists():
             y["ghost_params"] = json.loads(gp.read_text())
-        if (a.data_root / "results" / "forecast" / clip / "state_forecasts.csv").exists():
+        if d.get("sim"):
+            y["simulated"] = d["sim"]
+            if "height" in old.get("years", {}).get(d["plates_from"], {}):
+                y["height"] = old["years"][d["plates_from"]]["height"]
+        elif (a.data_root / "results" / "forecast" / clip / "state_forecasts.csv").exists():
             forecast_json(a.data_root, clip, a.out / f"forecast_{year}.json")
             y["forecast"] = f"forecast_{year}.json"
         meta["years"][year] = y

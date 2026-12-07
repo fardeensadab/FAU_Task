@@ -1,0 +1,33 @@
+{
+  "fitted": {
+    "crossing_gap_m": 4.0,
+    "impatience": 0.5,
+    "tau": 1.2,
+    "speed_factor": 0.75,
+    "accel": 2.6,
+    "decel": 3.0,
+    "turn_accel": 1.5,
+    "against_factor": 1.5,
+    "ped_speed_scale": 1.15
+  },
+  "real_train": {
+    "minutes": 15.0,
+    "passes_N": 50,
+    "passes_S": 106,
+    "passes_W": 34,
+    "passes_E": 16,
+    "speed_through_kmh": 21.4,
+    "speed_left_kmh": 12.0,
+    "speed_right_kmh": 11.4,
+    "crossings": 249,
+    "against_pct": 5.220883534136546,
+    "crossing_speed_mps": 1.319311663479919,
+    "corner_waiting_mean": 3.94,
+    "overlaps": 0,
+    "nm_pedestrian-vehicle": 1,
+    "nm_cyclist-vehicle": 5,
+    "nm_vehicle-vehicle": 0,
+    "nm_vru": 6,
+    "hard_braking_mps2": NaN
+  }
+}

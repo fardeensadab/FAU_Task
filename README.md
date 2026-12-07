@@ -151,18 +151,53 @@ The replay twin (2D and 3D) is built with `scripts/make_twin_data.py` (tracks, e
 `scripts/make_depth.py` (height map from Depth Anything V2); vehicle types for its 3D models are in
 `configs/twin_vehicle_types.yaml`.
 
+## Digital twin, step 4: simulation twin
+
+`scripts/run_simulation.py` (CPU, about 50 minutes on Colab; needs the step 2 results and the tracks) builds a SUMO
+model of the intersection, checks it against the video, and uses it for what-if questions:
+
+- **Model.** Lanes, parking lanes and crosswalks placed where they are in the camera view; the signal reconstructed
+  in step 2 (cycle, greens, offset, pedestrian head start); vehicles, cyclists and pedestrians per approach, movement
+  and period as measured, including people crossing against the signal. Settings: `configs/sim_full2025.yaml`.
+- **Measured like the video.** Simulated trajectories are converted to camera coordinates and go through the same
+  code as the real tracks: stop-line passes and speeds, queues over the signal cycle, crossings, near-misses
+  (TTC / PET).
+- **Calibrated on minutes 0-15** (driver headway, acceleration, braking, turning speed, the gap drivers leave to
+  pedestrians, walking speed, share of red-light walkers), **validated on minutes 15-30**: vehicles per approach
+  within 10%, pedestrian crossings within 5%, queues over the cycle within 0.4 vehicles; see
+  `results/simulation/full2025/summary.md` for every measure, including the ones that match less well.
+- **What-ifs:** no pedestrian head start, a 7 s head start, a pedestrian scramble phase, 30% more traffic and people;
+  10 runs each with different random arrivals, compared run by run with the baseline. A scramble phase cuts
+  pedestrian and cyclist near-misses by about 17% but doubles pedestrian delay; removing the head start adds about
+  17% near-misses for 9% less vehicle delay; a 7 s head start adds 15% vehicle delay with no clear safety change;
+  30% more demand doubles vehicle delay and adds about 74% near-misses.
+- **Limits:** the simulation counts about 1.5 times as many near-misses as the video, brakes harder than real
+  drivers, and has fewer people crossing against the signal after dark, so its near-miss numbers are best read as
+  changes between scenarios, not as forecasts of real counts.
+
+```
+pip install eclipse-sumo sumolib                     # SUMO itself, from PyPI
+python scripts/run_simulation.py --data-root <folder> --clip full2025
+python scripts/make_twin_data.py --data-root <folder> --datasets sim sim_scramble --no-video   # simulated runs in the twin
+```
+
+Outputs go to `<folder>/results/simulation/full2025/` (the kept runs in `runs/` are left out of this repository).
+A run can be opened in SUMO's own viewer: `sumo-gui -n net/net.net.xml -r routes.rou.xml -a tls.add.xml` in its folder.
+
 ## Repository layout
 
 ```
 configs/      zone polygons (clip2019.yaml, clip2025.yaml, full2019.yaml, full2025.yaml), thresholds (params.yaml),
-              near-miss settings (accident.yaml), tracker settings (bytetrack_constellation.yaml)
+              near-miss settings (accident.yaml), tracker settings (bytetrack_constellation.yaml), simulation
+              (sim_full2025.yaml)
 src/traffic/  tracking, cleaning and calibration, analysis, exports, rendering, validation, plotting,
               yielding (yielding.py), near-misses (conflicts.py, conflict_render.py), traffic intelligence
-              (intelligence.py), forecasts (forecast.py)
+              (intelligence.py), forecasts (forecast.py), simulation (simulation.py)
 scripts/      run_all.py (the whole behavior pipeline) and its single steps; run_accident.py (near-misses);
               make_web_media.py and check_site.py (website)
 notebooks/    colab_pipeline.ipynb (behavior analysis), colab_accident_anticipation.ipynb (near-misses),
-              step2_traffic_intelligence.ipynb (digital twin step 2), step3_predictive_twin.ipynb (step 3)
+              step2_traffic_intelligence.ipynb (digital twin step 2), step3_predictive_twin.ipynb (step 3),
+              step4_simulation_twin.ipynb (step 4)
 validation/   manual_counts.csv (hand counts)
 results/      small results from a run: metrics, summary table, figures, yielding tables
 website/      the project website (static HTML on Vercel); media in website/assets/

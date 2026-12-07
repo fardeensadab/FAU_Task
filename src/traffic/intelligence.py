@@ -179,8 +179,15 @@ def _drift(p, sig, duration, window_cycles=3, max_shift_s=10, res=0.5):
 
 
 # ---------------------------------------------------------------- pedestrians
-def ped_crossings(df: pd.DataFrame, zones: Zones, sig: dict | None, ppm: float, min_in_s=2.0, min_along_m=4.0) -> pd.DataFrame:
-    """Pedestrian crossings: a pedestrian enters a crosswalk and walks along it."""
+def ped_crossings(df: pd.DataFrame, zones: Zones, sig: dict | None, ppm: float, min_in_s=2.0, min_along_m=4.0,
+                  standing_mps: float | None = None) -> pd.DataFrame:
+    """Pedestrian crossings: a pedestrian enters a crosswalk and walks along it.
+
+    standing_mps: if set, time inside the crosswalk area before and after walking across it (speed along the
+    crosswalk below this, over 1 s) is not part of the crossing, so a crossing starts when the person starts across.
+    Used by the simulation twin (Step 4), where people wait at the corner inside the drawn crosswalk area; Step 2
+    leaves it off, so its results do not change.
+    """
     peds = df[df["category"] == "pedestrian"].sort_values(["track_id", "time_s"])
     x, y = peds["sx"].to_numpy(), peds["sy"].to_numpy()
     inside = {n: shapely.contains_xy(poly, x, y) for n, poly in zones.crosswalks.items()}
@@ -198,6 +205,26 @@ def ped_crossings(df: pd.DataFrame, zones: Zones, sig: dict | None, ppm: float, 
             idx = np.flatnonzero(m)
             breaks = np.flatnonzero(np.diff(t[idx]) > 1.0)
             for seg in np.split(idx, breaks + 1):
+                if standing_mps is not None and len(seg) > 2:
+                    # speed along the crosswalk, over 1 s
+                    pos, ts = g[along].to_numpy()[seg] / ppm, t[seg]
+                    k = max(2, int(round(1.0 / max(np.median(np.diff(ts)), 1e-3))))
+                    j = np.arange(len(seg))
+                    lo, hi = np.clip(j - k // 2, 0, len(seg) - 1), np.clip(j + k - k // 2, 0, len(seg) - 1)
+                    vm = np.abs(pos[hi] - pos[lo]) / np.maximum(ts[hi] - ts[lo], 1e-3)
+                    mv = np.flatnonzero(vm >= standing_mps)
+                    if len(mv) == 0:
+                        continue
+                    # the walk across: the moving stretch that covers the most ground along the crosswalk
+                    runs = np.split(mv, np.flatnonzero(np.diff(mv) > 1) + 1)
+                    run = max(runs, key=lambda r_: abs(pos[r_[-1]] - pos[r_[0]]))
+                    i0, i1 = run[0], run[-1]
+                    # the 1 s window sees the first step half a second early: start where the person actually left
+                    while i0 < i1 and abs(pos[i0 + 1] - pos[run[0]]) < 0.15:
+                        i0 += 1
+                    while i1 > i0 and abs(pos[i1 - 1] - pos[run[-1]]) < 0.15:
+                        i1 -= 1
+                    seg = seg[i0:i1 + 1]
                 t0, t1 = t[seg[0]], t[seg[-1]]
                 dist = abs(g[along].iloc[seg[-1]] - g[along].iloc[seg[0]]) / ppm
                 if t1 - t0 < min_in_s or dist < min_along_m:
