@@ -178,7 +178,7 @@ model of the intersection, checks it against the video, and uses it for what-if 
 ```
 pip install eclipse-sumo sumolib                     # SUMO itself, from PyPI
 python scripts/run_simulation.py --data-root <folder> --clip full2025
-python scripts/make_twin_data.py --data-root <folder> --datasets sim sim_scramble --no-video   # simulated runs in the twin
+python scripts/make_twin_data.py --data-root <folder> --datasets sim sim_no_head_start sim_longer_head_start sim_scramble sim_demand_plus_30 --no-video
 ```
 
 Outputs go to `<folder>/results/simulation/full2025/` (the kept runs in `runs/` are left out of this repository).

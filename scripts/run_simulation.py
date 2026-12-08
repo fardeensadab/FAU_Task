@@ -10,7 +10,7 @@ Steps (results/simulation/<clip>/):
   calibrate   driver settings fitted on video minutes 0-15 (calibration.csv, calibrated.json)
   validate    5 runs compared with the measurements on minutes 15-30 (validation.csv, fig_s01, fig_s02)
   scenarios   what-ifs, 10 runs each, against the baseline (scenarios.csv, scenarios_summary.csv, fig_s03)
-  twin        the first run of the baseline and of the scramble scenario for the replay twin (twin/)
+  twin        the first run of each scenario for the replay twin (twin/)
 Near-misses in the simulation use the same code and thresholds as the real video (TTC / PET), on trajectories
 converted to camera coordinates; they are scored at 5 Hz.
 Pedestrian crossings are measured the same way in both, with the crossing starting when the person starts to walk
@@ -345,13 +345,14 @@ def summarize_scenarios(ctx: Ctx, t: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- the replay twin
-TWIN_RUNS = {"baseline": "baseline", "pedestrian_scramble": "pedestrian_scramble"}
+TWIN_RUNS = ["baseline", "no_head_start", "longer_head_start", "pedestrian_scramble", "demand_plus_30"]
 
 
 def step_twin(ctx: Ctx):
     """One simulated run per scenario (seed 1) in the replay twin's input format: tracks like
     exports/<clip>/tracks_by_frame.csv, near-misses like Step 2's, and the signal as the simulated vehicles show it.
-    scripts/make_twin_data.py --datasets sim sim_scramble turns them into twin data."""
+    scripts/make_twin_data.py --datasets sim sim_no_head_start sim_longer_head_start sim_scramble sim_demand_plus_30
+    turns them into twin data."""
     out = ctx.out / "twin"
     out.mkdir(parents=True, exist_ok=True)
     for name in TWIN_RUNS:

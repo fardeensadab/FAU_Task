@@ -40,6 +40,12 @@ DATASETS = {
             "sim": "baseline", "plates_from": "2025full"},
     "sim_scramble": {"clip": "full2025", "video": "2025_sample.mp4", "events": "simulation", "no_video": True,
                      "sim": "pedestrian_scramble", "plates_from": "2025full"},
+    "sim_no_head_start": {"clip": "full2025", "video": "2025_sample.mp4", "events": "simulation", "no_video": True,
+            "sim": "no_head_start", "plates_from": "2025full"},
+    "sim_longer_head_start": {"clip": "full2025", "video": "2025_sample.mp4", "events": "simulation", "no_video": True,
+            "sim": "longer_head_start", "plates_from": "2025full"},
+    "sim_demand_plus_30": {"clip": "full2025", "video": "2025_sample.mp4", "events": "simulation", "no_video": True,
+            "sim": "demand_plus_30", "plates_from": "2025full"},
 }
 
 
