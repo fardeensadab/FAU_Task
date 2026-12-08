@@ -182,7 +182,14 @@ python scripts/make_twin_data.py --data-root <folder> --datasets sim sim_scrambl
 ```
 
 Outputs go to `<folder>/results/simulation/full2025/` (the kept runs in `runs/` are left out of this repository).
-A run can be opened in SUMO's own viewer: `sumo-gui -n net/net.net.xml -r routes.rou.xml -a tls.add.xml` in its folder.
+To watch the simulation in SUMO's own viewer on your computer (only the repository is needed, no video or Drive):
+
+```
+python scripts/view_simulation.py                                  # today's signal
+python scripts/view_simulation.py --scenario pedestrian_scramble   # or no_head_start, longer_head_start, demand_plus_30
+```
+
+It opens sumo-gui with the empty street from the video under the simulated vehicles and people; press play.
 
 ## Repository layout
 
