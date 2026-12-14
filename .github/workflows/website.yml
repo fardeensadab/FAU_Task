@@ -25,4 +25,4 @@ jobs:
         with:
           node-version: "20"
       - name: HTML is valid
-        run: npx --yes html-validate@9 --config .htmlvalidate.json website/index.html
+        run: npx --yes html-validate@9 --config .htmlvalidate.json website/index.html website/digital-twin.html

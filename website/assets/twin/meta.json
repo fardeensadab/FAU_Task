@@ -1,0 +1,3771 @@
+{
+ "hz": 5,
+ "px_per_m": 20.65217391304348,
+ "years": {
+  "2019": {
+   "width_m": 40.29,
+   "height_m": 40.29,
+   "duration": 419.977,
+   "zones": {
+    "north": [
+     [
+      12.11,
+      8.96
+     ],
+     [
+      29.05,
+      8.96
+     ],
+     [
+      29.05,
+      13.46
+     ],
+     [
+      12.11,
+      13.46
+     ]
+    ],
+    "south": [
+     [
+      12.11,
+      30.12
+     ],
+     [
+      29.05,
+      30.12
+     ],
+     [
+      29.05,
+      35.93
+     ],
+     [
+      12.11,
+      35.93
+     ]
+    ],
+    "west": [
+     [
+      5.33,
+      13.8
+     ],
+     [
+      11.04,
+      13.8
+     ],
+     [
+      11.04,
+      28.96
+     ],
+     [
+      5.33,
+      28.96
+     ]
+    ],
+    "east": [
+     [
+      29.78,
+      14.43
+     ],
+     [
+      35.83,
+      14.43
+     ],
+     [
+      35.83,
+      29.63
+     ],
+     [
+      29.78,
+      29.63
+     ]
+    ]
+   },
+   "near_misses": [
+    {
+     "t": 29.5,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 3.4,
+     "x": 21.01,
+     "y": 10.42
+    },
+    {
+     "t": 31.96,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 1.0,
+     "gap": 1.0,
+     "x": 34.2,
+     "y": 26.38
+    },
+    {
+     "t": 75.25,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": null,
+     "x": 35.16,
+     "y": 27.62
+    },
+    {
+     "t": 115.53,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.07,
+     "gap": 8.5,
+     "x": 27.92,
+     "y": 20.45
+    },
+    {
+     "t": 148.03,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 0.87,
+     "gap": 0.8,
+     "x": 33.23,
+     "y": 21.98
+    },
+    {
+     "t": 165.81,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 0.87,
+     "gap": 0.6,
+     "x": 8.35,
+     "y": 18.12
+    },
+    {
+     "t": 231.06,
+     "pair": "vehicle-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.05,
+     "gap": 0.1,
+     "x": 22.44,
+     "y": 30.64
+    },
+    {
+     "t": 236.39,
+     "pair": "vehicle-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.7,
+     "gap": 1.5,
+     "x": 22.37,
+     "y": 30.09
+    },
+    {
+     "t": 241.52,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.07,
+     "gap": 0.2,
+     "x": 10.0,
+     "y": 15.29
+    },
+    {
+     "t": 246.51,
+     "pair": "vehicle-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.7,
+     "gap": 0.9,
+     "x": 22.1,
+     "y": 31.83
+    },
+    {
+     "t": 330.68,
+     "pair": "vehicle-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.55,
+     "gap": 1.3,
+     "x": 23.96,
+     "y": 32.18
+    },
+    {
+     "t": 337.94,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 1.1,
+     "x": 21.51,
+     "y": 32.37
+    },
+    {
+     "t": 339.34,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC+PET",
+     "value": 0.5,
+     "gap": 2.6,
+     "x": 27.53,
+     "y": 20.72
+    },
+    {
+     "t": 386.75,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.25,
+     "gap": 0.4,
+     "x": 37.19,
+     "y": 19.87
+    },
+    {
+     "t": 415.98,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.47,
+     "gap": 1.2,
+     "x": 8.46,
+     "y": 18.98
+    },
+    {
+     "t": 416.91,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 0.2,
+     "x": 24.02,
+     "y": 10.74
+    },
+    {
+     "t": 418.51,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.07,
+     "gap": 0.7,
+     "x": 24.83,
+     "y": 35.07
+    }
+   ],
+   "counts": {
+    "p": 281,
+    "f": 23,
+    "v": 138,
+    "s": 14
+   },
+   "vehicle_kinds": {
+    "car": 120,
+    "van": 16,
+    "truck": 11,
+    "bus": 5
+   },
+   "height": {
+    "file": "height_2019.png",
+    "max_m": 12.0,
+    "cells": [
+     208,
+     208
+    ],
+    "model": "depth-anything/Depth-Anything-V2-Base-hf"
+   }
+  },
+  "2025": {
+   "width_m": 40.29,
+   "height_m": 40.29,
+   "duration": 419.952,
+   "zones": {
+    "north": [
+     [
+      11.62,
+      8.62
+     ],
+     [
+      29.05,
+      8.62
+     ],
+     [
+      29.05,
+      13.17
+     ],
+     [
+      11.62,
+      13.17
+     ]
+    ],
+    "south": [
+     [
+      11.52,
+      30.41
+     ],
+     [
+      29.05,
+      30.41
+     ],
+     [
+      29.05,
+      35.44
+     ],
+     [
+      11.52,
+      35.44
+     ]
+    ],
+    "west": [
+     [
+      5.33,
+      13.46
+     ],
+     [
+      11.14,
+      13.46
+     ],
+     [
+      11.14,
+      28.96
+     ],
+     [
+      5.33,
+      28.96
+     ]
+    ],
+    "east": [
+     [
+      29.54,
+      14.53
+     ],
+     [
+      35.11,
+      14.53
+     ],
+     [
+      35.11,
+      29.78
+     ],
+     [
+      29.54,
+      29.78
+     ]
+    ]
+   },
+   "near_misses": [],
+   "counts": {
+    "p": 152,
+    "f": 16,
+    "v": 99,
+    "s": 5
+   },
+   "vehicle_kinds": {
+    "car": 87,
+    "van": 11,
+    "truck": 3,
+    "bus": 3
+   },
+   "height": {
+    "file": "height_2025.png",
+    "max_m": 12.0,
+    "cells": [
+     208,
+     208
+    ],
+    "model": "depth-anything/Depth-Anything-V2-Base-hf"
+   }
+  },
+  "2025full": {
+   "width_m": 40.29,
+   "height_m": 40.29,
+   "duration": 1799.68,
+   "zones": {
+    "north": [
+     [
+      11.62,
+      8.62
+     ],
+     [
+      29.05,
+      8.62
+     ],
+     [
+      29.05,
+      13.17
+     ],
+     [
+      11.62,
+      13.17
+     ]
+    ],
+    "south": [
+     [
+      11.52,
+      30.41
+     ],
+     [
+      29.05,
+      30.41
+     ],
+     [
+      29.05,
+      35.44
+     ],
+     [
+      11.52,
+      35.44
+     ]
+    ],
+    "west": [
+     [
+      5.33,
+      13.46
+     ],
+     [
+      11.14,
+      13.46
+     ],
+     [
+      11.14,
+      28.96
+     ],
+     [
+      5.33,
+      28.96
+     ]
+    ],
+    "east": [
+     [
+      29.54,
+      14.53
+     ],
+     [
+      35.11,
+      14.53
+     ],
+     [
+      35.11,
+      29.78
+     ],
+     [
+      29.54,
+      29.78
+     ]
+    ]
+   },
+   "near_misses": [
+    {
+     "t": 127.53,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 0.53,
+     "gap": 1.4,
+     "x": 23.53,
+     "y": 35.78
+    },
+    {
+     "t": 301.41,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.33,
+     "gap": 6.7,
+     "x": 22.02,
+     "y": 10.22
+    },
+    {
+     "t": 521.18,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.27,
+     "gap": 1.9,
+     "x": 12.31,
+     "y": 22.78
+    },
+    {
+     "t": 660.1,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 3.0,
+     "x": 17.03,
+     "y": 27.77
+    },
+    {
+     "t": 797.02,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 0.87,
+     "gap": 2.9,
+     "x": 17.0,
+     "y": 20.47
+    },
+    {
+     "t": 894.51,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 6.6,
+     "x": 24.71,
+     "y": 10.37
+    },
+    {
+     "t": 942.86,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.33,
+     "gap": 1.5,
+     "x": 9.88,
+     "y": 21.76
+    },
+    {
+     "t": 1122.07,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": null,
+     "x": 16.81,
+     "y": 24.44
+    },
+    {
+     "t": 1174.48,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": null,
+     "x": 15.09,
+     "y": 4.06
+    },
+    {
+     "t": 1208.51,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 2.7,
+     "x": 23.13,
+     "y": 9.69
+    },
+    {
+     "t": 1212.04,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.27,
+     "gap": 7.2,
+     "x": 23.01,
+     "y": 35.99
+    },
+    {
+     "t": 1394.05,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 2.8,
+     "x": 13.6,
+     "y": 22.67
+    },
+    {
+     "t": 1439.6,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC+PET",
+     "value": 0.15,
+     "gap": 0.4,
+     "x": 25.99,
+     "y": 21.82
+    },
+    {
+     "t": 1443.79,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.13,
+     "gap": null,
+     "x": 25.67,
+     "y": 5.0
+    },
+    {
+     "t": 1453.38,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 0.8,
+     "gap": 1.0,
+     "x": 35.02,
+     "y": 24.69
+    },
+    {
+     "t": 1456.78,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.6,
+     "x": 33.74,
+     "y": 24.06
+    },
+    {
+     "t": 1524.97,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC+PET",
+     "value": 0.85,
+     "gap": 1.4,
+     "x": 7.15,
+     "y": 27.97
+    },
+    {
+     "t": 1526.9,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.2,
+     "gap": 1.6,
+     "x": 7.99,
+     "y": 28.16
+    },
+    {
+     "t": 1756.99,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 1.0,
+     "gap": 1.2,
+     "x": 25.97,
+     "y": 30.93
+    },
+    {
+     "t": 1760.66,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.13,
+     "gap": 3.6,
+     "x": 34.9,
+     "y": 24.46
+    }
+   ],
+   "counts": {
+    "p": 1144,
+    "f": 104,
+    "v": 446,
+    "s": 47
+   },
+   "vehicle_kinds": {
+    "car": 404,
+    "van": 43,
+    "truck": 24,
+    "bus": 22
+   },
+   "video": false,
+   "periods": {
+    "day": [
+     0,
+     600
+    ],
+    "dusk": [
+     600,
+     1200
+    ],
+    "evening": [
+     1200,
+     1800
+    ]
+   },
+   "plates": {
+    "day": "plate_2025full_day.jpg",
+    "dusk": "plate_2025full_dusk.jpg",
+    "evening": "plate_2025full_evening.jpg"
+   },
+   "signal": {
+    "ok": true,
+    "cycle_s": 90.1,
+    "offset_s": 87.5,
+    "clearance_s": 4.0,
+    "ns_green_s": 47.0,
+    "ew_green_s": 35.0,
+    "ns_start_in_cycle_s": 87.5,
+    "ew_start_in_cycle_s": 48.4,
+    "fit_score": 0.981,
+    "n_entries": 430,
+    "entries_on_green_pct": 98.8,
+    "entries_on_change_pct": 0.2,
+    "entries_outside_green_pct": 0.9,
+    "walk_lead_s": 5.5
+   },
+   "ghost_params": {
+    "react_s": 3.5,
+    "accel": 0.5,
+    "headway_s": 1.6,
+    "launch_window_s": 5.0
+   },
+   "forecast": "forecast_2025full.json",
+   "height": {
+    "file": "height_2025full.png",
+    "max_m": 12.0,
+    "cells": [
+     208,
+     208
+    ],
+    "model": "depth-anything/Depth-Anything-V2-Base-hf"
+   }
+  },
+  "sim": {
+   "width_m": 40.29,
+   "height_m": 40.29,
+   "duration": 1799.9,
+   "zones": {
+    "north": [
+     [
+      11.62,
+      8.62
+     ],
+     [
+      29.05,
+      8.62
+     ],
+     [
+      29.05,
+      13.17
+     ],
+     [
+      11.62,
+      13.17
+     ]
+    ],
+    "south": [
+     [
+      11.52,
+      30.41
+     ],
+     [
+      29.05,
+      30.41
+     ],
+     [
+      29.05,
+      35.44
+     ],
+     [
+      11.52,
+      35.44
+     ]
+    ],
+    "west": [
+     [
+      5.33,
+      13.46
+     ],
+     [
+      11.14,
+      13.46
+     ],
+     [
+      11.14,
+      28.96
+     ],
+     [
+      5.33,
+      28.96
+     ]
+    ],
+    "east": [
+     [
+      29.54,
+      14.53
+     ],
+     [
+      35.11,
+      14.53
+     ],
+     [
+      35.11,
+      29.78
+     ],
+     [
+      29.54,
+      29.78
+     ]
+    ]
+   },
+   "near_misses": [
+    {
+     "t": 59.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.4,
+     "x": 15.63,
+     "y": 30.83
+    },
+    {
+     "t": 62.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 2.4,
+     "x": 14.76,
+     "y": 7.65
+    },
+    {
+     "t": 98.6,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.4,
+     "x": 24.39,
+     "y": 20.87
+    },
+    {
+     "t": 179.4,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.95,
+     "gap": 0.3,
+     "x": 12.52,
+     "y": 13.37
+    },
+    {
+     "t": 185.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.0,
+     "x": 9.9,
+     "y": 18.72
+    },
+    {
+     "t": 196.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.8,
+     "x": 10.24,
+     "y": 18.42
+    },
+    {
+     "t": 233.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 2.5,
+     "x": 17.92,
+     "y": 6.9
+    },
+    {
+     "t": 234.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 3.1,
+     "x": 15.54,
+     "y": 7.11
+    },
+    {
+     "t": 234.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 1.8,
+     "x": 15.46,
+     "y": 7.09
+    },
+    {
+     "t": 367.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.6,
+     "x": 10.21,
+     "y": 18.52
+    },
+    {
+     "t": 385.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.5,
+     "x": 22.34,
+     "y": 15.57
+    },
+    {
+     "t": 450.2,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.9,
+     "gap": 1.1,
+     "x": 17.63,
+     "y": 8.2
+    },
+    {
+     "t": 463.2,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.95,
+     "gap": 0.3,
+     "x": 12.54,
+     "y": 14.02
+    },
+    {
+     "t": 616.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 2.5,
+     "x": 14.88,
+     "y": 6.84
+    },
+    {
+     "t": 664.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.3,
+     "x": 28.21,
+     "y": 21.2
+    },
+    {
+     "t": 731.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.7,
+     "x": 10.3,
+     "y": 18.48
+    },
+    {
+     "t": 738.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.8,
+     "x": 10.27,
+     "y": 18.43
+    },
+    {
+     "t": 813.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 1.9,
+     "x": 22.8,
+     "y": 15.97
+    },
+    {
+     "t": 814.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.6,
+     "x": 11.07,
+     "y": 14.9
+    },
+    {
+     "t": 814.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC+PET",
+     "value": 0.3,
+     "gap": 0.3,
+     "x": 10.73,
+     "y": 14.72
+    },
+    {
+     "t": 816.0,
+     "pair": "vehicle-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 1.0,
+     "gap": 2.3,
+     "x": 7.12,
+     "y": 20.45
+    },
+    {
+     "t": 856.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.2,
+     "gap": 1.2,
+     "x": 30.07,
+     "y": 26.16
+    },
+    {
+     "t": 871.6,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 5.8,
+     "x": 18.7,
+     "y": 24.3
+    },
+    {
+     "t": 917.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.1,
+     "gap": 1.5,
+     "x": 12.51,
+     "y": 24.71
+    },
+    {
+     "t": 956.0,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 4.1,
+     "x": 18.03,
+     "y": 33.12
+    },
+    {
+     "t": 959.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 2.4,
+     "x": 15.73,
+     "y": 7.26
+    },
+    {
+     "t": 1049.2,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 1.7,
+     "x": 6.73,
+     "y": 21.66
+    },
+    {
+     "t": 1050.4,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.05,
+     "gap": 0.5,
+     "x": 10.23,
+     "y": 24.13
+    },
+    {
+     "t": 1155.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.6,
+     "x": 15.58,
+     "y": 30.73
+    },
+    {
+     "t": 1172.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 3.0,
+     "x": 12.68,
+     "y": 23.79
+    },
+    {
+     "t": 1224.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.2,
+     "x": 19.29,
+     "y": 15.17
+    },
+    {
+     "t": 1248.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 2.5,
+     "x": 15.43,
+     "y": 20.89
+    },
+    {
+     "t": 1316.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.7,
+     "x": 15.6,
+     "y": 30.78
+    },
+    {
+     "t": 1318.6,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 2.5,
+     "x": 10.07,
+     "y": 23.89
+    },
+    {
+     "t": 1363.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.2,
+     "gap": 0.7,
+     "x": 10.29,
+     "y": 18.37
+    },
+    {
+     "t": 1375.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.6,
+     "x": 27.61,
+     "y": 20.99
+    },
+    {
+     "t": 1404.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 1.0,
+     "x": 17.16,
+     "y": 28.14
+    },
+    {
+     "t": 1432.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 2.4,
+     "x": 17.9,
+     "y": 6.86
+    },
+    {
+     "t": 1487.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 3.1,
+     "x": 13.27,
+     "y": 7.16
+    },
+    {
+     "t": 1510.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.9,
+     "x": 9.02,
+     "y": 23.47
+    },
+    {
+     "t": 1546.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 2.5,
+     "x": 22.81,
+     "y": 15.78
+    },
+    {
+     "t": 1561.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 1.5,
+     "x": 12.53,
+     "y": 24.45
+    },
+    {
+     "t": 1624.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 1.5,
+     "x": 28.18,
+     "y": 25.01
+    },
+    {
+     "t": 1624.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 1.0,
+     "x": 27.6,
+     "y": 25.11
+    },
+    {
+     "t": 1636.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 1.0,
+     "gap": 0.7,
+     "x": 12.93,
+     "y": 13.02
+    }
+   ],
+   "counts": {
+    "p": 635,
+    "f": 67,
+    "v": 440,
+    "s": 0
+   },
+   "vehicle_kinds": {
+    "car": 352,
+    "van": 47,
+    "truck": 24,
+    "bus": 17
+   },
+   "video": false,
+   "height": {
+    "file": "height_2025full.png",
+    "max_m": 12.0,
+    "cells": [
+     208,
+     208
+    ],
+    "model": "depth-anything/Depth-Anything-V2-Base-hf"
+   },
+   "periods": {
+    "day": [
+     0,
+     600
+    ],
+    "dusk": [
+     600,
+     1200
+    ],
+    "evening": [
+     1200,
+     1800
+    ]
+   },
+   "plates": {
+    "day": "plate_sim_day.jpg",
+    "dusk": "plate_sim_dusk.jpg",
+    "evening": "plate_sim_evening.jpg"
+   },
+   "signal": {
+    "ok": true,
+    "cycle_s": 90.0,
+    "offset_s": 87.0,
+    "clearance_s": 4.0,
+    "ns_green_s": 45.5,
+    "ew_green_s": 36.5,
+    "ns_start_in_cycle_s": 87.0,
+    "ew_start_in_cycle_s": 46.5,
+    "fit_score": 0.996,
+    "n_entries": 447,
+    "entries_on_green_pct": 99.6,
+    "entries_on_change_pct": 0.4,
+    "entries_outside_green_pct": 0.0,
+    "walk_lead_s": 5.5
+   },
+   "ghost_params": {
+    "react_s": 3.5,
+    "accel": 0.5,
+    "headway_s": 1.6,
+    "launch_window_s": 5.0
+   },
+   "simulated": "baseline"
+  },
+  "sim_scramble": {
+   "width_m": 40.29,
+   "height_m": 40.29,
+   "duration": 1799.9,
+   "zones": {
+    "north": [
+     [
+      11.62,
+      8.62
+     ],
+     [
+      29.05,
+      8.62
+     ],
+     [
+      29.05,
+      13.17
+     ],
+     [
+      11.62,
+      13.17
+     ]
+    ],
+    "south": [
+     [
+      11.52,
+      30.41
+     ],
+     [
+      29.05,
+      30.41
+     ],
+     [
+      29.05,
+      35.44
+     ],
+     [
+      11.52,
+      35.44
+     ]
+    ],
+    "west": [
+     [
+      5.33,
+      13.46
+     ],
+     [
+      11.14,
+      13.46
+     ],
+     [
+      11.14,
+      28.96
+     ],
+     [
+      5.33,
+      28.96
+     ]
+    ],
+    "east": [
+     [
+      29.54,
+      14.53
+     ],
+     [
+      35.11,
+      14.53
+     ],
+     [
+      35.11,
+      29.78
+     ],
+     [
+      29.54,
+      29.78
+     ]
+    ]
+   },
+   "near_misses": [
+    {
+     "t": 98.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 2.6,
+     "x": 17.88,
+     "y": 25.84
+    },
+    {
+     "t": 181.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.35,
+     "gap": 2.7,
+     "x": 27.85,
+     "y": 21.76
+    },
+    {
+     "t": 182.6,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.95,
+     "gap": 0.3,
+     "x": 12.53,
+     "y": 14.2
+    },
+    {
+     "t": 183.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 1.9,
+     "x": 15.7,
+     "y": 28.44
+    },
+    {
+     "t": 190.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC+PET",
+     "value": 0.55,
+     "gap": 0.2,
+     "x": 10.08,
+     "y": 20.31
+    },
+    {
+     "t": 193.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 4.1,
+     "x": 21.49,
+     "y": 16.22
+    },
+    {
+     "t": 195.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.7,
+     "x": 10.34,
+     "y": 18.47
+    },
+    {
+     "t": 196.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 1.0,
+     "gap": 1.2,
+     "x": 14.39,
+     "y": 11.16
+    },
+    {
+     "t": 367.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.2,
+     "gap": 1.0,
+     "x": 30.07,
+     "y": 26.15
+    },
+    {
+     "t": 450.2,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.9,
+     "gap": 1.1,
+     "x": 17.63,
+     "y": 8.19
+    },
+    {
+     "t": 456.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 0.3,
+     "x": 12.54,
+     "y": 11.11
+    },
+    {
+     "t": 664.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 1.6,
+     "x": 27.7,
+     "y": 20.99
+    },
+    {
+     "t": 736.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 0.4,
+     "gap": 0.2,
+     "x": 11.15,
+     "y": 17.48
+    },
+    {
+     "t": 766.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 2.2,
+     "x": 25.95,
+     "y": 24.62
+    },
+    {
+     "t": 820.2,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.8,
+     "x": 7.38,
+     "y": 20.43
+    },
+    {
+     "t": 944.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 3.1,
+     "x": 29.06,
+     "y": 22.14
+    },
+    {
+     "t": 959.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.4,
+     "x": 15.74,
+     "y": 7.5
+    },
+    {
+     "t": 1012.2,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": null,
+     "x": 5.76,
+     "y": 20.62
+    },
+    {
+     "t": 1018.0,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.3,
+     "x": 7.55,
+     "y": 21.54
+    },
+    {
+     "t": 1093.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.2,
+     "x": 23.67,
+     "y": 16.76
+    },
+    {
+     "t": 1096.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.8,
+     "x": 10.34,
+     "y": 18.44
+    },
+    {
+     "t": 1262.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 2.0,
+     "x": 23.33,
+     "y": 18.34
+    },
+    {
+     "t": 1262.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.15,
+     "gap": 2.0,
+     "x": 23.27,
+     "y": 16.51
+    },
+    {
+     "t": 1263.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 1.5,
+     "x": 22.62,
+     "y": 15.79
+    },
+    {
+     "t": 1266.6,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 4.4,
+     "x": 23.94,
+     "y": 32.24
+    },
+    {
+     "t": 1362.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.2,
+     "gap": 1.6,
+     "x": 24.38,
+     "y": 30.88
+    },
+    {
+     "t": 1445.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.35,
+     "gap": 2.6,
+     "x": 14.86,
+     "y": 26.93
+    },
+    {
+     "t": 1535.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 0.7,
+     "x": 12.7,
+     "y": 9.9
+    },
+    {
+     "t": 1546.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.35,
+     "gap": 2.5,
+     "x": 22.54,
+     "y": 15.78
+    },
+    {
+     "t": 1575.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 1.8,
+     "x": 24.61,
+     "y": 24.2
+    },
+    {
+     "t": 1669.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 2.2,
+     "x": 14.95,
+     "y": 21.36
+    },
+    {
+     "t": 1713.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.4,
+     "x": 23.42,
+     "y": 18.09
+    },
+    {
+     "t": 1740.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 1.3,
+     "x": 25.14,
+     "y": 34.41
+    },
+    {
+     "t": 1741.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.6,
+     "gap": 0.5,
+     "x": 24.66,
+     "y": 32.84
+    },
+    {
+     "t": 1756.2,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 4.1,
+     "x": 10.9,
+     "y": 22.74
+    }
+   ],
+   "counts": {
+    "p": 637,
+    "f": 67,
+    "v": 440,
+    "s": 0
+   },
+   "vehicle_kinds": {
+    "car": 349,
+    "van": 46,
+    "truck": 26,
+    "bus": 19
+   },
+   "video": false,
+   "height": {
+    "file": "height_2025full.png",
+    "max_m": 12.0,
+    "cells": [
+     208,
+     208
+    ],
+    "model": "depth-anything/Depth-Anything-V2-Base-hf"
+   },
+   "periods": {
+    "day": [
+     0,
+     600
+    ],
+    "dusk": [
+     600,
+     1200
+    ],
+    "evening": [
+     1200,
+     1800
+    ]
+   },
+   "plates": {
+    "day": "plate_sim_scramble_day.jpg",
+    "dusk": "plate_sim_scramble_dusk.jpg",
+    "evening": "plate_sim_scramble_evening.jpg"
+   },
+   "signal": {
+    "ok": true,
+    "cycle_s": 90.1,
+    "offset_s": 86.5,
+    "clearance_s": 4.0,
+    "ns_green_s": 37.5,
+    "ew_green_s": 28.6,
+    "ns_start_in_cycle_s": 86.5,
+    "ew_start_in_cycle_s": 37.9,
+    "fit_score": 0.996,
+    "n_entries": 450,
+    "entries_on_green_pct": 99.1,
+    "entries_on_change_pct": 0.9,
+    "entries_outside_green_pct": 0.0,
+    "walk_lead_s": 0.0,
+    "scramble_s": 16,
+    "startup_s": 2.0
+   },
+   "ghost_params": {
+    "react_s": 3.5,
+    "accel": 0.5,
+    "headway_s": 1.6,
+    "launch_window_s": 5.0
+   },
+   "simulated": "pedestrian_scramble"
+  },
+  "sim_no_head_start": {
+   "width_m": 40.29,
+   "height_m": 40.29,
+   "duration": 1799.9,
+   "zones": {
+    "north": [
+     [
+      11.62,
+      8.62
+     ],
+     [
+      29.05,
+      8.62
+     ],
+     [
+      29.05,
+      13.17
+     ],
+     [
+      11.62,
+      13.17
+     ]
+    ],
+    "south": [
+     [
+      11.52,
+      30.41
+     ],
+     [
+      29.05,
+      30.41
+     ],
+     [
+      29.05,
+      35.44
+     ],
+     [
+      11.52,
+      35.44
+     ]
+    ],
+    "west": [
+     [
+      5.33,
+      13.46
+     ],
+     [
+      11.14,
+      13.46
+     ],
+     [
+      11.14,
+      28.96
+     ],
+     [
+      5.33,
+      28.96
+     ]
+    ],
+    "east": [
+     [
+      29.54,
+      14.53
+     ],
+     [
+      35.11,
+      14.53
+     ],
+     [
+      35.11,
+      29.78
+     ],
+     [
+      29.54,
+      29.78
+     ]
+    ]
+   },
+   "near_misses": [
+    {
+     "t": 62.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 2.4,
+     "x": 15.16,
+     "y": 6.68
+    },
+    {
+     "t": 179.6,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 1.0,
+     "gap": 0.3,
+     "x": 12.57,
+     "y": 12.8
+    },
+    {
+     "t": 183.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.35,
+     "gap": 2.8,
+     "x": 18.25,
+     "y": 25.84
+    },
+    {
+     "t": 193.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.7,
+     "x": 10.18,
+     "y": 18.5
+    },
+    {
+     "t": 385.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.5,
+     "x": 22.25,
+     "y": 15.54
+    },
+    {
+     "t": 398.2,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.3,
+     "x": 7.66,
+     "y": 21.44
+    },
+    {
+     "t": 516.6,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 1.7,
+     "x": 9.47,
+     "y": 24.16
+    },
+    {
+     "t": 615.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 2.5,
+     "x": 14.91,
+     "y": 6.84
+    },
+    {
+     "t": 638.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.7,
+     "x": 10.19,
+     "y": 18.52
+    },
+    {
+     "t": 735.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.2,
+     "gap": 0.3,
+     "x": 10.46,
+     "y": 18.29
+    },
+    {
+     "t": 806.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 1.6,
+     "x": 17.47,
+     "y": 15.23
+    },
+    {
+     "t": 813.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 2.2,
+     "x": 23.46,
+     "y": 18.4
+    },
+    {
+     "t": 817.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC+PET",
+     "value": 0.1,
+     "gap": 0.1,
+     "x": 11.12,
+     "y": 13.72
+    },
+    {
+     "t": 817.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC+PET",
+     "value": 0.45,
+     "gap": 0.5,
+     "x": 10.69,
+     "y": 14.7
+    },
+    {
+     "t": 865.6,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 4.6,
+     "x": 23.79,
+     "y": 24.3
+    },
+    {
+     "t": 869.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 1.8,
+     "x": 15.5,
+     "y": 7.06
+    },
+    {
+     "t": 918.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 1.5,
+     "x": 12.85,
+     "y": 25.37
+    },
+    {
+     "t": 959.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.4,
+     "x": 15.71,
+     "y": 7.51
+    },
+    {
+     "t": 961.0,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 4.2,
+     "x": 17.97,
+     "y": 33.36
+    },
+    {
+     "t": 1050.6,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 0.5,
+     "x": 10.1,
+     "y": 24.38
+    },
+    {
+     "t": 1173.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.5,
+     "x": 22.51,
+     "y": 15.4
+    },
+    {
+     "t": 1175.6,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.2,
+     "x": 23.96,
+     "y": 28.75
+    },
+    {
+     "t": 1203.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 2.6,
+     "x": 17.4,
+     "y": 11.13
+    },
+    {
+     "t": 1375.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.6,
+     "x": 27.75,
+     "y": 21.14
+    },
+    {
+     "t": 1433.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 3.1,
+     "x": 18.17,
+     "y": 7.18
+    },
+    {
+     "t": 1523.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.15,
+     "gap": 2.0,
+     "x": 26.56,
+     "y": 23.89
+    },
+    {
+     "t": 1535.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 0.6,
+     "x": 12.85,
+     "y": 9.89
+    },
+    {
+     "t": 1546.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.35,
+     "gap": 2.5,
+     "x": 22.67,
+     "y": 15.45
+    },
+    {
+     "t": 1561.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 1.5,
+     "x": 12.5,
+     "y": 24.43
+    },
+    {
+     "t": 1576.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.2,
+     "x": 12.27,
+     "y": 24.13
+    },
+    {
+     "t": 1604.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 3.1,
+     "x": 26.02,
+     "y": 23.55
+    },
+    {
+     "t": 1636.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 1.0,
+     "gap": 0.7,
+     "x": 12.94,
+     "y": 13.01
+    },
+    {
+     "t": 1672.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 3.1,
+     "x": 13.71,
+     "y": 7.31
+    },
+    {
+     "t": 1710.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.1,
+     "gap": 0.3,
+     "x": 25.44,
+     "y": 31.38
+    },
+    {
+     "t": 1721.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.6,
+     "x": 10.25,
+     "y": 18.48
+    },
+    {
+     "t": 1748.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 2.3,
+     "x": 28.07,
+     "y": 21.16
+    },
+    {
+     "t": 1762.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 3.0,
+     "x": 27.34,
+     "y": 21.33
+    }
+   ],
+   "counts": {
+    "p": 635,
+    "f": 67,
+    "v": 442,
+    "s": 0
+   },
+   "vehicle_kinds": {
+    "car": 352,
+    "van": 47,
+    "truck": 24,
+    "bus": 19
+   },
+   "video": false,
+   "periods": {
+    "day": [
+     0,
+     600
+    ],
+    "dusk": [
+     600,
+     1200
+    ],
+    "evening": [
+     1200,
+     1800
+    ]
+   },
+   "plates": {
+    "day": "plate_sim_no_head_start_day.jpg",
+    "dusk": "plate_sim_no_head_start_dusk.jpg",
+    "evening": "plate_sim_no_head_start_evening.jpg"
+   },
+   "signal": {
+    "ok": true,
+    "cycle_s": 90.1,
+    "offset_s": 86.5,
+    "clearance_s": 4.0,
+    "ns_green_s": 47.0,
+    "ew_green_s": 35.0,
+    "ns_start_in_cycle_s": 86.5,
+    "ew_start_in_cycle_s": 47.4,
+    "fit_score": 0.991,
+    "n_entries": 443,
+    "entries_on_green_pct": 98.9,
+    "entries_on_change_pct": 1.1,
+    "entries_outside_green_pct": 0.0,
+    "walk_lead_s": 2.0
+   },
+   "ghost_params": {
+    "react_s": 3.5,
+    "accel": 0.5,
+    "headway_s": 1.6,
+    "launch_window_s": 5.0
+   },
+   "simulated": "no_head_start",
+   "height": {
+    "file": "height_2025full.png",
+    "max_m": 12.0,
+    "cells": [
+     208,
+     208
+    ],
+    "model": "depth-anything/Depth-Anything-V2-Base-hf"
+   }
+  },
+  "sim_longer_head_start": {
+   "width_m": 40.29,
+   "height_m": 40.29,
+   "duration": 1799.9,
+   "zones": {
+    "north": [
+     [
+      11.62,
+      8.62
+     ],
+     [
+      29.05,
+      8.62
+     ],
+     [
+      29.05,
+      13.17
+     ],
+     [
+      11.62,
+      13.17
+     ]
+    ],
+    "south": [
+     [
+      11.52,
+      30.41
+     ],
+     [
+      29.05,
+      30.41
+     ],
+     [
+      29.05,
+      35.44
+     ],
+     [
+      11.52,
+      35.44
+     ]
+    ],
+    "west": [
+     [
+      5.33,
+      13.46
+     ],
+     [
+      11.14,
+      13.46
+     ],
+     [
+      11.14,
+      28.96
+     ],
+     [
+      5.33,
+      28.96
+     ]
+    ],
+    "east": [
+     [
+      29.54,
+      14.53
+     ],
+     [
+      35.11,
+      14.53
+     ],
+     [
+      35.11,
+      29.78
+     ],
+     [
+      29.54,
+      29.78
+     ]
+    ]
+   },
+   "near_misses": [
+    {
+     "t": 55.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.3,
+     "x": 15.62,
+     "y": 30.79
+    },
+    {
+     "t": 89.4,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 1.0,
+     "gap": 0.3,
+     "x": 12.55,
+     "y": 13.16
+    },
+    {
+     "t": 106.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.3,
+     "x": 27.96,
+     "y": 20.82
+    },
+    {
+     "t": 142.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 2.4,
+     "x": 15.29,
+     "y": 6.9
+    },
+    {
+     "t": 179.6,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.95,
+     "gap": 0.3,
+     "x": 12.56,
+     "y": 12.83
+    },
+    {
+     "t": 379.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.7,
+     "x": 30.09,
+     "y": 26.04
+    },
+    {
+     "t": 385.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.6,
+     "x": 19.86,
+     "y": 17.35
+    },
+    {
+     "t": 450.2,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.9,
+     "gap": 1.1,
+     "x": 17.63,
+     "y": 8.16
+    },
+    {
+     "t": 462.6,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 1.0,
+     "gap": 0.3,
+     "x": 12.55,
+     "y": 14.01
+    },
+    {
+     "t": 615.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 2.4,
+     "x": 14.97,
+     "y": 6.83
+    },
+    {
+     "t": 735.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 0.6,
+     "gap": 0.2,
+     "x": 11.05,
+     "y": 17.63
+    },
+    {
+     "t": 740.6,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 1.5,
+     "x": 24.31,
+     "y": 28.96
+    },
+    {
+     "t": 812.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC+PET",
+     "value": 1.0,
+     "gap": 0.8,
+     "x": 11.42,
+     "y": 13.16
+    },
+    {
+     "t": 856.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.2,
+     "gap": 1.2,
+     "x": 30.07,
+     "y": 26.14
+    },
+    {
+     "t": 861.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 2.2,
+     "x": 17.84,
+     "y": 15.67
+    },
+    {
+     "t": 866.6,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 3.2,
+     "x": 15.08,
+     "y": 24.3
+    },
+    {
+     "t": 956.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": null,
+     "x": 17.55,
+     "y": 35.42
+    },
+    {
+     "t": 1031.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.2,
+     "gap": 0.6,
+     "x": 10.31,
+     "y": 18.38
+    },
+    {
+     "t": 1031.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.2,
+     "gap": 0.2,
+     "x": 14.37,
+     "y": 11.76
+    },
+    {
+     "t": 1096.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.8,
+     "x": 10.33,
+     "y": 18.43
+    },
+    {
+     "t": 1131.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 3.1,
+     "x": 15.11,
+     "y": 7.19
+    },
+    {
+     "t": 1132.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 2.6,
+     "x": 14.09,
+     "y": 21.71
+    },
+    {
+     "t": 1133.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.4,
+     "x": 15.71,
+     "y": 7.2
+    },
+    {
+     "t": 1140.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 3.2,
+     "x": 26.75,
+     "y": 23.41
+    },
+    {
+     "t": 1191.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.5,
+     "x": 30.19,
+     "y": 26.06
+    },
+    {
+     "t": 1222.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 1.0,
+     "gap": 0.9,
+     "x": 18.7,
+     "y": 12.92
+    },
+    {
+     "t": 1311.4,
+     "pair": "vehicle-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.75,
+     "gap": 0.8,
+     "x": 6.16,
+     "y": 24.5
+    },
+    {
+     "t": 1317.2,
+     "pair": "vehicle-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.45,
+     "gap": 0.4,
+     "x": 15.53,
+     "y": 27.35
+    },
+    {
+     "t": 1355.4,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 2.3,
+     "x": 8.21,
+     "y": 21.37
+    },
+    {
+     "t": 1363.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.7,
+     "x": 10.21,
+     "y": 18.49
+    },
+    {
+     "t": 1365.6,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.3,
+     "x": 8.03,
+     "y": 21.53
+    },
+    {
+     "t": 1375.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.5,
+     "x": 27.91,
+     "y": 21.23
+    },
+    {
+     "t": 1452.4,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.9,
+     "gap": 1.1,
+     "x": 17.63,
+     "y": 8.06
+    },
+    {
+     "t": 1507.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 3.5,
+     "x": 15.88,
+     "y": 19.01
+    },
+    {
+     "t": 1535.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 0.5,
+     "x": 12.78,
+     "y": 9.93
+    },
+    {
+     "t": 1546.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.5,
+     "x": 22.43,
+     "y": 16.17
+    },
+    {
+     "t": 1560.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 1.5,
+     "x": 12.58,
+     "y": 24.49
+    },
+    {
+     "t": 1636.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 1.0,
+     "gap": 0.7,
+     "x": 12.92,
+     "y": 12.99
+    }
+   ],
+   "counts": {
+    "p": 637,
+    "f": 67,
+    "v": 432,
+    "s": 0
+   },
+   "vehicle_kinds": {
+    "car": 343,
+    "van": 46,
+    "truck": 24,
+    "bus": 19
+   },
+   "video": false,
+   "periods": {
+    "day": [
+     0,
+     600
+    ],
+    "dusk": [
+     600,
+     1200
+    ],
+    "evening": [
+     1200,
+     1800
+    ]
+   },
+   "plates": {
+    "day": "plate_sim_longer_head_start_day.jpg",
+    "dusk": "plate_sim_longer_head_start_dusk.jpg",
+    "evening": "plate_sim_longer_head_start_evening.jpg"
+   },
+   "signal": {
+    "ok": true,
+    "cycle_s": 89.7,
+    "offset_s": 87.0,
+    "clearance_s": 4.0,
+    "ns_green_s": 44.5,
+    "ew_green_s": 37.0,
+    "ns_start_in_cycle_s": 87.0,
+    "ew_start_in_cycle_s": 45.8,
+    "fit_score": 1.0,
+    "n_entries": 438,
+    "entries_on_green_pct": 99.8,
+    "entries_on_change_pct": 0.2,
+    "entries_outside_green_pct": 0.0,
+    "walk_lead_s": 9.0
+   },
+   "ghost_params": {
+    "react_s": 3.5,
+    "accel": 0.5,
+    "headway_s": 1.6,
+    "launch_window_s": 5.0
+   },
+   "simulated": "longer_head_start",
+   "height": {
+    "file": "height_2025full.png",
+    "max_m": 12.0,
+    "cells": [
+     208,
+     208
+    ],
+    "model": "depth-anything/Depth-Anything-V2-Base-hf"
+   }
+  },
+  "sim_demand_plus_30": {
+   "width_m": 40.29,
+   "height_m": 40.29,
+   "duration": 1799.9,
+   "zones": {
+    "north": [
+     [
+      11.62,
+      8.62
+     ],
+     [
+      29.05,
+      8.62
+     ],
+     [
+      29.05,
+      13.17
+     ],
+     [
+      11.62,
+      13.17
+     ]
+    ],
+    "south": [
+     [
+      11.52,
+      30.41
+     ],
+     [
+      29.05,
+      30.41
+     ],
+     [
+      29.05,
+      35.44
+     ],
+     [
+      11.52,
+      35.44
+     ]
+    ],
+    "west": [
+     [
+      5.33,
+      13.46
+     ],
+     [
+      11.14,
+      13.46
+     ],
+     [
+      11.14,
+      28.96
+     ],
+     [
+      5.33,
+      28.96
+     ]
+    ],
+    "east": [
+     [
+      29.54,
+      14.53
+     ],
+     [
+      35.11,
+      14.53
+     ],
+     [
+      35.11,
+      29.78
+     ],
+     [
+      29.54,
+      29.78
+     ]
+    ]
+   },
+   "near_misses": [
+    {
+     "t": 68.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 2.3,
+     "x": 18.28,
+     "y": 7.01
+    },
+    {
+     "t": 89.6,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 0.4,
+     "x": 12.59,
+     "y": 13.0
+    },
+    {
+     "t": 123.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 3.7,
+     "x": 10.65,
+     "y": 20.79
+    },
+    {
+     "t": 128.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 3.2,
+     "x": 14.89,
+     "y": 27.13
+    },
+    {
+     "t": 142.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 3.3,
+     "x": 13.09,
+     "y": 19.77
+    },
+    {
+     "t": 145.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 2.4,
+     "x": 15.85,
+     "y": 7.02
+    },
+    {
+     "t": 154.8,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 1.4,
+     "x": 6.26,
+     "y": 24.52
+    },
+    {
+     "t": 166.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.7,
+     "x": 15.59,
+     "y": 30.76
+    },
+    {
+     "t": 196.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.35,
+     "gap": 2.3,
+     "x": 7.58,
+     "y": 21.29
+    },
+    {
+     "t": 207.2,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.2,
+     "x": 7.38,
+     "y": 21.16
+    },
+    {
+     "t": 209.2,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 2.1,
+     "x": 20.29,
+     "y": 29.12
+    },
+    {
+     "t": 242.8,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 1.4,
+     "x": 18.28,
+     "y": 33.43
+    },
+    {
+     "t": 300.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.2,
+     "gap": 0.5,
+     "x": 10.33,
+     "y": 18.36
+    },
+    {
+     "t": 359.4,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.1,
+     "gap": 0.3,
+     "x": 25.43,
+     "y": 31.76
+    },
+    {
+     "t": 376.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.5,
+     "x": 30.25,
+     "y": 26.05
+    },
+    {
+     "t": 450.2,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.9,
+     "gap": 1.1,
+     "x": 17.63,
+     "y": 7.97
+    },
+    {
+     "t": 463.2,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 1.0,
+     "gap": 0.3,
+     "x": 12.56,
+     "y": 13.39
+    },
+    {
+     "t": 562.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.5,
+     "x": 30.18,
+     "y": 26.04
+    },
+    {
+     "t": 628.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.15,
+     "gap": 1.1,
+     "x": 18.5,
+     "y": 8.35
+    },
+    {
+     "t": 655.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 3.0,
+     "x": 7.39,
+     "y": 20.42
+    },
+    {
+     "t": 684.6,
+     "pair": "vehicle-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.7,
+     "gap": 0.8,
+     "x": 6.16,
+     "y": 24.5
+    },
+    {
+     "t": 725.0,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 0.9,
+     "x": 17.88,
+     "y": 30.77
+    },
+    {
+     "t": 729.6,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 0.2,
+     "x": 12.62,
+     "y": 13.05
+    },
+    {
+     "t": 730.0,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 0.2,
+     "x": 12.59,
+     "y": 8.3
+    },
+    {
+     "t": 731.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 0.2,
+     "x": 12.62,
+     "y": 9.82
+    },
+    {
+     "t": 758.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.7,
+     "x": 10.96,
+     "y": 13.99
+    },
+    {
+     "t": 759.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC+PET",
+     "value": 0.5,
+     "gap": 0.2,
+     "x": 10.67,
+     "y": 15.06
+    },
+    {
+     "t": 759.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 4.4,
+     "x": 10.7,
+     "y": 20.07
+    },
+    {
+     "t": 763.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.2,
+     "x": 12.26,
+     "y": 24.25
+    },
+    {
+     "t": 842.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 0.8,
+     "gap": 1.1,
+     "x": 20.16,
+     "y": 32.07
+    },
+    {
+     "t": 848.4,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 3.5,
+     "x": 22.84,
+     "y": 29.29
+    },
+    {
+     "t": 858.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.7,
+     "x": 10.21,
+     "y": 18.49
+    },
+    {
+     "t": 858.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.75,
+     "gap": 0.8,
+     "x": 13.21,
+     "y": 11.59
+    },
+    {
+     "t": 859.6,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.05,
+     "gap": 0.8,
+     "x": 8.55,
+     "y": 21.22
+    },
+    {
+     "t": 885.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.7,
+     "x": 13.74,
+     "y": 33.69
+    },
+    {
+     "t": 902.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 3.2,
+     "x": 22.91,
+     "y": 16.38
+    },
+    {
+     "t": 908.6,
+     "pair": "vehicle-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.55,
+     "gap": 1.3,
+     "x": 11.23,
+     "y": 20.08
+    },
+    {
+     "t": 923.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.4,
+     "x": 30.14,
+     "y": 26.05
+    },
+    {
+     "t": 928.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.8,
+     "x": 10.22,
+     "y": 18.45
+    },
+    {
+     "t": 948.6,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.4,
+     "x": 9.19,
+     "y": 22.93
+    },
+    {
+     "t": 953.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.35,
+     "gap": 2.4,
+     "x": 17.63,
+     "y": 15.11
+    },
+    {
+     "t": 966.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 3.8,
+     "x": 6.34,
+     "y": 24.3
+    },
+    {
+     "t": 992.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 2.7,
+     "x": 12.48,
+     "y": 23.81
+    },
+    {
+     "t": 1043.0,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.1,
+     "gap": 1.3,
+     "x": 7.86,
+     "y": 21.4
+    },
+    {
+     "t": 1060.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.35,
+     "gap": 2.4,
+     "x": 18.42,
+     "y": 7.34
+    },
+    {
+     "t": 1060.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "TTC+PET",
+     "value": 0.4,
+     "gap": 0.2,
+     "x": 20.81,
+     "y": 32.55
+    },
+    {
+     "t": 1063.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 2.1,
+     "x": 19.91,
+     "y": 30.92
+    },
+    {
+     "t": 1068.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 2.3,
+     "x": 21.56,
+     "y": 28.77
+    },
+    {
+     "t": 1126.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 1.0,
+     "gap": 0.9,
+     "x": 13.02,
+     "y": 13.0
+    },
+    {
+     "t": 1126.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.3,
+     "x": 13.21,
+     "y": 12.14
+    },
+    {
+     "t": 1129.2,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 1.7,
+     "x": 6.9,
+     "y": 21.53
+    },
+    {
+     "t": 1164.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.6,
+     "x": 17.77,
+     "y": 15.23
+    },
+    {
+     "t": 1187.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 1.4,
+     "x": 30.09,
+     "y": 26.08
+    },
+    {
+     "t": 1194.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.4,
+     "x": 10.24,
+     "y": 18.43
+    },
+    {
+     "t": 1216.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 3.4,
+     "x": 25.17,
+     "y": 16.24
+    },
+    {
+     "t": 1250.6,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 4.2,
+     "x": 36.98,
+     "y": 20.8
+    },
+    {
+     "t": 1272.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 2.4,
+     "x": 17.99,
+     "y": 6.78
+    },
+    {
+     "t": 1281.8,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 3.7,
+     "x": 34.17,
+     "y": 24.25
+    },
+    {
+     "t": 1320.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.3,
+     "gap": 2.5,
+     "x": 26.93,
+     "y": 23.66
+    },
+    {
+     "t": 1326.2,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.2,
+     "gap": 0.7,
+     "x": 15.4,
+     "y": 30.31
+    },
+    {
+     "t": 1328.0,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 3.4,
+     "x": 7.96,
+     "y": 24.19
+    },
+    {
+     "t": 1365.0,
+     "pair": "vehicle-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.7,
+     "gap": 0.8,
+     "x": 17.52,
+     "y": 11.31
+    },
+    {
+     "t": 1372.6,
+     "pair": "vehicle-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.15,
+     "gap": 0.1,
+     "x": 13.72,
+     "y": 12.19
+    },
+    {
+     "t": 1373.4,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 1.8,
+     "x": 13.78,
+     "y": 18.24
+    },
+    {
+     "t": 1383.2,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 1.4,
+     "x": 20.9,
+     "y": 18.05
+    },
+    {
+     "t": 1546.6,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "PET",
+     "value": 1.4,
+     "gap": 0.9,
+     "x": 29.84,
+     "y": 26.06
+    },
+    {
+     "t": 1571.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.1,
+     "gap": 1.9,
+     "x": 22.89,
+     "y": 16.0
+    },
+    {
+     "t": 1572.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "serious",
+     "measure": "PET",
+     "value": 1.0,
+     "gap": 0.6,
+     "x": 10.29,
+     "y": 18.41
+    },
+    {
+     "t": 1586.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.4,
+     "gap": 2.3,
+     "x": 17.45,
+     "y": 15.0
+    },
+    {
+     "t": 1620.2,
+     "pair": "cyclist-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 0.3,
+     "x": 18.15,
+     "y": 12.62
+    },
+    {
+     "t": 1621.4,
+     "pair": "cyclist-vehicle",
+     "sev": "serious",
+     "measure": "TTC",
+     "value": 0.95,
+     "gap": 1.1,
+     "x": 17.63,
+     "y": 8.3
+    },
+    {
+     "t": 1635.8,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.5,
+     "gap": 1.7,
+     "x": 6.93,
+     "y": 21.65
+    },
+    {
+     "t": 1752.8,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 2.7,
+     "x": 12.43,
+     "y": 23.62
+    },
+    {
+     "t": 1764.0,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.45,
+     "gap": 2.8,
+     "x": 14.73,
+     "y": 26.56
+    },
+    {
+     "t": 1771.4,
+     "pair": "vehicle-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.35,
+     "gap": 1.8,
+     "x": 17.27,
+     "y": 28.54
+    },
+    {
+     "t": 1771.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.25,
+     "gap": 2.4,
+     "x": 17.68,
+     "y": 15.8
+    },
+    {
+     "t": 1771.4,
+     "pair": "pedestrian-vehicle",
+     "sev": "near-miss",
+     "measure": "TTC",
+     "value": 1.2,
+     "gap": 1.6,
+     "x": 17.31,
+     "y": 15.31
+    }
+   ],
+   "counts": {
+    "p": 839,
+    "f": 89,
+    "v": 545,
+    "s": 0
+   },
+   "vehicle_kinds": {
+    "car": 455,
+    "van": 39,
+    "truck": 29,
+    "bus": 22
+   },
+   "video": false,
+   "periods": {
+    "day": [
+     0,
+     600
+    ],
+    "dusk": [
+     600,
+     1200
+    ],
+    "evening": [
+     1200,
+     1800
+    ]
+   },
+   "plates": {
+    "day": "plate_sim_demand_plus_30_day.jpg",
+    "dusk": "plate_sim_demand_plus_30_dusk.jpg",
+    "evening": "plate_sim_demand_plus_30_evening.jpg"
+   },
+   "signal": {
+    "ok": true,
+    "cycle_s": 90.0,
+    "offset_s": 86.5,
+    "clearance_s": 4.0,
+    "ns_green_s": 46.5,
+    "ew_green_s": 35.5,
+    "ns_start_in_cycle_s": 86.5,
+    "ew_start_in_cycle_s": 47.0,
+    "fit_score": 0.995,
+    "n_entries": 551,
+    "entries_on_green_pct": 99.6,
+    "entries_on_change_pct": 0.0,
+    "entries_outside_green_pct": 0.4,
+    "walk_lead_s": 5.5
+   },
+   "ghost_params": {
+    "react_s": 3.5,
+    "accel": 0.5,
+    "headway_s": 1.6,
+    "launch_window_s": 5.0
+   },
+   "simulated": "demand_plus_30",
+   "height": {
+    "file": "height_2025full.png",
+    "max_m": 12.0,
+    "cells": [
+     208,
+     208
+    ],
+    "model": "depth-anything/Depth-Anything-V2-Base-hf"
+   }
+  }
+ }
+}

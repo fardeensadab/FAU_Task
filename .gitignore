@@ -22,6 +22,7 @@ desktop.ini
 
 # the website's short, compressed clips are small enough to keep in git
 !website/assets/videos/*.mp4
+!website/assets/twin/*.mp4
 
 # sumo-gui files written by scripts/view_simulation.py
 results/simulation/*/gui/

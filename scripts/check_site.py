@@ -32,10 +32,42 @@ class Refs(HTMLParser):
             self.imgs_without_alt += 1
 
 
+PAGES = ("index.html", "digital-twin.html")
+
+
+def twin_refs():
+    """Files the digital twin page loads from js/twin.js: the data listed in assets/twin/meta.json and the 3D models."""
+    import json
+    meta = SITE / "assets" / "twin" / "meta.json"
+    refs = ["assets/twin/meta.json"]
+    if not meta.exists():
+        return refs
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    for name, y in m.get("years", {}).items():
+        refs += [f"assets/twin/tracks_{name}.json", f"assets/twin/plate_{name}.jpg"]
+        refs += [f"assets/twin/{f}" for f in (y.get("plates") or {}).values()]
+        if y.get("forecast"):
+            refs.append(f"assets/twin/{y['forecast']}")
+        if (y.get("height") or {}).get("file"):
+            refs.append(f"assets/twin/{y['height']['file']}")
+        if y.get("video") is not False:
+            refs += [f"assets/twin/twin_{name}.mp4", f"assets/twin/twin_{name}_clear.mp4"]
+    js = (SITE / "js" / "twin.js").read_text(encoding="utf-8")
+    for key in re.findall(r'file: "([a-z-]+)"', js) + ["bicycle", "traffic-light"]:
+        refs.append(f"assets/twin/models/{key}.glb")
+    people = re.search(r"const PEOPLE = \[([^\]]+)\]", js)
+    for n in re.findall(r'"([a-z-]+)"', people.group(1)) if people else []:
+        refs.append(f"assets/twin/models/person-{n}.glb")
+    for f in ("three.min.js", "OrbitControls.js", "GLTFLoader.js", "SkeletonUtils.js"):
+        refs.append(f"js/vendor/three/{f}")
+    return refs
+
+
 def main():
-    html = (SITE / "index.html").read_text(encoding="utf-8")
     p = Refs()
-    p.feed(html)
+    for page in PAGES:
+        p.feed((SITE / page).read_text(encoding="utf-8"))
+    p.refs += twin_refs()
     cfg = (SITE / "config.js").read_text(encoding="utf-8")
     m = re.search(r'mediaBase:\s*"([^"]*)"', cfg)
     media_local = (m.group(1) if m else "assets/") == "assets/"

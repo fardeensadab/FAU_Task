@@ -3,7 +3,8 @@
 Florida Atlantic University task report by **Fardeen Sadab Anonta**, Department of Computer Science and Engineering,
 Islamic University of Technology (IUT).
 
-**Live website:** https://fautask-website.vercel.app/ &nbsp;|&nbsp;
+**Live website:** https://fautask-website.vercel.app/ (computer vision task) and
+https://fautask-website.vercel.app/digital-twin (digital twin task) &nbsp;|&nbsp;
 **Report (PDF):** https://fautask-website.vercel.app/assets/report.pdf
 
 Reference paper: M. K. Turkcan et al., "Constellation dataset: Benchmarking high-altitude object detection for an urban
@@ -247,8 +248,10 @@ FAU_Task_data/
 ## Website
 
 `website/` is a static site deployed on Vercel from this repository: every push to `main` goes live, and
-`.github/workflows/website.yml` checks each change first. `scripts/make_web_media.py` builds its 30-second clips and
-figures from the Drive data folder. See `website/README.md`.
+`.github/workflows/website.yml` checks each change first. It has two tabs: **Computer Vision Task** (`index.html`)
+and **Digital Twin Task** (`digital-twin.html`, the replay, predicted and simulated twin with the results of steps 2
+to 4). `scripts/make_web_media.py` builds the 30-second clips and the figures, and `scripts/make_twin_data.py` the
+twin's data in `website/assets/twin/`, from the Drive data folder. See `website/README.md`.
 
 ## Data, weights and citation
 

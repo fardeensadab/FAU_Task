@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Digital Twin of a Manhattan Intersection</title>
+<meta name="description" content="A digital twin of one Manhattan intersection built from 30 minutes of high-altitude video: replay, signal reconstruction, short-term forecasts and a calibrated SUMO simulation for testing signal changes.">
+<meta property="og:title" content="A Digital Twin of a Manhattan Intersection">
+<meta property="og:description" content="Replay, signal reconstruction, forecasts and a calibrated traffic simulation, built from high-altitude video.">
+<meta property="og:image" content="assets/twin/plate_2025full_day.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1a33">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/twin.css">
+<script src="config.js"></script>
+<script src="js/site.js" defer></script>
+<script src="js/twin.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <nav class="tasks" aria-label="Tasks">
+      <a href="./">Computer Vision Task</a>
+      <a href="digital-twin.html" aria-current="page">Digital Twin Task</a>
+    </nav>
+    <nav aria-label="Sections">
+      <a href="#twin">Twin</a>
+      <a href="#glance">Key numbers</a>
+      <a href="#signal">Signal</a>
+      <a href="#forecast">Forecast</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#method">Method</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">Florida Atlantic University task report, part two</p>
+    <h1>A Digital Twin of a Manhattan Intersection</h1>
+    <p class="lede">The same high camera recorded the intersection for 30 minutes in 2025, from daylight into the evening. From that video the twin replays every tracked person and vehicle on the empty street, works out the traffic signal from how vehicles move, forecasts the next minute, and runs a calibrated traffic simulation where signal changes can be tested before anyone tries them on the street.</p>
+    <p class="byline">Fardeen Sadab Anonta<br>Department of Computer Science and Engineering, Islamic University of Technology (IUT)</p>
+    <div class="actions">
+      <a class="btn btn--solid" href="#twin">Open the twin</a>
+      <a class="btn" href="https://github.com/fardeensadab/FAU_Task">Code on GitHub</a>
+      <a class="btn" href="./">Computer vision results</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ THE TWIN -->
+<section class="watch" id="twin" aria-labelledby="twin-title">
+  <div class="wrap">
+    <div class="watch__head">
+      <h2 id="twin-title">Explore the twin</h2>
+      <p>Replay what the camera recorded, see what the twin predicts next, and test signal changes in the simulation.</p>
+    </div>
+
+    <div class="player twin" data-twin data-base="assets/twin/" data-three="js/vendor/three/">
+      <div class="player__toolbar">
+        <div class="toolbar__left">
+          <div class="seg twin__tabs" role="group" aria-label="Twin">
+            <button type="button" data-tab="replay" aria-pressed="true">Replay twin</button>
+            <button type="button" data-tab="predict" aria-pressed="false">Predicted twin</button>
+            <button type="button" data-tab="sim" aria-pressed="false">Simulated twin</button>
+          </div>
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" data-mode="2d" aria-pressed="true">2D map</button>
+            <button type="button" data-mode="3d" aria-pressed="false">3D view</button>
+          </div>
+        </div>
+        <div class="toolbar__right">
+          <button type="button" class="switch" role="switch" aria-checked="true" data-layer="ghosts" hidden><span class="switch__track"><span class="switch__thumb"></span></span>Predicted positions (3 s)</button>
+          <button type="button" class="switch" role="switch" aria-checked="true" data-layer="trails"><span class="switch__track"><span class="switch__thumb"></span></span>Trails</button>
+          <button type="button" class="switch" role="switch" aria-checked="true" data-layer="zones"><span class="switch__track"><span class="switch__thumb"></span></span>Crosswalks</button>
+          <button type="button" class="switch" role="switch" aria-checked="true" data-blur><span class="switch__track"><span class="switch__thumb"></span></span>Blur pedestrians</button>
+        </div>
+      </div>
+
+      <div class="twin__subbar">
+        <div class="seg" role="group" aria-label="Clip" data-sub="replay">
+          <button type="button" data-year="2019" aria-pressed="true"><span class="dot dot--19"></span>2019</button>
+          <button type="button" data-year="2025" aria-pressed="false"><span class="dot dot--25"></span>2025</button>
+        </div>
+        <div class="seg" role="group" aria-label="What-if" data-sub="sim" hidden>
+          <button type="button" data-year="sim" aria-pressed="false">Today's signal</button>
+          <button type="button" data-year="sim_no_head_start" aria-pressed="false">No head start</button>
+          <button type="button" data-year="sim_longer_head_start" aria-pressed="false">7 s head start</button>
+          <button type="button" data-year="sim_scramble" aria-pressed="false">Scramble phase</button>
+          <button type="button" data-year="sim_demand_plus_30" aria-pressed="false">30% more demand</button>
+        </div>
+        <p class="twin__subnote" data-subnote></p>
+      </div>
+
+      <div class="twin__3dbar" hidden>
+        <div class="seg" role="group" aria-label="Camera">
+          <button type="button" data-cam="top" aria-pressed="false">Camera view</button>
+          <button type="button" data-cam="angled" aria-pressed="true">Angled</button>
+          <button type="button" data-cam="street" aria-pressed="false">Street level</button>
+          <button type="button" data-cam="orbit" aria-pressed="false">Orbit</button>
+        </div>
+        <button type="button" class="switch" role="switch" aria-checked="true" data-models><span class="switch__track"><span class="switch__thumb"></span></span>3D models</button>
+        <button type="button" class="switch" role="switch" aria-checked="true" data-relief><span class="switch__track"><span class="switch__thumb"></span></span>Depth relief</button>
+        <span class="twin__hint">Drag to turn, scroll or pinch to zoom, right-drag to move.</span>
+      </div>
+
+      <div class="twin__screens is-pair">
+        <figure class="screen twin__stage">
+          <canvas role="img" aria-label="Top-down replay of all tracked pedestrians, cyclists and vehicles"></canvas>
+          <div class="twin__3d" hidden role="region" aria-label="3D replay of the intersection"></div>
+          <div class="twin__label3d" hidden></div>
+          <span class="screen__tag" data-tag-twin>Twin 2019</span>
+          <div class="twin__tip" hidden></div>
+        </figure>
+        <figure class="screen twin__video">
+          <video muted playsinline preload="metadata" title="Anonymized video of the same moment"></video>
+          <span class="screen__tag" data-tag-video>Video 2019</span>
+        </figure>
+        <aside class="twin__card twin__forecast" data-forecast hidden aria-label="Signal and forecast">
+          <div class="twin__fhead">
+            <h3>Signal and forecast</h3>
+            <div class="seg" role="group" aria-label="Forecast horizon">
+              <button type="button" data-fh="10" aria-pressed="false">10 s</button>
+              <button type="button" data-fh="30" aria-pressed="true">30 s</button>
+              <button type="button" data-fh="60" aria-pressed="false">60 s</button>
+            </div>
+          </div>
+          <p class="twin__signal" data-signal-text></p>
+          <div class="twin__ftable-wrap"><table class="twin__ftable" data-ftable></table></div>
+        </aside>
+      </div>
+
+      <div class="twin__timeline">
+        <input class="scrub" type="range" min="0" max="420" step="0.1" value="0" aria-label="Time in the clip">
+        <div class="twin__ticks" role="group" aria-label="Near-misses on the timeline"></div>
+        <div class="twin__ticks-label"></div>
+      </div>
+
+      <div class="player__bar">
+        <button type="button" class="icon-btn" data-play aria-label="Play">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <span class="timecode num" data-time>0:00 / 7:00</span>
+        <div class="rates" role="group" aria-label="Playback speed">
+          <button type="button" data-rate="1" aria-pressed="true">1×</button>
+          <button type="button" data-rate="2" aria-pressed="false">2×</button>
+          <button type="button" data-rate="4" aria-pressed="false">4×</button>
+          <button type="button" data-rate="8" aria-pressed="false">8×</button>
+        </div>
+        <span class="twin__now" data-now aria-live="off"></span>
+      </div>
+    </div>
+
+    <div class="twin__panels">
+      <div class="twin__card" data-selected aria-live="polite">
+        <h3>Selected</h3>
+        <p>Click a person or vehicle in the twin to see its speed, how long it was in view and which crosswalks it used.</p>
+      </div>
+      <div class="twin__card">
+        <h3 data-events-title>Near-misses in this clip</h3>
+        <ul class="twin__events" data-events></ul>
+      </div>
+    </div>
+
+    <dl class="legend">
+      <div><dt><span class="twin__key twin__key--ped"></span>Pedestrian</dt></div>
+      <div><dt><span class="twin__key twin__key--fast"></span>Fast mover</dt><dd>likely a cyclist</dd></div>
+      <div><dt><span class="twin__key twin__key--veh"></span>Moving vehicle</dt></div>
+      <div><dt><span class="twin__key twin__key--park"></span>Parked vehicle</dt></div>
+      <div><dt><span class="twin__key twin__key--zone"></span>Crosswalk zone</dt></div>
+      <div><dt><span class="twin__key twin__key--nm"></span>Near-miss</dt><dd>2019, 2025 (30 min) and simulated</dd></div>
+      <div><dt><span class="twin__key twin__key--light"></span>Stop-line light</dt><dd>2025 (30 min) and simulated</dd></div>
+      <div><dt><span class="twin__key twin__key--walk">W</span>Walk signal on</dt></div>
+      <div><dt><span class="twin__key twin__key--ghost"></span>Predicted position in 3 s</dt></div>
+    </dl>
+    <p class="twin__credit">3D models: vehicles from <a href="https://rgsdev.itch.io/free-low-poly-vehicles-pack">Free Low Poly Vehicles Pack</a> by Rgsdev, people from <a href="https://kenney.nl/assets/mini-characters">Mini Characters</a> and traffic lights from <a href="https://kenney.nl/assets/city-kit-roads">City Kit (Roads)</a> by Kenney (all public domain, CC0); bicycle: <a href="https://opengameart.org/node/14232">Bicycle</a> by Clint Bellanger (CC-BY 3.0). Vehicle types are guessed from measured length.</p>
+  </div>
+</section>
+
+<!-- ============================================================ KEY NUMBERS -->
+<section class="glance" id="glance" aria-labelledby="glance-title">
+  <div class="wrap">
+    <h2 id="glance-title">Key numbers</h2>
+    <p class="section-lede">All from the 30-minute 2025 recording. The signal timing was not given to the twin; it was read from the vehicles themselves.</p>
+    <dl class="stats">
+      <div class="stat"><dt class="num">90.1<small>s</small></dt><dd>Signal cycle: about 47 s of north-south green, 35 s of east-west green and two 4 s changes.</dd></div>
+      <div class="stat"><dt class="num">98.8<small>%</small></dt><dd>Vehicles that entered the intersection on their reconstructed green; the timing never drifted in 30 minutes.</dd></div>
+      <div class="stat"><dt class="num">5.5<small>s</small></dt><dd>Head start pedestrians get: from their first steps to the first vehicle crossing its stop line.</dd></div>
+      <div class="stat"><dt class="num">49<small>%</small></dt><dd>Less error than assuming nothing changes, when the twin forecasts vehicle arrivals 30 s ahead.</dd></div>
+      <div class="stat"><dt class="num">13<small>%</small></dt><dd>Smaller error in where a car approaching a stop line will be in 5 s, once the forecast knows the signal.</dd></div>
+      <div class="stat"><dt class="num">1.33<small>m/s</small></dt><dd>Simulated crossing speed on minutes the simulation never saw, against 1.32 m/s in the video.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================================================ PIPELINE -->
+<section class="pipeline" aria-labelledby="pipe-title">
+  <div class="wrap">
+    <h2 id="pipe-title">Four steps, each built on the last</h2>
+    <ol class="steps">
+      <li><h3>Replay</h3><p>The cleaned tracks from the computer vision task, replayed on an empty-street image as a map or in 3D, in step with the video.</p></li>
+      <li><h3>Read the signal</h3><p>When each approach gets green, how people cross against it, and how traffic turns, all from the tracks.</p></li>
+      <li><h3>Forecast</h3><p>Queues, arrivals, crossings and waiting 10 to 60 s ahead, and where every road user will be in the next 5 s.</p></li>
+      <li><h3>Simulate</h3><p>A SUMO model of the intersection, fitted to the video, that tests signal changes the street has never seen.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ RESULTS -->
+<section class="results" aria-label="Results of each step">
+  <div class="wrap">
+
+    <article class="finding" id="replay">
+      <div class="finding__text">
+        <h3>Step 1: Replay twin</h3>
+        <p>Every person and vehicle tracked in the computer vision task is drawn at its measured position, five times per second, on a picture of the empty street made from the median of many frames. The 3D view stands people, cyclists and vehicles on that street, picks the vehicle model from the measured length, and raises the buildings from a depth estimate of the camera view.</p>
+        <p>The <b>Replay twin</b> tab plays the 7-minute 2019 and 2025 clips next to the anonymized video. The <b>Predicted twin</b> tab plays the 30-minute 2025 recording with the reconstructed signal, the forecasts and predicted positions. The <b>Simulated twin</b> tab plays SUMO runs on the same street. Click anyone to follow them; ticks under the timeline jump to near-misses.</p>
+      </div>
+      <div class="figs">
+        <button class="fig" type="button" data-full><img src="assets/twin/plate_2025full_day.jpg" data-media alt="Empty-street image of the intersection in daylight, made from the median of many video frames" loading="lazy"></button>
+      </div>
+    </article>
+
+    <article class="finding" id="signal">
+      <div class="finding__text">
+        <h3>Step 2: Traffic intelligence</h3>
+        <p>Folding every vehicle's stop-line crossing onto one cycle gives a fixed-time signal: 90.1 s long, with north-south green for about 47 s, east-west green for about 35 s and an assumed 4 s change between them. 98.8% of vehicles entered on their green, 0.2% during the change and 0.9% outside both. Re-fitting the start of green every three cycles moved it by a median of 0.0 s (at most 0.5 s), so the light kept the same timing all along.</p>
+        <p>People start walking about 5.5 s before the first vehicle crosses its stop line. The light itself gives about 3.5 s of that; the rest is drivers' start-up time. The head start is longer on the west and east crosswalks (about 6 to 7 s) than on the north and south ones (1 to 2 s).</p>
+        <p>Crossing against the signal rose after dark, and so did near-misses:</p>
+        <div class="table-wrap">
+          <table>
+            <caption>By lighting period, 10 minutes each</caption>
+            <thead><tr><th scope="col">Period</th><th scope="col">Vehicles per min</th><th scope="col">Crossings per min</th><th scope="col">With signal, %</th><th scope="col">Against, %</th><th scope="col">Near-misses</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Day</th><td class="num">14.4</td><td class="num">15.2</td><td class="num">88.2</td><td class="num">10.5</td><td class="num">3</td></tr>
+              <tr><th scope="row">Dusk</th><td class="num">13.6</td><td class="num">23.2</td><td class="num">85.8</td><td class="num">12.5</td><td class="num">6</td></tr>
+              <tr><th scope="row">Evening</th><td class="num">15.0</td><td class="num">23.4</td><td class="num">79.9</td><td class="num">18.8</td><td class="num">11</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">The remaining crossings started during the change interval. After dark the detector misses some people, so read the pedestrian numbers per period with care.</p>
+      </div>
+      <div class="figs">
+        <button class="fig" type="button" data-full><img src="assets/figures/twin_signal_cycle.webp" data-media alt="Vehicles entering, crossings starting and near-misses over one 90.1-second signal cycle, with north-south and east-west green shaded" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/twin_signal_timeline.webp" data-media alt="Vehicle entries and crossings in sample minutes of day, dusk and evening, on top of the reconstructed signal" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/twin_fixed_time.webp" data-media alt="Shift of the start of green when re-fitted every three cycles, staying at zero for 30 minutes" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/twin_crossings_signal.webp" data-media alt="Share of crossings with the signal, during the change and against it, per crosswalk and per lighting period" loading="lazy"></button>
+        <button class="fig fig--narrow" type="button" data-full><img src="assets/figures/twin_turning.webp" data-media alt="Through, left, right and U-turn movements for vehicles from each approach" loading="lazy"></button>
+      </div>
+    </article>
+
+    <article class="finding" id="forecast">
+      <div class="finding__text">
+        <h3>Step 3: Predictive twin</h3>
+        <p>Each second the twin forecasts four things 10, 30 and 60 s ahead: vehicles waiting at each stop line, vehicles arriving, people waiting at the corners and crossings starting. Its forecast takes the usual pattern over the signal cycle, scales it by how busy the last five minutes were, and blends it with the current value. Everything was fitted on minutes 0 to 20 and tested on minutes 20 to 30.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Error on the test minutes (lower is better)</caption>
+            <thead><tr><th scope="col">What, how far ahead</th><th scope="col">Same as now</th><th scope="col">Cycle pattern</th><th scope="col">Gradient boosting</th><th scope="col">Twin forecast</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Arrivals, 30 s</th><td class="num">1.81</td><td class="num">0.86</td><td class="num">1.00</td><td class="num">0.92</td></tr>
+              <tr><th scope="row">Crossings, 60 s</th><td class="num">9.48</td><td class="num">6.81</td><td class="num">9.49</td><td class="num">6.19</td></tr>
+              <tr><th scope="row">Queue, 10 s</th><td class="num">0.23</td><td class="num">0.58</td><td class="num">0.31</td><td class="num">0.23</td></tr>
+              <tr><th scope="row">Queue, 60 s</th><td class="num">0.68</td><td class="num">0.58</td><td class="num">0.44</td><td class="num">0.46</td></tr>
+              <tr><th scope="row">Waiting, 60 s</th><td class="num">1.01</td><td class="num">0.78</td><td class="num">0.80</td><td class="num">0.78</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>No method wins every row: the cycle pattern alone is a little better for arrivals and gradient boosting for queues far ahead. The twin forecast is used because it stays close to the best everywhere, while each of the others fails badly somewhere.</p>
+        <p>The twin also predicts where each road user will be 1 to 5 s ahead. Straight-line motion is the baseline; the signal-aware version stops vehicles at a red light and starts queues on green, with 1.6 s of start-up delay per car ahead. For cars approaching a stop line that cuts the 5 s error from 1.77 m to 1.54 m (13%); over all moving vehicles the gain is 5 to 7%, because most of them are already moving freely.</p>
+      </div>
+      <div class="figs">
+        <button class="fig" type="button" data-full><img src="assets/figures/twin_forecast_error.webp" data-media alt="Forecast error 10, 30 and 60 seconds ahead for queues, arrivals, people waiting and crossings, for four methods" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/twin_forecast_example.webp" data-media alt="Queue at the south stop line and crossings in the next 30 seconds: what happened against the twin forecast and persistence" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/twin_ghost_accuracy.webp" data-media alt="Position error 1 to 5 seconds ahead for constant velocity and signal-aware predictions" loading="lazy"></button>
+        <button class="fig fig--narrow" type="button" data-full><img src="assets/figures/twin_ghost_example.webp" data-media alt="Vehicles now and 5 seconds later on the camera view, with constant-velocity and signal-aware predictions against the true positions" loading="lazy"></button>
+      </div>
+    </article>
+
+    <article class="finding" id="simulation">
+      <div class="finding__text">
+        <h3>Step 4: Simulation twin</h3>
+        <p>The street was rebuilt in the SUMO traffic simulator on top of the camera view, with the fixed-time signal from step 2 and vehicles and people arriving as often as in the video. Nine driver and pedestrian settings were fitted on minutes 0 to 15; simulated positions are converted back to camera pixels and measured with the same code as the video.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Check on minutes 15 to 30, not used for fitting (simulation: mean of 5 runs)</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Video</th><th scope="col">Simulation</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Vehicles from the south</th><td class="num">120</td><td class="num">123</td></tr>
+              <tr><th scope="row">Vehicles from the north</th><td class="num">62</td><td class="num">58</td></tr>
+              <tr><th scope="row">Pedestrian crossings</th><td class="num">365</td><td class="num">347</td></tr>
+              <tr><th scope="row">Crossing speed, m/s</th><td class="num">1.32</td><td class="num">1.33</td></tr>
+              <tr><th scope="row">Crossing against the signal, %</th><td class="num">14.0</td><td class="num">8.7</td></tr>
+              <tr><th scope="row">Hardest braking, m/s²</th><td class="num">1.8</td><td class="num">2.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Flows, crossings, speeds and stop-line queues match well; simulated people cross against the signal less often and simulated drivers brake harder.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>What-if scenarios, 30 minutes, mean of 10 runs</caption>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Pedestrian and cyclist near-misses</th><th scope="col">Vehicle delay, s</th><th scope="col">Pedestrian delay, s</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Today's signal</th><td class="num">31.1</td><td class="num">30.3</td><td class="num">13.7</td></tr>
+              <tr><th scope="row">No head start</th><td class="num">36.3 (+17%)</td><td class="num">27.5 (−9%)</td><td class="num">13.3 (−2%)</td></tr>
+              <tr><th scope="row">7 s head start</th><td class="num">32.7 (+5%)</td><td class="num">34.8 (+15%)</td><td class="num">13.7 (0%)</td></tr>
+              <tr><th scope="row">Scramble phase</th><td class="num">25.9 (−17%)</td><td class="num">30.4 (0%)</td><td class="num">28.0 (+104%)</td></tr>
+              <tr><th scope="row">30% more demand</th><td class="num">54.2 (+74%)</td><td class="num">62.5 (+106%)</td><td class="num">14.0 (+2%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Removing the head start adds near-misses; a scramble phase, where all traffic stops while people cross in every direction, removes some but doubles the wait for pedestrians. The 7 s head start's change in near-misses is within the run-to-run spread.</p>
+      </div>
+      <div class="figs">
+        <button class="fig" type="button" data-full><img src="assets/figures/twin_sim_measures.webp" data-media alt="Simulation divided by video for flows, crossings, speeds, braking and near-misses on minutes 15 to 30" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/twin_sim_queues.webp" data-media alt="Vehicles waiting at each stop line over the signal cycle, video against five simulation runs" loading="lazy"></button>
+        <button class="fig" type="button" data-full><img src="assets/figures/twin_sim_scenarios.webp" data-media alt="Change in near-misses, vehicle delay and pedestrian delay for four what-if scenarios against today's signal" loading="lazy"></button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ METHOD -->
+<section class="method" id="method" aria-labelledby="method-title">
+  <div class="wrap">
+    <h2 id="method-title" class="section-title">Method and limits</h2>
+
+    <article class="finding finding--text">
+      <div class="finding__text">
+        <h3>How it was built</h3>
+        <ul class="plain">
+          <li><b>Tracks:</b> the Constellation YOLOv8x detector and ByteTrack on every second frame, cleaned and converted to meters with 20.65 pixels per meter, as in the computer vision task.</li>
+          <li><b>Signal and forecasts:</b> Python with pandas, NumPy and scikit-learn (gradient boosting as a comparison); no signal data from the city was used.</li>
+          <li><b>Simulation:</b> Eclipse SUMO 1.29, run from configuration files without live control; settings fitted by search over the first 15 minutes.</li>
+          <li><b>This page:</b> plain HTML, CSS and JavaScript with three.js for the 3D view; building heights from a Depth Anything V2 depth estimate.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="finding finding--text">
+      <div class="finding__text">
+        <h3>Limitations</h3>
+        <ul class="plain">
+          <li>One camera and one 30-minute evening in 2025; other days, seasons or a changed signal plan may differ.</li>
+          <li>The signal is inferred from vehicle movements, and the 4 s change interval is assumed.</li>
+          <li>After dark the detector misses some pedestrians, and vehicle-to-vehicle near-misses after dark are not trusted.</li>
+          <li>Forecasts were tested on 10 minutes only.</li>
+          <li>In SUMO, people and vehicles do not physically block each other; overlapping footprints are counted apart from near-misses. What-if results compare scenarios inside the model; they are not forecasts of real counts.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <h2>References</h2>
+      <ol class="refs">
+        <li>M. K. Turkcan, S. Narasimhan, C. Zang, G. H. Je, B. Yu, M. Ghasemi, J. Ghaderi, G. Zussman, and Z. Kostic, “Constellation dataset: Benchmarking high-altitude object detection for an urban intersection,” <i>arXiv preprint arXiv:2404.16944</i>, 2024. <a href="https://arxiv.org/abs/2404.16944">arxiv.org/abs/2404.16944</a></li>
+        <li>P. A. Lopez et al., “Microscopic traffic simulation using SUMO,” in <i>Proc. IEEE ITSC</i>, 2018. <a href="https://eclipse.dev/sumo/">eclipse.dev/sumo</a></li>
+        <li>L. Yang et al., “Depth Anything V2,” in <i>Proc. NeurIPS</i>, 2024.</li>
+        <li>Y. Zhang et al., “ByteTrack: Multi-object tracking by associating every detection box,” in <i>Proc. ECCV</i>, 2022.</li>
+        <li>G. Jocher, A. Chaurasia, and J. Qiu, “Ultralytics YOLOv8,” 2023.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>About this page</h2>
+      <p>Fardeen Sadab Anonta, Department of Computer Science and Engineering, Islamic University of Technology (IUT). Florida Atlantic University task report, December 2026.</p>
+      <p>Videos, images and tracks are derived from the Constellation dataset videos, shared under CC BY-NC-SA 3.0; this page is non-commercial and shares them under the same license. three.js is used under the MIT license.</p>
+      <p><a href="https://github.com/fardeensadab/FAU_Task">Source code and full results on GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <button type="button" class="lightbox__close" aria-label="Close">×</button>
+</dialog>
+
+</body>
+</html>
