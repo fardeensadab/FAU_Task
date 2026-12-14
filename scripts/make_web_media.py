@@ -44,10 +44,7 @@ FIGURES = {  # web name: source path relative to data root (or repo results)
     "twin_turning": "results/intelligence/full2025/figures/fig_i04_turning_movements.png",
     "twin_crossings_signal": "results/intelligence/full2025/figures/fig_i06_crossings_and_signal.png",
     "twin_forecast_error": "results/forecast/full2025/figures/fig_f01_state_forecast_error.png",
-    "twin_forecast_example": "results/forecast/full2025/figures/fig_f02_forecast_example.png",
     "twin_ghost_accuracy": "results/forecast/full2025/figures/fig_f03_ghost_accuracy.png",
-    "twin_ghost_example": "results/forecast/full2025/figures/fig_f04_ghost_example.png",
-    "twin_sim_queues": "results/simulation/full2025/figures/fig_s01_validation_queues.png",
     "twin_sim_measures": "results/simulation/full2025/figures/fig_s02_validation_measures.png",
     "twin_sim_scenarios": "results/simulation/full2025/figures/fig_s03_scenarios.png",
 }

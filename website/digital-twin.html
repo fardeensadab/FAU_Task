@@ -195,9 +195,6 @@
       <div class="stat"><dt class="num">90.1<small>s</small></dt><dd>Signal cycle: about 47 s of north-south green, 35 s of east-west green and two 4 s changes.</dd></div>
       <div class="stat"><dt class="num">98.8<small>%</small></dt><dd>Vehicles that entered the intersection on their reconstructed green; the timing never drifted in 30 minutes.</dd></div>
       <div class="stat"><dt class="num">5.5<small>s</small></dt><dd>Head start pedestrians get: from their first steps to the first vehicle crossing its stop line.</dd></div>
-      <div class="stat"><dt class="num">49<small>%</small></dt><dd>Less error than assuming nothing changes, when the twin forecasts vehicle arrivals 30 s ahead.</dd></div>
-      <div class="stat"><dt class="num">13<small>%</small></dt><dd>Smaller error in where a car approaching a stop line will be in 5 s, once the forecast knows the signal.</dd></div>
-      <div class="stat"><dt class="num">1.33<small>m/s</small></dt><dd>Simulated crossing speed on minutes the simulation never saw, against 1.32 m/s in the video.</dd></div>
     </dl>
   </div>
 </section>
@@ -280,9 +277,7 @@
       </div>
       <div class="figs">
         <button class="fig" type="button" data-full><img src="assets/figures/twin_forecast_error.webp" data-media alt="Forecast error 10, 30 and 60 seconds ahead for queues, arrivals, people waiting and crossings, for four methods" loading="lazy"></button>
-        <button class="fig" type="button" data-full><img src="assets/figures/twin_forecast_example.webp" data-media alt="Queue at the south stop line and crossings in the next 30 seconds: what happened against the twin forecast and persistence" loading="lazy"></button>
         <button class="fig" type="button" data-full><img src="assets/figures/twin_ghost_accuracy.webp" data-media alt="Position error 1 to 5 seconds ahead for constant velocity and signal-aware predictions" loading="lazy"></button>
-        <button class="fig fig--narrow" type="button" data-full><img src="assets/figures/twin_ghost_example.webp" data-media alt="Vehicles now and 5 seconds later on the camera view, with constant-velocity and signal-aware predictions against the true positions" loading="lazy"></button>
       </div>
     </article>
 
@@ -304,7 +299,7 @@
             </tbody>
           </table>
         </div>
-        <p>Flows, crossings, speeds and stop-line queues match well; simulated people cross against the signal less often and simulated drivers brake harder.</p>
+        <p>Flows, crossings and speeds match well; simulated people cross against the signal less often and simulated drivers brake harder.</p>
         <div class="table-wrap">
           <table>
             <caption>What-if scenarios, 30 minutes, mean of 10 runs</caption>
@@ -322,7 +317,6 @@
       </div>
       <div class="figs">
         <button class="fig" type="button" data-full><img src="assets/figures/twin_sim_measures.webp" data-media alt="Simulation divided by video for flows, crossings, speeds, braking and near-misses on minutes 15 to 30" loading="lazy"></button>
-        <button class="fig" type="button" data-full><img src="assets/figures/twin_sim_queues.webp" data-media alt="Vehicles waiting at each stop line over the signal cycle, video against five simulation runs" loading="lazy"></button>
         <button class="fig" type="button" data-full><img src="assets/figures/twin_sim_scenarios.webp" data-media alt="Change in near-misses, vehicle delay and pedestrian delay for four what-if scenarios against today's signal" loading="lazy"></button>
       </div>
     </article>
@@ -353,8 +347,6 @@
           <li>One camera and one 30-minute evening in 2025; other days, seasons or a changed signal plan may differ.</li>
           <li>The signal is inferred from vehicle movements, and the 4 s change interval is assumed.</li>
           <li>After dark the detector misses some pedestrians, and vehicle-to-vehicle near-misses after dark are not trusted.</li>
-          <li>Forecasts were tested on 10 minutes only.</li>
-          <li>In SUMO, people and vehicles do not physically block each other; overlapping footprints are counted apart from near-misses. What-if results compare scenarios inside the model; they are not forecasts of real counts.</li>
         </ul>
       </div>
     </article>
