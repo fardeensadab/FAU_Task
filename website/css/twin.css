@@ -108,5 +108,18 @@
 .twin__subbar[hidden], .twin__subbar [hidden] { display: none; }
 .twin__subbar .seg button { padding: 8px 12px; font-size: 13.5px; }
 .twin__subnote { margin: 0; font-size: 13.5px; color: var(--ink-2); max-width: 70ch; }
-.twin__tabs button { font-weight: 600; }
 @media (max-width: 760px) { .twin__subbar .seg { width: 100%; flex-wrap: wrap; } .twin__subbar .seg button { flex: 1 1 auto; justify-content: center; } }
+
+/* simulated twin: the what-if scenarios as a vertical rail beside the twin */
+.twin__screens.has-rail:not(.is-pair) { grid-template-columns: minmax(220px, 260px) minmax(0, 1fr); align-items: stretch; }
+.twin__screens.has-rail:not(.is-pair) .screen { width: min(100%, 78vh, 760px); }
+.twin__rail { display: flex; flex-direction: column; gap: 14px; padding: 16px; background: var(--asphalt-2); }
+.twin__rail h3 { margin: 0; font: 700 15px/1.2 var(--f-head); color: var(--ink); }
+.seg--stack { flex-direction: column; flex-wrap: nowrap; width: 100%; }
+.seg--stack button { width: 100%; justify-content: flex-start; text-align: left; }
+.twin__rail .twin__subnote { color: var(--ctl-ink); font-size: 14px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .twin__screens.has-rail:not(.is-pair) { grid-template-columns: 1fr; }
+  .seg--stack { flex-direction: row; flex-wrap: wrap; }
+  .seg--stack button { width: auto; flex: 1 1 auto; justify-content: center; }
+}

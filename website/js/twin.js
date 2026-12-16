@@ -904,7 +904,7 @@
   };
 
   let started3D = false;
-  async function setMode(mode) {
+  async function setMode(mode, auto = false) {
     S.mode = mode;
     root.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
     const is3d = mode === "3d";
@@ -920,8 +920,10 @@
         if (!started3D) { started3D = true; const [p, t] = CAMS.angled(); T.camera.position.set(...p); T.controls.target.set(...t); }
         size3D();
       } catch (err) {
+        T = null;
+        if (auto) { box3d.innerHTML = ""; return setMode("2d"); }
         box3d.innerHTML = '<div class="twin__3d-msg">The 3D view could not start in this browser. The 2D map still works.</div>';
-        T = null; return;
+        return;
       }
     } else requestAnimationFrame(resize);
     draw();
@@ -1100,7 +1102,14 @@
     draw();
   }));
   root.querySelectorAll("[data-year]").forEach((b) => (b.onclick = () => setYear(b.dataset.year)));
-  root.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => setYear(lastOf[b.dataset.tab])));
+  const PREDICT_START = 300;   // the forecasts use the last 5 minutes, so the predicted twin opens at 5:00
+  root.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = async () => {
+    const tab = b.dataset.tab, from = tabOf(S.year);
+    if (tab === from) return;
+    if (tab === "predict" && S.t < PREDICT_START) S.t = PREDICT_START;
+    await setYear(lastOf[tab]);
+    if (T && S.mode === "3d") setCam("angled");
+  }));
   root.addEventListener("keydown", (e) => {
     if (e.target.matches("input, button") && e.key === " ") return;
     if (e.key === " ") { e.preventDefault(); S.playing ? pause() : play(); }
@@ -1139,7 +1148,8 @@
     root.querySelectorAll("[data-sub]").forEach((x) => (x.hidden = x.dataset.sub !== tab));
     const note = root.querySelector("[data-subnote]");
     note.textContent = SUBNOTE[year] || ""; note.hidden = !SUBNOTE[year];
-    root.querySelector(".twin__subbar").hidden = tab === "predict";
+    root.querySelector(".twin__subbar").hidden = tab !== "replay";
+    screens.classList.toggle("has-rail", tab === "sim");
     root.querySelector("[data-tag-twin]").textContent = "Twin " + LABEL[year];
     root.querySelector("[data-tag-video]").textContent = videoTag();
     const wasPlaying = S.playing; pause();
@@ -1175,5 +1185,6 @@
     S.meta = m;
     await setYear("2019");
     requestAnimationFrame(loop);
+    setMode("3d", true);        // opens in the 3D view, angled camera
   });
 })();

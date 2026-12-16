@@ -69,14 +69,14 @@
     <div class="player twin" data-twin data-base="assets/twin/" data-three="js/vendor/three/">
       <div class="player__toolbar">
         <div class="toolbar__left">
-          <div class="seg twin__tabs" role="group" aria-label="Twin">
+          <div class="seg seg--primary twin__tabs" role="group" aria-label="Twin">
             <button type="button" data-tab="replay" aria-pressed="true">Replay twin</button>
             <button type="button" data-tab="predict" aria-pressed="false">Predicted twin</button>
             <button type="button" data-tab="sim" aria-pressed="false">Simulated twin</button>
           </div>
           <div class="seg" role="group" aria-label="View">
-            <button type="button" data-mode="2d" aria-pressed="true">2D map</button>
-            <button type="button" data-mode="3d" aria-pressed="false">3D view</button>
+            <button type="button" data-mode="2d" aria-pressed="false">2D map</button>
+            <button type="button" data-mode="3d" aria-pressed="true">3D view</button>
           </div>
         </div>
         <div class="toolbar__right">
@@ -92,14 +92,6 @@
           <button type="button" data-year="2019" aria-pressed="true"><span class="dot dot--19"></span>2019</button>
           <button type="button" data-year="2025" aria-pressed="false"><span class="dot dot--25"></span>2025</button>
         </div>
-        <div class="seg" role="group" aria-label="What-if" data-sub="sim" hidden>
-          <button type="button" data-year="sim" aria-pressed="false">Today's signal</button>
-          <button type="button" data-year="sim_no_head_start" aria-pressed="false">No head start</button>
-          <button type="button" data-year="sim_longer_head_start" aria-pressed="false">7 s head start</button>
-          <button type="button" data-year="sim_scramble" aria-pressed="false">Scramble phase</button>
-          <button type="button" data-year="sim_demand_plus_30" aria-pressed="false">30% more demand</button>
-        </div>
-        <p class="twin__subnote" data-subnote></p>
       </div>
 
       <div class="twin__3dbar" hidden>
@@ -115,6 +107,17 @@
       </div>
 
       <div class="twin__screens is-pair">
+        <nav class="twin__rail" data-sub="sim" hidden aria-label="What-if scenario">
+          <h3>What-if scenario</h3>
+          <div class="seg seg--primary seg--stack" role="group" aria-label="What-if">
+            <button type="button" data-year="sim" aria-pressed="false">Today's signal</button>
+            <button type="button" data-year="sim_no_head_start" aria-pressed="false">No head start</button>
+            <button type="button" data-year="sim_longer_head_start" aria-pressed="false">7 s head start</button>
+            <button type="button" data-year="sim_scramble" aria-pressed="false">Scramble phase</button>
+            <button type="button" data-year="sim_demand_plus_30" aria-pressed="false">30% more demand</button>
+          </div>
+          <p class="twin__subnote" data-subnote></p>
+        </nav>
         <figure class="screen twin__stage">
           <canvas role="img" aria-label="Top-down replay of all tracked pedestrians, cyclists and vehicles"></canvas>
           <div class="twin__3d" hidden role="region" aria-label="3D replay of the intersection"></div>
